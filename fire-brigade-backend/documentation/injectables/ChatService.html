@@ -1,0 +1,788 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-backend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-backend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >ChatService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/chat/chat.service.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service class for all database interactions with all Chat and Message entities.</p>
+
+            </p>
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#createMessage" >createMessage</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#createOne" >createOne</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findAll" >findAll</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(dataSource: DataSource)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/chat/chat.service.ts:19</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>dataSource</td>
+                                                  
+                                                        <td>
+                                                                    <code>DataSource</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Instance of the data source to interact with the database by using a transaction.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createMessage"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>createMessage</b></span>
+                        <a href="#createMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>createMessage(chatId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, dto: <a href="../classes/PostMessageDto.html" target="_self">PostMessageDto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="160"
+                                    class="link-to-prism">src/chat/chat.service.ts:160</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Creates and saves a new message for the chat identified by the given chat id.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>chatId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the chat for which a new message should be created.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>dto</td>
+                                            <td>
+                                                            <code><a href="../classes/PostMessageDto.html" target="_self" >PostMessageDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Data transfer object containing all necessary data to create a new message.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;any&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>The message which was created.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createOne"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>createOne</b></span>
+                        <a href="#createOne"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>createOne(dto: <a href="../classes/PostChatRequestDto.html" target="_self">PostChatRequestDto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="115"
+                                    class="link-to-prism">src/chat/chat.service.ts:115</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Creates a new private chat, if there is no existing private chat having the members given in the dto.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>dto</td>
+                                            <td>
+                                                            <code><a href="../classes/PostChatRequestDto.html" target="_self" >PostChatRequestDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Data transfer object which contains all necessary data to create a new private chat.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;any&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>An object containing the id of the chat which was created. If the chat already exists, it contains the id of this chat.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findAll"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findAll</b></span>
+                        <a href="#findAll"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findAll(fireBrigadeId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="32"
+                                    class="link-to-prism">src/chat/chat.service.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>fireBrigadeId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the fire brigade from which the fire brigade chat and potentially district chat should be returned.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the user from who all private chats should be returned.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../classes/ChatListItem.html" target="_self" >Promise&lt;ChatListItem[]&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>The fire brigade chat, all private chats, and the district chat if the user has the leader position (&#39;Wehrleiter/in&#39;).</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@nestjs/common&#x27;;
+import Chat from &#x27;./chat.entity&#x27;;
+import { DataSource } from &#x27;typeorm&#x27;;
+import FireBrigadeChat from &#x27;./fireBrigadeChat.entity&#x27;;
+import NormalChat from &#x27;./normalChat.entity&#x27;;
+import ChatListItem from &#x27;./chatListItem&#x27;;
+import DistrictChatMap from &#x27;./districtChatMap.entity&#x27;;
+import PostChatRequestDto from &#x27;./postChatRequestDto&#x27;;
+import User from &#x27;src/user/user.entity&#x27;;
+import PostMessageDto from &#x27;./PostMessageDto&#x27;;
+import Message from &#x27;./message.entity&#x27;;
+
+/**
+ * @author Marius Tews
+ * Service class for all database interactions with all Chat and Message entities.
+ */
+
+@Injectable()
+export class ChatService {
+  /**
+   *
+   * @param dataSource Instance of the data source to interact with the database by using a transaction.
+   */
+  constructor(private dataSource: DataSource) {}
+
+  /**
+   *
+   * @param fireBrigadeId Id of the fire brigade from which the fire brigade chat and potentially district chat should be returned.
+   * @param userId Id of the user from who all private chats should be returned.
+   * @returns The fire brigade chat, all private chats, and the district chat if the user has the leader position (&#x27;Wehrleiter/in&#x27;).
+   */
+  async findAll(fireBrigadeId: string, userId: string): Promise&lt;ChatListItem[]&gt; {
+    const chats: ChatListItem[] &#x3D; [];
+    const queryRunner &#x3D; this.dataSource.createQueryRunner();
+
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
+    try {
+      // get fire brigade chat
+      const fireBrigadeChat: FireBrigadeChat &#x3D; await queryRunner.manager
+        .createQueryBuilder(FireBrigadeChat, &#x27;chat&#x27;)
+        .leftJoinAndSelect(&#x27;chat.fireBrigade&#x27;, &#x27;fireBrigade&#x27;)
+        .leftJoinAndSelect(&#x27;chat.messages&#x27;, &#x27;message&#x27;)
+        .leftJoinAndSelect(&#x27;message.sender&#x27;, &#x27;sender&#x27;)
+        .where(&#x27;fireBrigade.fireBrigadeId &#x3D; :id&#x27;, { id: fireBrigadeId })
+        .getOne();
+      const fireBrigadeChatListItem: ChatListItem &#x3D; {
+        chatId: fireBrigadeChat.chatId,
+        name: &#x27;Feuerwehr&#x27;,
+        messages: fireBrigadeChat.messages.sort((a, b) &#x3D;&gt; (a.createdAt &lt; b.createdAt ? -1 : 1)),
+      };
+
+      // get district chat
+      const districtChatMap: DistrictChatMap &#x3D; await queryRunner.manager.findOneBy(DistrictChatMap, {
+        district: fireBrigadeChat.fireBrigade.district,
+      });
+      const districtChat: NormalChat &#x3D; await queryRunner.manager
+        .createQueryBuilder(NormalChat, &#x27;chat&#x27;)
+        .leftJoinAndSelect(&#x27;chat.messages&#x27;, &#x27;message&#x27;)
+        .leftJoinAndSelect(&#x27;message.sender&#x27;, &#x27;sender&#x27;)
+        .where(&#x27;chat.chatId &#x3D; :id&#x27;, { id: districtChatMap.chatId })
+        .getOne();
+      const districtChatListItem: ChatListItem &#x3D; {
+        chatId: districtChat.chatId,
+        name: &#x27;Landkreis&#x27;,
+        messages: districtChat.messages.sort((a, b) &#x3D;&gt; (a.createdAt &lt; b.createdAt ? -1 : 1)),
+      };
+
+      // get all private chats
+      const privateChats: NormalChat[] &#x3D; await queryRunner.manager
+        .createQueryBuilder(NormalChat, &#x27;chat&#x27;)
+        .leftJoinAndSelect(&#x27;chat.users&#x27;, &#x27;user&#x27;)
+        .leftJoinAndSelect(&#x27;chat.messages&#x27;, &#x27;message&#x27;)
+        .leftJoinAndSelect(&#x27;message.sender&#x27;, &#x27;sender&#x27;)
+        .getMany();
+
+      const userPosition: string &#x3D; (await queryRunner.manager.findOneBy(User, { userId })).position;
+      if (userPosition &#x3D;&#x3D;&#x3D; &#x27;Wehrleiter/in&#x27;) {
+        chats.push(districtChatListItem);
+      }
+      chats.push(fireBrigadeChatListItem);
+      for (let chat of privateChats) {
+        if (chat.users.length &#x3D;&#x3D;&#x3D; 2 &amp;&amp; chat.chatId !&#x3D;&#x3D; districtChat.chatId) {
+          if (chat.users[0].userId &#x3D;&#x3D;&#x3D; userId || chat.users[1].userId &#x3D;&#x3D;&#x3D; userId) {
+            const index: number &#x3D; chat.users[0].userId &#x3D;&#x3D;&#x3D; userId ? 1 : 0;
+            const name: string &#x3D; (
+              await queryRunner.manager.findOne(User, {
+                where: { userId: chat.users[index].userId },
+              })
+            ).name.replace(&#x27;;&#x27;, &#x27; &#x27;);
+            chats.push({
+              chatId: chat.chatId,
+              name: name,
+              messages: chat.messages.sort((a, b) &#x3D;&gt; (a.createdAt &lt; b.createdAt ? -1 : 1)),
+            });
+          }
+        }
+      }
+      await queryRunner.commitTransaction();
+    } catch (err) {
+      console.log(err);
+      await queryRunner.rollbackTransaction();
+    } finally {
+      await queryRunner.release();
+    }
+
+    return chats;
+  }
+
+  /**
+   * Creates a new private chat, if there is no existing private chat having the members given in the dto.
+   * @param dto Data transfer object which contains all necessary data to create a new private chat.
+   * @returns An object containing the id of the chat which was created. If the chat already exists, it contains the id of this chat.
+   */
+  async createOne(dto: PostChatRequestDto): Promise&lt;any&gt; {
+    const queryRunner &#x3D; this.dataSource.createQueryRunner();
+    let chat: NormalChat &#x3D; new NormalChat();
+
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
+    try {
+      const existingChats: any[] &#x3D; await queryRunner.manager.find(NormalChat, {
+        loadRelationIds: { relations: [&#x27;users&#x27;] },
+      });
+      let chatAlreadyExists: boolean &#x3D; false;
+      for (let c of existingChats) {
+        if (c.users.length &#x3D;&#x3D;&#x3D; 2) {
+          if (dto.members.includes(c.users[0]) &amp;&amp; dto.members.includes(c.users[1])) {
+            chatAlreadyExists &#x3D; true;
+            chat &#x3D; c;
+          }
+        }
+      }
+      if (!chatAlreadyExists) {
+        const members: User[] &#x3D; [];
+        for (let userId of dto.members) {
+          members.push(await queryRunner.manager.findOneBy(User, { userId }));
+        }
+        const newChat: NormalChat &#x3D; new NormalChat();
+        newChat.users &#x3D; members;
+        newChat.messages &#x3D; [];
+        chat &#x3D; await queryRunner.manager.save(newChat);
+      }
+      await queryRunner.commitTransaction();
+    } catch (err) {
+      console.log(err);
+      await queryRunner.rollbackTransaction();
+    } finally {
+      await queryRunner.release();
+      return { id: chat.chatId };
+    }
+  }
+
+  /**
+   * Creates and saves a new message for the chat identified by the given chat id.
+   * @param chatId Id of the chat for which a new message should be created.
+   * @param dto Data transfer object containing all necessary data to create a new message.
+   * @returns The message which was created.
+   */
+  async createMessage(chatId: string, dto: PostMessageDto): Promise&lt;any&gt; {
+    let message: Message &#x3D; null;
+    const queryRunner &#x3D; this.dataSource.createQueryRunner();
+
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
+    try {
+      let chat: Chat &#x3D; await queryRunner.manager.findOne(NormalChat, {
+        where: { chatId },
+        relations: [&#x27;messages&#x27;],
+        loadRelationIds: { relations: [&#x27;users&#x27;] },
+      });
+      if (chat &#x3D;&#x3D;&#x3D; null) {
+        chat &#x3D; await queryRunner.manager.findOne(FireBrigadeChat, { where: { chatId }, relations: [&#x27;messages&#x27;] });
+      }
+      const user: User &#x3D; await queryRunner.manager.findOneBy(User, { userId: dto.sender });
+      message &#x3D; new Message();
+      message.chat &#x3D; chat;
+      message.content &#x3D; dto.message;
+      message.sender &#x3D; user;
+      await queryRunner.manager.save(Message, message);
+
+      // limit messages to 100 for each chat
+      if (chat.messages.length &gt;&#x3D; 100) {
+        const sortedMessages: Message[] &#x3D; chat.messages.sort((a, b) &#x3D;&gt; (a.createdAt &lt; b.createdAt ? -1 : 1));
+        await queryRunner.manager.delete(Message, {
+          messageId: sortedMessages[0].messageId,
+        });
+      }
+
+      await queryRunner.commitTransaction();
+    } catch (err) {
+      console.log(err);
+      await queryRunner.rollbackTransaction();
+    } finally {
+      await queryRunner.release();
+    }
+    const returnMessage &#x3D; {
+      messageId: message.messageId,
+      createdAt: message.createdAt,
+      content: message.content,
+      sender: message.sender,
+      chat: message.chat,
+    };
+    return returnMessage;
+  }
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'ChatService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

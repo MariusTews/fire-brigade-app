@@ -1,0 +1,2881 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  OverviewComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/overview/overview.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>This page is after the login the main page of the application. It displays several informations about the fire brigade
+and the user can interact with some of the informations, like create a new deplyoment or view the details of a deployment, view the map,
+view statistics, etc.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnDestroy</code>
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-overview</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./overview.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./overview.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#amountOfUsers" >amountOfUsers</a>
+                            </li>
+                            <li>
+                                <a href="#center" >center</a>
+                            </li>
+                            <li>
+                                <a href="#chart" >chart</a>
+                            </li>
+                            <li>
+                                <a href="#colorScheme" >colorScheme</a>
+                            </li>
+                            <li>
+                                <a href="#defaultLocation" >defaultLocation</a>
+                            </li>
+                            <li>
+                                <a href="#deploymentsData" >deploymentsData</a>
+                            </li>
+                            <li>
+                                <a href="#displayedColumns" >displayedColumns</a>
+                            </li>
+                            <li>
+                                <a href="#doughnut" >doughnut</a>
+                            </li>
+                            <li>
+                                <a href="#fireBrigadeAddress" >fireBrigadeAddress</a>
+                            </li>
+                            <li>
+                                <a href="#fitContainer" >fitContainer</a>
+                            </li>
+                            <li>
+                                <a href="#geocoder" >geocoder</a>
+                            </li>
+                            <li>
+                                <a href="#gradient" >gradient</a>
+                            </li>
+                            <li>
+                                <a href="#height" >height</a>
+                            </li>
+                            <li>
+                                <a href="#listSize" >listSize</a>
+                            </li>
+                            <li>
+                                <a href="#loadStatistics" >loadStatistics</a>
+                            </li>
+                            <li>
+                                <a href="#mapZoom" >mapZoom</a>
+                            </li>
+                            <li>
+                                <a href="#markers" >markers</a>
+                            </li>
+                            <li>
+                                <a href="#name" >name</a>
+                            </li>
+                            <li>
+                                <a href="#rawDeployments" >rawDeployments</a>
+                            </li>
+                            <li>
+                                <a href="#showLabels" >showLabels</a>
+                            </li>
+                            <li>
+                                <a href="#showLegend" >showLegend</a>
+                            </li>
+                            <li>
+                                <a href="#showXAxis" >showXAxis</a>
+                            </li>
+                            <li>
+                                <a href="#showXAxisLabel" >showXAxisLabel</a>
+                            </li>
+                            <li>
+                                <a href="#showYAxis" >showYAxis</a>
+                            </li>
+                            <li>
+                                <a href="#showYAxisLabel" >showYAxisLabel</a>
+                            </li>
+                            <li>
+                                <a href="#statisticsData" >statisticsData</a>
+                            </li>
+                            <li>
+                                <a href="#timeline" >timeline</a>
+                            </li>
+                            <li>
+                                <a href="#view" >view</a>
+                            </li>
+                            <li>
+                                <a href="#width" >width</a>
+                            </li>
+                            <li>
+                                <a href="#xAxisLabel" >xAxisLabel</a>
+                            </li>
+                            <li>
+                                <a href="#yAxisLabel" >yAxisLabel</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addMarker" >addMarker</a>
+                            </li>
+                            <li>
+                                <a href="#computeListSize" >computeListSize</a>
+                            </li>
+                            <li>
+                                <a href="#fillDeployments" >fillDeployments</a>
+                            </li>
+                            <li>
+                                <a href="#fillStatistics" >fillStatistics</a>
+                            </li>
+                            <li>
+                                <a href="#getDeployments" >getDeployments</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnDestroy" >ngOnDestroy</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#openInfoWindow" >openInfoWindow</a>
+                            </li>
+                            <li>
+                                <a href="#padDeployments" >padDeployments</a>
+                            </li>
+                            <li>
+                                <a href="#routeTo" >routeTo</a>
+                            </li>
+                            <li>
+                                <a href="#setUserAmountInformation" >setUserAmountInformation</a>
+                            </li>
+                            <li>
+                                <a href="#showDeployment" >showDeployment</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(appComponent: <a href="../components/AppComponent.html" target="_self">AppComponent</a>, httpClient: HttpClient)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="86" class="link-to-prism">src/app/components/overview/overview.component.ts:86</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>appComponent</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/AppComponent.html" target="_self" >AppComponent</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>instance of the AppComponent to get access to global functions</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>httpClient</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>HttpClient to send requests to the backend</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addMarker"></a>
+                    <span class="name">
+                        <span ><b>addMarker</b></span>
+                        <a href="#addMarker"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addMarker()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="251"
+                                    class="link-to-prism">src/app/components/overview/overview.component.ts:251</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Adds a marker to the map. The marker is the fire brigade location.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="computeListSize"></a>
+                    <span class="name">
+                        <span ><b>computeListSize</b></span>
+                        <a href="#computeListSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>computeListSize()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="214"
+                                    class="link-to-prism">src/app/components/overview/overview.component.ts:214</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Computes the list size (amount of items in the list) based on the dimensions of the list container and the list item height.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fillDeployments"></a>
+                    <span class="name">
+                        <span ><b>fillDeployments</b></span>
+                        <a href="#fillDeployments"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>fillDeployments(answer: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="167"
+                                    class="link-to-prism">src/app/components/overview/overview.component.ts:167</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Fills the deployments list with the data from the backend. Sorts the deployments by date. Puts the raw deploymentslist into the padDeployments() function to fill the list with dummy items.
+Calls the fillStatistics() function to fill the statistics.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>answer</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>the answer from the backend --&gt; list of deployments</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fillStatistics"></a>
+                    <span class="name">
+                        <span ><b>fillStatistics</b></span>
+                        <a href="#fillStatistics"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>fillStatistics(answer: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="227"
+                                    class="link-to-prism">src/app/components/overview/overview.component.ts:227</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Fills the statistics with the data from the backend. The statistics show the amount of deployments per day in the last 14 days.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>answer</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>the answer from the backend --&gt; list of deployments</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDeployments"></a>
+                    <span class="name">
+                        <span ><b>getDeployments</b></span>
+                        <a href="#getDeployments"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDeployments()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="147"
+                                    class="link-to-prism">src/app/components/overview/overview.component.ts:147</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the deployments of the firebrigade from the backend and puts the data into the fillDeployments() function.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnDestroy"></a>
+                    <span class="name">
+                        <span ><b>ngOnDestroy</b></span>
+                        <a href="#ngOnDestroy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnDestroy()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="245"
+                                    class="link-to-prism">src/app/components/overview/overview.component.ts:245</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="103"
+                                    class="link-to-prism">src/app/components/overview/overview.component.ts:103</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Will be called when the component is initialized. It checks if the user is logged in and if the user is in a fire brigade. Otherwise the user will be redirected to the login page or the searchFireBrigade page.
+Adds a dummy item to the deployments list to be able to get the list item height in computeListSize(). Adds a screen orientation listener to re-fill the deployments list on screen orientation change.
+Gets the deployments from the backend and fills the deployments list with the data. Adds a marker to the map and sets the amount of users in the fire brigade.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>if the user is not logged in ==&gt; app component will route to home / if the user is not in a fire brigade ==&gt; app component will route to searchFireBrigade</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openInfoWindow"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>openInfoWindow</b></span>
+                        <a href="#openInfoWindow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>openInfoWindow(marker: MapMarker, infoWindow: MapInfoWindow)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="305"
+                                    class="link-to-prism">src/app/components/overview/overview.component.ts:305</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Opens the info window when the user clicks on the map marker.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>marker</td>
+                                            <td>
+                                                        <code>MapMarker</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>the marker that was clicked</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>infoWindow</td>
+                                            <td>
+                                                        <code>MapInfoWindow</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>the info window that should be opened</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="padDeployments"></a>
+                    <span class="name">
+                        <span ><b>padDeployments</b></span>
+                        <a href="#padDeployments"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>padDeployments(deployments: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="198"
+                                    class="link-to-prism">src/app/components/overview/overview.component.ts:198</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Pads the deployments list with dummy items to fill the list so the amount of items fills the visible list size.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>deployments</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>the raw deployments list</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routeTo"></a>
+                    <span class="name">
+                        <span ><b>routeTo</b></span>
+                        <a href="#routeTo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>routeTo(route: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="284"
+                                    class="link-to-prism">src/app/components/overview/overview.component.ts:284</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>route</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setUserAmountInformation"></a>
+                    <span class="name">
+                        <span ><b>setUserAmountInformation</b></span>
+                        <a href="#setUserAmountInformation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setUserAmountInformation()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="128"
+                                    class="link-to-prism">src/app/components/overview/overview.component.ts:128</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the amount of users in the fire brigade from the backend.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showDeployment"></a>
+                    <span class="name">
+                        <span ><b>showDeployment</b></span>
+                        <a href="#showDeployment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>showDeployment(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="294"
+                                    class="link-to-prism">src/app/components/overview/overview.component.ts:294</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Routes to the deployment details page.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>the id of the deployment</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="amountOfUsers"></a>
+                    <span class="name">
+                        <span ><b>amountOfUsers</b></span>
+                        <a href="#amountOfUsers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/overview/overview.component.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="center"></a>
+                    <span class="name">
+                        <span ><b>center</b></span>
+                        <a href="#center"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>google.maps.LatLngLiteral</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.defaultLocation</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/overview/overview.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="chart"></a>
+                    <span class="name">
+                        <span ><b>chart</b></span>
+                        <a href="#chart"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/overview/overview.component.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="colorScheme"></a>
+                    <span class="name">
+                        <span ><b>colorScheme</b></span>
+                        <a href="#colorScheme"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    domain: [&#x27;#f99b7d&#x27;],
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">src/app/components/overview/overview.component.ts:84</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="defaultLocation"></a>
+                    <span class="name">
+                        <span ><b>defaultLocation</b></span>
+                        <a href="#defaultLocation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>google.maps.LatLngLiteral</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    lat: 51.312801,
+    lng: 9.481544,
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/overview/overview.component.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deploymentsData"></a>
+                    <span class="name">
+                        <span ><b>deploymentsData</b></span>
+                        <a href="#deploymentsData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>OverviewDeploymentsListItem[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/overview/overview.component.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedColumns"></a>
+                    <span class="name">
+                        <span ><b>displayedColumns</b></span>
+                        <a href="#displayedColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;date&#x27;, &#x27;name&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/overview/overview.component.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="doughnut"></a>
+                    <span class="name">
+                        <span ><b>doughnut</b></span>
+                        <a href="#doughnut"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/app/components/overview/overview.component.ts:65</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fireBrigadeAddress"></a>
+                    <span class="name">
+                        <span ><b>fireBrigadeAddress</b></span>
+                        <a href="#fireBrigadeAddress"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/components/overview/overview.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fitContainer"></a>
+                    <span class="name">
+                        <span ><b>fitContainer</b></span>
+                        <a href="#fitContainer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/components/overview/overview.component.ts:52</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="geocoder"></a>
+                    <span class="name">
+                        <span ><b>geocoder</b></span>
+                        <a href="#geocoder"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>google.maps.Geocoder</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new google.maps.Geocoder()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/overview/overview.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="gradient"></a>
+                    <span class="name">
+                        <span ><b>gradient</b></span>
+                        <a href="#gradient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/components/overview/overview.component.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="height"></a>
+                    <span class="name">
+                        <span ><b>height</b></span>
+                        <a href="#height"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>300</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/components/overview/overview.component.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listSize"></a>
+                    <span class="name">
+                        <span ><b>listSize</b></span>
+                        <a href="#listSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/overview/overview.component.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadStatistics"></a>
+                    <span class="name">
+                        <span ><b>loadStatistics</b></span>
+                        <a href="#loadStatistics"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/overview/overview.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mapZoom"></a>
+                    <span class="name">
+                        <span ><b>mapZoom</b></span>
+                        <a href="#mapZoom"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>12</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/overview/overview.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="markers"></a>
+                    <span class="name">
+                        <span ><b>markers</b></span>
+                        <a href="#markers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/MarkerProperties.html" target="_self" >MarkerProperties[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/overview/overview.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="name"></a>
+                    <span class="name">
+                        <span ><b>name</b></span>
+                        <a href="#name"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Angular&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/components/overview/overview.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rawDeployments"></a>
+                    <span class="name">
+                        <span ><b>rawDeployments</b></span>
+                        <a href="#rawDeployments"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>OverviewDeploymentsListItem[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/components/overview/overview.component.ts:45</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showLabels"></a>
+                    <span class="name">
+                        <span ><b>showLabels</b></span>
+                        <a href="#showLabels"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/components/overview/overview.component.ts:66</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showLegend"></a>
+                    <span class="name">
+                        <span ><b>showLegend</b></span>
+                        <a href="#showLegend"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/components/overview/overview.component.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showXAxis"></a>
+                    <span class="name">
+                        <span ><b>showXAxis</b></span>
+                        <a href="#showXAxis"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/components/overview/overview.component.ts:56</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showXAxisLabel"></a>
+                    <span class="name">
+                        <span ><b>showXAxisLabel</b></span>
+                        <a href="#showXAxisLabel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/components/overview/overview.component.ts:60</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showYAxis"></a>
+                    <span class="name">
+                        <span ><b>showYAxis</b></span>
+                        <a href="#showYAxis"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/components/overview/overview.component.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showYAxisLabel"></a>
+                    <span class="name">
+                        <span ><b>showYAxisLabel</b></span>
+                        <a href="#showYAxisLabel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/components/overview/overview.component.ts:62</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="statisticsData"></a>
+                    <span class="name">
+                        <span ><b>statisticsData</b></span>
+                        <a href="#statisticsData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/components/overview/overview.component.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="timeline"></a>
+                    <span class="name">
+                        <span ><b>timeline</b></span>
+                        <a href="#timeline"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/components/overview/overview.component.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="view"></a>
+                    <span class="name">
+                        <span ><b>view</b></span>
+                        <a href="#view"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[number, number]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[600, 400]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/components/overview/overview.component.ts:53</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="width"></a>
+                    <span class="name">
+                        <span ><b>width</b></span>
+                        <a href="#width"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>700</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/components/overview/overview.component.ts:50</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="xAxisLabel"></a>
+                    <span class="name">
+                        <span ><b>xAxisLabel</b></span>
+                        <a href="#xAxisLabel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Wochentage&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">src/app/components/overview/overview.component.ts:61</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="yAxisLabel"></a>
+                    <span class="name">
+                        <span ><b>yAxisLabel</b></span>
+                        <a href="#yAxisLabel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Einsätze / Tag&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/components/overview/overview.component.ts:63</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, OnDestroy } from &#x27;@angular/core&#x27;;
+import { MarkerProperties } from &#x27;src/util/MarkerProperties&#x27;;
+import OverviewDeploymentsListItem from &#x27;src/util/OverviewDeploymentsListItem&#x27;;
+import { AppComponent } from &#x27;src/app/app.component&#x27;;
+import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { environment } from &#x27;src/environments/environment&#x27;;
+import { MapInfoWindow, MapMarker } from &#x27;@angular/google-maps&#x27;;
+
+/**
+ * @author Jannis Umbach
+ * @description
+ * This page is after the login the main page of the application. It displays several informations about the fire brigade
+ * and the user can interact with some of the informations, like create a new deplyoment or view the details of a deployment, view the map,
+ * view statistics, etc.
+ */
+
+@Component({
+  selector: &#x27;app-overview&#x27;,
+  templateUrl: &#x27;./overview.component.html&#x27;,
+  styleUrls: [&#x27;./overview.component.css&#x27;],
+})
+/**
+ * @module components/overview/OverviewComponent
+ */
+export class OverviewComponent implements OnDestroy, OnInit {
+  //map
+  mapZoom &#x3D; 12;
+  defaultLocation: google.maps.LatLngLiteral &#x3D; {
+    lat: 51.312801,
+    lng: 9.481544,
+  };
+  center: google.maps.LatLngLiteral &#x3D; this.defaultLocation;
+  markers: MarkerProperties[] &#x3D; [];
+  geocoder: google.maps.Geocoder &#x3D; new google.maps.Geocoder();
+  fireBrigadeAddress: string[] &#x3D; [];
+
+  //statistics
+  amountOfUsers: number &#x3D; 0;
+  loadStatistics: boolean &#x3D; false;
+  chart: any;
+
+  //Deployments list
+  displayedColumns &#x3D; [&#x27;date&#x27;, &#x27;name&#x27;];
+  deploymentsData: OverviewDeploymentsListItem[] &#x3D; [];
+  rawDeployments: OverviewDeploymentsListItem[] &#x3D; []; // used to re-fill the table on screen orientation change
+  listSize: number &#x3D; 1;
+
+  //chart
+  name &#x3D; &#x27;Angular&#x27;;
+  width: number &#x3D; 700;
+  height: number &#x3D; 300;
+  fitContainer: boolean &#x3D; false;
+  view: [number, number] &#x3D; [600, 400];
+
+  // options and inits for the chart
+  showXAxis &#x3D; true;
+  showYAxis &#x3D; true;
+  gradient &#x3D; true;
+  showLegend &#x3D; true;
+  showXAxisLabel &#x3D; false;
+  xAxisLabel &#x3D; &#x27;Wochentage&#x27;;
+  showYAxisLabel &#x3D; true;
+  yAxisLabel &#x3D; &#x27;Einsätze / Tag&#x27;;
+  timeline &#x3D; true;
+  doughnut &#x3D; true;
+  showLabels &#x3D; true;
+  statisticsData: any &#x3D; [
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+    { name: &#x27;&#x27;, value: 0 },
+  ];
+  colorScheme: any &#x3D; {
+    domain: [&#x27;#f99b7d&#x27;],
+  };
+
+  /**
+   *
+   * @param appComponent instance of the AppComponent to get access to global functions
+   * @param httpClient HttpClient to send requests to the backend
+   */
+  constructor(private appComponent: AppComponent, private httpClient: HttpClient) {}
+
+  /**
+   *
+   * @returns if the user is not logged in &#x3D;&#x3D;&gt; app component will route to home / if the user is not in a fire brigade &#x3D;&#x3D;&gt; app component will route to searchFireBrigade
+   * @description
+   * Will be called when the component is initialized. It checks if the user is logged in and if the user is in a fire brigade. Otherwise the user will be redirected to the login page or the searchFireBrigade page.
+   * Adds a dummy item to the deployments list to be able to get the list item height in computeListSize(). Adds a screen orientation listener to re-fill the deployments list on screen orientation change.
+   * Gets the deployments from the backend and fills the deployments list with the data. Adds a marker to the map and sets the amount of users in the fire brigade.
+   */
+  ngOnInit(): void {
+    if (!this.appComponent.authorize()) {
+      return;
+    }
+    if (!this.appComponent.checkFireBrigadeMembership()) {
+      return;
+    }
+    // add a dummy item to be able to get the list item height in computeListSize()
+    this.deploymentsData.push(new OverviewDeploymentsListItem());
+
+    screen.orientation.addEventListener(&#x27;change&#x27;, (event) &#x3D;&gt; {
+      setTimeout(() &#x3D;&gt; {
+        this.padDeployments(this.rawDeployments);
+      });
+    });
+
+    this.addMarker();
+    this.setUserAmountInformation();
+    this.getDeployments();
+  }
+
+  /**
+   * @description
+   * Gets the amount of users in the fire brigade from the backend.
+   */
+  setUserAmountInformation() {
+    this.httpClient.get&lt;any&gt;(environment.baseurl + &#x27;users&#x27;).subscribe({
+      next: (answer) &#x3D;&gt; {
+        for (let user of answer) {
+          if (user.fireBrigade &#x3D;&#x3D; this.appComponent.getCookie(&#x27;fireBrigadeId&#x27;)) {
+            this.amountOfUsers++;
+          }
+        }
+      },
+      error: (error) &#x3D;&gt; {
+        console.log(error);
+      },
+    });
+  }
+
+  /**
+   * @description
+   * Gets the deployments of the firebrigade from the backend and puts the data into the fillDeployments() function.
+   */
+  getDeployments() {
+    this.httpClient
+      .get&lt;any&gt;(environment.baseurl + &quot;deployments/&quot; + this.appComponent.getCookie(&#x27;fireBrigadeId&#x27;) + &#x27;/all-deployments&#x27; )
+      .subscribe({
+        next: (answer) &#x3D;&gt; {
+          this.fillDeployments(answer);
+        },
+        error: (error) &#x3D;&gt; {
+          console.log(error);
+        },
+      });
+  }
+
+  /**
+   *
+   * @param answer the answer from the backend --&gt; list of deployments
+   * @description
+   * Fills the deployments list with the data from the backend. Sorts the deployments by date. Puts the raw deploymentslist into the padDeployments() function to fill the list with dummy items.
+   * Calls the fillStatistics() function to fill the statistics.
+   */
+  fillDeployments(answer: any[]) {
+    this.deploymentsData &#x3D; [];
+    for (let i &#x3D; 0; i &lt; answer.length; i++) {
+      this.deploymentsData.push({
+        id: answer[i].deploymentId,
+        date: new Date(answer[i].date).toLocaleString([], {
+          day: &#x27;2-digit&#x27;,
+          month: &#x27;2-digit&#x27;,
+          year: &#x27;numeric&#x27;,
+        }),
+        unformattedDate: new Date(answer[i].date),
+        title: answer[i].deploymentTitle,
+      });
+    }
+    // newer deployments first
+    this.deploymentsData.sort((a, b) &#x3D;&gt; {
+      const dateA &#x3D; new Date(a.unformattedDate);
+      const dateB &#x3D; new Date(b.unformattedDate);
+      return dateB.getTime() - dateA.getTime();
+    });
+    this.rawDeployments &#x3D; [...this.deploymentsData]; // save the list without pad items
+    this.padDeployments(this.deploymentsData);
+    this.fillStatistics(answer);
+  }
+
+  /**
+   *
+   * @param deployments the raw deployments list
+   * @description
+   * Pads the deployments list with dummy items to fill the list so the amount of items fills the visible list size.
+   */
+  padDeployments(deployments: any[]) {
+    this.deploymentsData &#x3D; [...deployments];
+    this.computeListSize();
+    const size: number &#x3D; this.deploymentsData.length;
+    if (size &lt; this.listSize) {
+      for (let i &#x3D; 0; i &lt; this.listSize - size; i++) {
+        this.deploymentsData.push(new OverviewDeploymentsListItem());
+      }
+    }
+    this.deploymentsData &#x3D; [...this.deploymentsData];
+  }
+
+  /**
+   * @description
+   * Computes the list size (amount of items in the list) based on the dimensions of the list container and the list item height.
+   */
+  computeListSize() {
+    const height: number &#x3D; Math.floor(document.querySelector(&#x27;#deployments-list&#x27;)?.clientHeight!);
+    const headerHeight: number &#x3D; Math.floor(document.querySelector(&#x27;#list-header&#x27;)?.clientHeight!);
+    const itemHeight: number &#x3D; Math.floor(document.getElementsByClassName(&#x27;list-item&#x27;).item(0)?.clientHeight!);
+    this.listSize &#x3D; Math.floor((height - headerHeight) / itemHeight);
+  }
+
+  /**
+   *
+   * @param answer the answer from the backend --&gt; list of deployments
+   * @description
+   * Fills the statistics with the data from the backend. The statistics show the amount of deployments per day in the last 14 days.
+   */
+  fillStatistics(answer: any) {
+    for (let i &#x3D; 14; i &gt;&#x3D; 0; i--) {
+      let day &#x3D; new Date();
+      day.setDate(day.getDate() - i);
+      this.statisticsData[14 - i].name &#x3D; day.toLocaleDateString();
+      for (let deployment of answer) {
+        let deploymentDate &#x3D; new Date(deployment.date);
+        if (deploymentDate.toLocaleDateString() &#x3D;&#x3D; day.toLocaleDateString()) {
+          this.statisticsData[14 - i].value &#x3D; this.statisticsData[14 - i].value + 1;
+        }
+      }
+    }
+    setTimeout(() &#x3D;&gt; {
+      // somehow this causes an error when also displaying the tasks when no timeout is used.
+      this.loadStatistics &#x3D; true;
+    }, 300);
+  }
+
+  ngOnDestroy(): void {}
+
+  /**
+   * @description
+   * Adds a marker to the map. The marker is the fire brigade location.
+   */
+  addMarker(): void {
+    this.httpClient.get&lt;any&gt;(environment.baseurl + &#x27;users/&#x27; + this.appComponent.getCookie(&#x27;userId&#x27;)).subscribe({
+      next: (answer) &#x3D;&gt; {
+        this.fireBrigadeAddress &#x3D; [
+          answer.user.fireBrigade.address.split(&#x27;,&#x27;)[0],
+          answer.user.fireBrigade.address.split(&#x27;,&#x27;)[1],
+        ];
+        this.geocoder.geocode({ address: answer.user.fireBrigade.address }, (results: any, status) &#x3D;&gt; {
+          if (results !&#x3D; null) {
+            let location: any &#x3D; results[0].geometry.location;
+            this.markers.push({
+              position: {
+                lat: location.lat(),
+                lng: location.lng(),
+              },
+              label: {
+                color: &#x27;#000000&#x27;,
+                text: &#x27; &#x27;,
+              },
+              title: answer.user.fireBrigade.name,
+              id: &#x27;&#x27;,
+              options: { icon: &#x27;assets/img/fire-station.png&#x27; }, //animation: google.maps.Animation.BOUNCE
+            });
+            this.center &#x3D; location;
+          }
+        });
+      },
+      error: (error) &#x3D;&gt; {
+        console.log(error);
+      },
+    });
+  }
+
+  routeTo(route: string) {
+    this.appComponent.routeTo(route);
+  }
+
+  /**
+   *
+   * @param id the id of the deployment
+   * @description
+   * Routes to the deployment details page.
+   */
+  showDeployment(id: string): void {
+    this.routeTo(&#x27;deployment/&#x27; + id);
+  }
+
+  /**
+   *
+   * @param marker the marker that was clicked
+   * @param infoWindow the info window that should be opened
+   * @description
+   * Opens the info window when the user clicks on the map marker.
+   */
+  public openInfoWindow(marker: MapMarker, infoWindow: MapInfoWindow) {
+    infoWindow.open(marker);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;content-container&quot;&gt;
+  &lt;div id&#x3D;&quot;deployment&quot;&gt;
+    &lt;div style&#x3D;&quot;height: 100%&quot;&gt;
+      &lt;!-- &lt;canvas id&#x3D;&quot;MyChart&quot;&gt;&lt;/canvas&gt; --&gt;
+      &lt;!-- &lt;ngx-charts-bar-vertical [view]&#x3D;&quot;view&quot; [results]&#x3D;&quot;single&quot;&gt; &lt;/ngx-charts-bar-vertical&gt; --&gt;
+      &lt;!-- &lt;div *ngIf&#x3D;&quot;loadStatistics&quot; style&#x3D;&quot;height: 100%&quot;&gt;
+        &lt;plotly-plot
+          [data]&#x3D;&quot;graph.data&quot;
+          [layout]&#x3D;&quot;graph.layout&quot;
+          [useResizeHandler]&#x3D;&quot;true&quot;
+          [style]&#x3D;&quot;{ width: &#x27;100%&#x27;, height: &#x27;100%&#x27; }&quot;&gt;&lt;/plotly-plot&gt;
+      &lt;/div&gt; --&gt;
+      &lt;p style&#x3D;&quot;margin-top: 0.5rem&quot;&gt;Einsätze der letzten 2 Wochen:&lt;/p&gt;
+      &lt;div *ngIf&#x3D;&quot;loadStatistics&quot; #containerRef id&#x3D;&quot;statistics-containter&quot;&gt;
+        &lt;ngx-charts-bar-vertical
+          [view]&#x3D;&quot;[containerRef.clientWidth, containerRef.clientHeight]&quot;
+          [scheme]&#x3D;&quot;colorScheme&quot;
+          [results]&#x3D;&quot;statisticsData&quot;
+          [xAxis]&#x3D;&quot;showXAxis&quot;
+          [yAxis]&#x3D;&quot;showYAxis&quot;
+          [title]&#x3D;&quot;&#x27;Einsätze der letzten 2 Wochen&#x27;&quot;
+          [showXAxisLabel]&#x3D;&quot;showXAxisLabel&quot;
+          [showYAxisLabel]&#x3D;&quot;showYAxisLabel&quot;
+          [xAxisLabel]&#x3D;&quot;xAxisLabel&quot;
+          [yAxisLabel]&#x3D;&quot;yAxisLabel&quot;&gt;
+        &lt;/ngx-charts-bar-vertical&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id&#x3D;&quot;newDeployment&quot;&gt;
+    &lt;div&gt;
+      &lt;h1&gt;Einsatz hinzufügen&lt;/h1&gt;
+      &lt;a routerLink&#x3D;&quot;/addDeployment&quot; routerLinkActive&#x3D;&quot;active&quot; id&#x3D;&quot;add-deployment-button&quot;
+        &gt;&lt;button class&#x3D;&quot;red-button custom-red-button&quot;&gt;Hinzufügen&lt;/button&gt;&lt;/a
+      &gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id&#x3D;&quot;map&quot;&gt;
+    &lt;google-map height&#x3D;&quot;100%&quot; width&#x3D;&quot;100%&quot; [center]&#x3D;&quot;center&quot; [zoom]&#x3D;&quot;mapZoom&quot;
+      &gt;&lt;map-marker
+        *ngFor&#x3D;&quot;let marker of markers&quot;
+        #marker1&#x3D;&quot;mapMarker&quot;
+        [position]&#x3D;&quot;marker.position&quot;
+        [label]&#x3D;&quot;marker.label&quot;
+        [title]&#x3D;&quot;marker.title&quot;
+        [options]&#x3D;&quot;marker.options&quot;
+        (mapClick)&#x3D;&quot;openInfoWindow(marker1, infoWindow)&quot;&gt;
+      &lt;/map-marker
+      &gt;&lt;map-info-window #infoWindow&#x3D;&quot;mapInfoWindow&quot;&gt;
+        &lt;h3&gt;Standort deiner Feuerwehr&lt;/h3&gt;
+        &lt;p&gt;
+          &lt;u&gt;&lt;b&gt;Adresse:&lt;/b&gt;&lt;/u&gt;
+        &lt;/p&gt;
+        &lt;p&gt;{{ fireBrigadeAddress[0] }}&lt;/p&gt;
+        &lt;p&gt;{{ fireBrigadeAddress[1] }}&lt;/p&gt;&lt;/map-info-window
+      &gt;&lt;/google-map
+    &gt;
+  &lt;/div&gt;
+  &lt;div id&#x3D;&quot;deployments-list&quot;&gt;
+    &lt;table mat-table [dataSource]&#x3D;&quot;deploymentsData&quot;&gt;
+      &lt;!-- Position Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;date&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;Datum&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot;&gt;
+          {{ element.date }}
+        &lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;!-- Name Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;name&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;Titel&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot;&gt;
+          &lt;div style&#x3D;&quot;display: flex; justify-content: space-between&quot; *ngIf&#x3D;&quot;element.id&quot;&gt;
+            &lt;span&gt;{{ element.title }}&lt;/span&gt;
+            &lt;mat-icon (click)&#x3D;&quot;showDeployment(element.id)&quot; style&#x3D;&quot;color: var(--secondary-color)&quot;&gt;info&lt;/mat-icon&gt;
+          &lt;/div&gt;
+        &lt;/td&gt;
+      &lt;/ng-container&gt;
+      &lt;tr id&#x3D;&quot;list-header&quot; mat-header-row *matHeaderRowDef&#x3D;&quot;displayedColumns; sticky: true&quot;&gt;&lt;/tr&gt;
+      &lt;tr class&#x3D;&quot;list-item&quot; mat-row *matRowDef&#x3D;&quot;let row; columns: displayedColumns&quot;&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;div id&#x3D;&quot;member&quot;&gt;
+    &lt;div&gt;
+      &lt;h1&gt;Aktuelle Mitgliedszahlen&lt;/h1&gt;
+      &lt;div class&#x3D;&quot;member-amount-container&quot;&gt;
+        &lt;div class&#x3D;&quot;d-flex flex-row align-items-center amount-of-users-container&quot;&gt;
+          &lt;mat-icon id&#x3D;&quot;mat-icon-group&quot;&gt;group&lt;/mat-icon&gt;
+          &lt;p&gt;{{ amountOfUsers }}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;a routerLink&#x3D;&quot;/memberOverview&quot; routerLinkActive&#x3D;&quot;active&quot; id&#x3D;&quot;show-member&quot;
+          &gt;&lt;button class&#x3D;&quot;red-button&quot;&gt;Mitglieder anzeigen&lt;/button&gt;&lt;/a
+        &gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- &lt;div id&#x3D;&quot;chat&quot; style&#x3D;&quot;display: flex; justify-content: center; align-items: center&quot;&gt;&lt;b&gt;CHAT&lt;/b&gt;&lt;/div&gt; --&gt;
+  &lt;div id&#x3D;&quot;calendar&quot; style&#x3D;&quot;width: 100%; height: 100%&quot;&gt;
+    &lt;app-calendar&gt;&lt;/app-calendar&gt;
+  &lt;/div&gt;
+  &lt;div id&#x3D;&quot;notes&quot; style&#x3D;&quot;width: 100%; height: 100%&quot;&gt;
+    &lt;app-tasks style&#x3D;&quot;display: flex; justify-content: center; height: 100%&quot;&gt;&lt;/app-tasks&gt;
+    &lt;!-- &lt;img src&#x3D;&quot;../../../assets/img/demo.png&quot; alt&#x3D;&quot;&quot; height&#x3D;&quot;300px&quot; width&#x3D;&quot;400px&quot; /&gt;
+    &lt;div style&#x3D;&quot;display: flex; justify-content: center&quot;&gt;
+      &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;red-input&quot; placeholder&#x3D;&quot;new Task&quot; /&gt;
+      &lt;button class&#x3D;&quot;grey-button&quot; style&#x3D;&quot;width: fit-content&quot;&gt;Add&lt;/button&gt;
+    &lt;/div&gt; --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./overview.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.content-container {
+  display: grid;
+  height: 100%;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr;
+  grid-template-areas:
+    &quot;deployment deployment newDeployment deploymentsList&quot;
+    &quot;deployment deployment member deploymentsList&quot;
+    &quot;notes calendar calendar deploymentsList&quot;
+    &quot;map map map map&quot;;
+  grid-gap: 0.2rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  text-align: center;
+  border-top: 1px solid grey;
+  grid-auto-flow: row;
+  grid-auto-rows: 25%;
+  overflow-x: scroll;
+}
+
+#deployment {
+  grid-area: deployment;
+  /* background-color: #a7ffeb; */
+  background-color: #fff;
+  border-radius: var(--main-radius);
+  padding-top: var(--main-padding);
+  text-align: center;
+  min-height: 325px;
+  /* display: flex;
+  align-items: center;
+  justify-content: center; */
+  /* min-height: 400px; */
+  /* padding-top: 5rem; */
+}
+
+#statistics-containter {
+  width: 100%;
+  height: 90%;
+}
+
+#newDeployment {
+  grid-area: newDeployment;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+#newDeployment &gt; div:first-of-type {
+  width: 90%;
+  height: 90%;
+  border: 2px solid grey;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+#newDeployment &gt; div:first-of-type &gt; button {
+  width: 100px;
+  height: 50px;
+  margin-top: 2rem;
+}
+
+#deployments-list {
+  grid-area: deploymentsList;
+  overflow: auto;
+  height: 100%;
+  min-height: 300px;
+}
+
+#add-deployment-button {
+  margin-top: 2rem;
+}
+
+table {
+  width: 100%;
+}
+
+.table-header {
+  background-color: #004d40;
+  color: red;
+}
+
+.table-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+#member {
+  grid-area: member;
+  min-height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#member &gt; div:first-of-type {
+  width: 90%;
+  height: 90%;
+  border: 2px solid grey;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.member-amount-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.member-amount-container &gt; div:first-of-type {
+  margin-bottom: 1rem;
+  background-color: rgb(139, 172, 170, 0.4);
+  border-radius: var(--border-radius);
+  padding: 0.5rem 1rem;
+}
+
+.member-amount-container &gt; div:first-of-type &gt; p {
+  margin: 0;
+  font-size: 1.5rem;
+  margin-left: 1rem;
+}
+
+#mat-icon-group {
+  width: 30px;
+  height: 30px;
+  font-size: 2rem;
+}
+
+#map {
+  grid-area: map;
+  /* background-color: #64ffda; */
+  min-height: 400px;
+}
+
+/* #chat {
+  grid-area: chat;
+  background-color: #64ffda;
+  min-height: 300px;
+} */
+
+#notes {
+  grid-area: notes;
+  /* background-color: #64ff6c; */
+  height: 100%;
+  min-height: 400px;
+}
+
+#calendar {
+  grid-area: calendar;
+  /* background-color: #6488ff; */
+  min-height: 400px;
+}
+
+.custom-red-button {
+  width: fit-content;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (max-width: 1600px) {
+  #member h1 {
+    font-size: 1.2rem;
+  }
+
+  #newDeployment h1 {
+    font-size: 1.2rem;
+  }
+
+  #mat-icon-group {
+    width: 30px;
+    height: 30px;
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 1205px) {
+  #member h1 {
+    font-size: 1rem;
+  }
+
+  #newDeployment h1 {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .content-container {
+    grid-template-columns: 100%;
+    grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    grid-template-areas:
+      &quot;deployment&quot;
+      &quot;newDeployment&quot;
+      &quot;member&quot;
+      &quot;deploymentsList&quot;
+      &quot;calendar&quot;
+      &quot;notes&quot;
+      &quot;map&quot;;
+  }
+
+  #deployments-list {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #newDeployment h1 {
+    font-size: 1.5rem;
+  }
+
+  #member h1 {
+    font-size: 1.5rem;
+  }
+
+  #map {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #notes {
+    width: 90% !important;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 1rem;
+  }
+
+  #calendar {
+    width: 90% !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 1205px) and (max-height: 775px) {
+  #member h1 {
+    margin: 0 0 0.3rem;
+  }
+
+  .amount-of-users-container {
+    margin-bottom: 0.3rem;
+  }
+}
+
+@media (max-width: 400px) {
+  #member h1 {
+    font-size: 1.2rem;
+  }
+
+  #newDeployment h1 {
+    font-size: 1.2rem;
+  }
+
+  #mat-icon-group {
+    width: 30px;
+    height: 30px;
+    font-size: 2rem;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="content-container">  <div id="deployment">    <div style="height: 100%">      <!-- <canvas id="MyChart"></canvas> -->      <!-- <ngx-charts-bar-vertical [view]="view" [results]="single"> </ngx-charts-bar-vertical> -->      <!-- <div *ngIf="loadStatistics" style="height: 100%">        <plotly-plot          [data]="graph.data"          [layout]="graph.layout"          [useResizeHandler]="true"          [style]="{ width: \'100%\', height: \'100%\' }"></plotly-plot>      </div> -->      <p style="margin-top: 0.5rem">Einsätze der letzten 2 Wochen:</p>      <div *ngIf="loadStatistics" #containerRef id="statistics-containter">        <ngx-charts-bar-vertical          [view]="[containerRef.clientWidth, containerRef.clientHeight]"          [scheme]="colorScheme"          [results]="statisticsData"          [xAxis]="showXAxis"          [yAxis]="showYAxis"          [title]="\'Einsätze der letzten 2 Wochen\'"          [showXAxisLabel]="showXAxisLabel"          [showYAxisLabel]="showYAxisLabel"          [xAxisLabel]="xAxisLabel"          [yAxisLabel]="yAxisLabel">        </ngx-charts-bar-vertical>      </div>    </div>  </div>  <div id="newDeployment">    <div>      <h1>Einsatz hinzufügen</h1>      <a routerLink="/addDeployment" routerLinkActive="active" id="add-deployment-button"        ><button class="red-button custom-red-button">Hinzufügen</button></a      >    </div>  </div>  <div id="map">    <google-map height="100%" width="100%" [center]="center" [zoom]="mapZoom"      ><map-marker        *ngFor="let marker of markers"        #marker1="mapMarker"        [position]="marker.position"        [label]="marker.label"        [title]="marker.title"        [options]="marker.options"        (mapClick)="openInfoWindow(marker1, infoWindow)">      </map-marker      ><map-info-window #infoWindow="mapInfoWindow">        <h3>Standort deiner Feuerwehr</h3>        <p>          <u><b>Adresse:</b></u>        </p>        <p>{{ fireBrigadeAddress[0] }}</p>        <p>{{ fireBrigadeAddress[1] }}</p></map-info-window      ></google-map    >  </div>  <div id="deployments-list">    <table mat-table [dataSource]="deploymentsData">      <!-- Position Column -->      <ng-container matColumnDef="date">        <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)">Datum</th>        <td mat-cell *matCellDef="let element">          {{ element.date }}        </td>      </ng-container>      <!-- Name Column -->      <ng-container matColumnDef="name">        <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)">Titel</th>        <td mat-cell *matCellDef="let element">          <div style="display: flex; justify-content: space-between" *ngIf="element.id">            <span>{{ element.title }}</span>            <mat-icon (click)="showDeployment(element.id)" style="color: var(--secondary-color)">info</mat-icon>          </div>        </td>      </ng-container>      <tr id="list-header" mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>      <tr class="list-item" mat-row *matRowDef="let row; columns: displayedColumns"></tr>    </table>  </div>  <div id="member">    <div>      <h1>Aktuelle Mitgliedszahlen</h1>      <div class="member-amount-container">        <div class="d-flex flex-row align-items-center amount-of-users-container">          <mat-icon id="mat-icon-group">group</mat-icon>          <p>{{ amountOfUsers }}</p>        </div>        <a routerLink="/memberOverview" routerLinkActive="active" id="show-member"          ><button class="red-button">Mitglieder anzeigen</button></a        >      </div>    </div>  </div>  <!-- <div id="chat" style="display: flex; justify-content: center; align-items: center"><b>CHAT</b></div> -->  <div id="calendar" style="width: 100%; height: 100%">    <app-calendar></app-calendar>  </div>  <div id="notes" style="width: 100%; height: 100%">    <app-tasks style="display: flex; justify-content: center; height: 100%"></app-tasks>    <!-- <img src="../../../assets/img/demo.png" alt="" height="300px" width="400px" />    <div style="display: flex; justify-content: center">      <input type="text" class="red-input" placeholder="new Task" />      <button class="grey-button" style="width: fit-content">Add</button>    </div> -->  </div></div></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'OverviewComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'OverviewComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

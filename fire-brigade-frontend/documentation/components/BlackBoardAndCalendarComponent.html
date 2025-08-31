@@ -1,0 +1,2850 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  BlackBoardAndCalendarComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>This component provides two functionalities: The black board and the calendar.
+It consists of a list which displays the black board entries and from which
+they can be assigned/finished. Furthermore, there is a list which displays all
+calendar appointments. Below the lists are input areas, from which black board
+entries and calendar appointments can be added.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-black-board-and-calendar</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./black-board-and-calendar.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./black-board-and-calendar.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#appointments" >appointments</a>
+                            </li>
+                            <li>
+                                <a href="#blackBoardListEntries" >blackBoardListEntries</a>
+                            </li>
+                            <li>
+                                <a href="#calendarListEntries" >calendarListEntries</a>
+                            </li>
+                            <li>
+                                <a href="#displayedBlackBoardColumns" >displayedBlackBoardColumns</a>
+                            </li>
+                            <li>
+                                <a href="#displayedCalendarColumns" >displayedCalendarColumns</a>
+                            </li>
+                            <li>
+                                <a href="#entries" >entries</a>
+                            </li>
+                            <li>
+                                <a href="#formGroup1" >formGroup1</a>
+                            </li>
+                            <li>
+                                <a href="#formGroup2" >formGroup2</a>
+                            </li>
+                            <li>
+                                <a href="#listSize" >listSize</a>
+                            </li>
+                            <li>
+                                <a href="#users" >users</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#assignToUser" >assignToUser</a>
+                            </li>
+                            <li>
+                                <a href="#computeListSize" >computeListSize</a>
+                            </li>
+                            <li>
+                                <a href="#fillAppointmentList" >fillAppointmentList</a>
+                            </li>
+                            <li>
+                                <a href="#fillEntryList" >fillEntryList</a>
+                            </li>
+                            <li>
+                                <a href="#getAppointments" >getAppointments</a>
+                            </li>
+                            <li>
+                                <a href="#getDateString" >getDateString</a>
+                            </li>
+                            <li>
+                                <a href="#getEntries" >getEntries</a>
+                            </li>
+                            <li>
+                                <a href="#getMembers" >getMembers</a>
+                            </li>
+                            <li>
+                                <a href="#getName" >getName</a>
+                            </li>
+                            <li>
+                                <a href="#isAssigned" >isAssigned</a>
+                            </li>
+                            <li>
+                                <a href="#isAssignedToUser" >isAssignedToUser</a>
+                            </li>
+                            <li>
+                                <a href="#isLeader" >isLeader</a>
+                            </li>
+                            <li>
+                                <a href="#isOldDate" >isOldDate</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#postAppointment" >postAppointment</a>
+                            </li>
+                            <li>
+                                <a href="#postEntry" >postEntry</a>
+                            </li>
+                            <li>
+                                <a href="#postFinishEntry" >postFinishEntry</a>
+                            </li>
+                            <li>
+                                <a href="#routeTo" >routeTo</a>
+                            </li>
+                            <li>
+                                <a href="#setColumns" >setColumns</a>
+                            </li>
+                            <li>
+                                <a href="#setProfilePicture" >setProfilePicture</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(appComponent: <a href="../components/AppComponent.html" target="_self">AppComponent</a>, http: HttpClient)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:59</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>appComponent</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/AppComponent.html" target="_self" >AppComponent</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Instance of the AppComponent to get access to global functions.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>http</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Http client used to send requests to the backend.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="assignToUser"></a>
+                    <span class="name">
+                        <span ><b>assignToUser</b></span>
+                        <a href="#assignToUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>assignToUser(entry: <a href="../classes/BlackBoardEntry.html" target="_self">BlackBoardEntry</a>, assignTo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="308"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:308</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a post request to the backend to assign the given entry to the user identified
+by the given user id (assignTo).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>entry</td>
+                                            <td>
+                                                            <code><a href="../classes/BlackBoardEntry.html" target="_self" >BlackBoardEntry</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Entry to be assigned.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>assignTo</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>User id of the user to whom the entry should be assigned.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="computeListSize"></a>
+                    <span class="name">
+                        <span ><b>computeListSize</b></span>
+                        <a href="#computeListSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>computeListSize()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="220"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:220</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Computes the amount of items (listSize) that can fit inside the given space
+for the various lists.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fillAppointmentList"></a>
+                    <span class="name">
+                        <span ><b>fillAppointmentList</b></span>
+                        <a href="#fillAppointmentList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>fillAppointmentList(answer: <a href="../classes/Appointment.html" target="_self">Appointment[]</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="200"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:200</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Fills the calendar appointment list with all the given appointments. If there
+are less items than would fit in the given space, the remaining space will be filled
+with empty items.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>answer</td>
+                                            <td>
+                                                            <code><a href="../classes/Appointment.html" target="_self" >Appointment[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>List of calendar appointments to fill the appointment list with.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fillEntryList"></a>
+                    <span class="name">
+                        <span ><b>fillEntryList</b></span>
+                        <a href="#fillEntryList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>fillEntryList(answer: BlackBoardEntry[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="166"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:166</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Fills the black board entry list with all the given black board entries. If there
+are less items than would fit in the given space, the remaining space will be filled
+with empty items. Furthmore, if an entry is assigned to a user who has a profile picture,
+the profile picture will be loaded.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>answer</td>
+                                            <td>
+                                                        <code>BlackBoardEntry[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>List of black board entries to fill the entry list with.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getAppointments"></a>
+                    <span class="name">
+                        <span ><b>getAppointments</b></span>
+                        <a href="#getAppointments"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getAppointments()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="152"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:152</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the calendar appointments of the current fire brigade from the backend.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDateString"></a>
+                    <span class="name">
+                        <span ><b>getDateString</b></span>
+                        <a href="#getDateString"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDateString(date: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="348"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:348</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Transforms a date string as it is stored in the backend to a normal readible layout.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">getDateString(&#39;2023-12-08T12:00&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>date</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Date string in the YYYY-MM-DDTHH:MM format.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Date string in the &#39;DD.MM.YYYY, HH:MM Uhr&#39; format.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getEntries"></a>
+                    <span class="name">
+                        <span ><b>getEntries</b></span>
+                        <a href="#getEntries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getEntries()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="140"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:140</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the black board entries of the current fire brigade from the backend.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getMembers"></a>
+                    <span class="name">
+                        <span ><b>getMembers</b></span>
+                        <a href="#getMembers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getMembers()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="124"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:124</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the members of the current fire brigade from the backend.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getName"></a>
+                    <span class="name">
+                        <span ><b>getName</b></span>
+                        <a href="#getName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getName(nameString: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="267"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:267</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Takes a name string which is separated by a semicolon and replaces the semicolon with a space. Used
+to transform the name strings obtained from the backend into a normal readible layout.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">getName(&#39;Max;Mustermann&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>nameString</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>A string which contains the first and last name of a user separated by a semicolon.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>The given string, but the semicolon is replaced with a space.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isAssigned"></a>
+                    <span class="name">
+                        <span ><b>isAssigned</b></span>
+                        <a href="#isAssigned"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isAssigned(entry: <a href="../classes/BlackBoardEntry.html" target="_self">BlackBoardEntry</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="233"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:233</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks whether the given black board entry is assigned to
+any user or not.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>entry</td>
+                                            <td>
+                                                            <code><a href="../classes/BlackBoardEntry.html" target="_self" >BlackBoardEntry</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>An entry to be checked whether it is assigned.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True if the black board entry is assigned, otherwise False.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isAssignedToUser"></a>
+                    <span class="name">
+                        <span ><b>isAssignedToUser</b></span>
+                        <a href="#isAssignedToUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isAssignedToUser(entry: <a href="../classes/BlackBoardEntry.html" target="_self">BlackBoardEntry</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="243"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:243</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks whether the given black board entry is assigned to
+the own user or not.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>entry</td>
+                                            <td>
+                                                            <code><a href="../classes/BlackBoardEntry.html" target="_self" >BlackBoardEntry</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>An entry to be checked whether it is assigned to the own user.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True if the black board entry is assigned to the own user, otherwise False.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLeader"></a>
+                    <span class="name">
+                        <span ><b>isLeader</b></span>
+                        <a href="#isLeader"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isLeader()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="255"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:255</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks whether the own user has the leader position (Wehrleiter/in) or not.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True if the own user has the leader position (Wehrleiter/in), otherwise False.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isOldDate"></a>
+                    <span class="name">
+                        <span ><b>isOldDate</b></span>
+                        <a href="#isOldDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isOldDate(appointment: <a href="../classes/Appointment.html" target="_self">Appointment</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="368"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:368</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks whether the date of an appointment is in the past (&#39;old&#39;) or not.
+Used to display old dates differently in the list.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>appointment</td>
+                                            <td>
+                                                            <code><a href="../classes/Appointment.html" target="_self" >Appointment</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Appointment to be checked whether its date is in the past.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True if the date of the appointment is in the past, otherwise False.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="73"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:73</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Entry point of the component. Ensures that the user is logged in and member of a fire brigade.
+Initializes the lists and the orientation listener.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>If the user is not logged in, the app component will route to the home component (login page). If the user is logged in but not member of a fire brigade, it will route to the &quot;Search Fire Brigade&quot; page.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="postAppointment"></a>
+                    <span class="name">
+                        <span ><b>postAppointment</b></span>
+                        <a href="#postAppointment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>postAppointment()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="324"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:324</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a post request to the backend to store a new calendar appointment in the database.
+The description and the date is taken from the inputs.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="postEntry"></a>
+                    <span class="name">
+                        <span ><b>postEntry</b></span>
+                        <a href="#postEntry"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>postEntry()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="275"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:275</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a post request to the backend to store a new black board entry in the database.
+The title is taken from the input field.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="postFinishEntry"></a>
+                    <span class="name">
+                        <span ><b>postFinishEntry</b></span>
+                        <a href="#postFinishEntry"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>postFinishEntry(entryId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="295"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:295</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a post request to the backend to finish the entry identified by the given id.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>entryId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the entry which should be finished.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routeTo"></a>
+                    <span class="name">
+                        <span ><b>routeTo</b></span>
+                        <a href="#routeTo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>routeTo(route: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="396"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:396</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calls the routeTo function of the app component to route to the given route.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">routeTo(&#39;overview&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>route</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Route to which the user will be redirected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setColumns"></a>
+                    <span class="name">
+                        <span ><b>setColumns</b></span>
+                        <a href="#setColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setColumns()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="113"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:113</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sets the calendar list columns, so that the padding column is removed for small screen widths.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setProfilePicture"></a>
+                    <span class="name">
+                        <span ><b>setProfilePicture</b></span>
+                        <a href="#setProfilePicture"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setProfilePicture(user: <a href="../classes/User.html" target="_self">User</a>, entryId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="378"
+                                    class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:378</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sets the profile picture of a given user on a black board entry which is
+assigned to the user.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="../classes/User.html" target="_self" >User</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>User to whom the entry is assigned, has a profilePicture field.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>entryId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Entry which is assigned to the given user.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="appointments"></a>
+                    <span class="name">
+                        <span ><b>appointments</b></span>
+                        <a href="#appointments"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/Appointment.html" target="_self" >Appointment[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="blackBoardListEntries"></a>
+                    <span class="name">
+                        <span ><b>blackBoardListEntries</b></span>
+                        <a href="#blackBoardListEntries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>BlackBoardEntry[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="calendarListEntries"></a>
+                    <span class="name">
+                        <span ><b>calendarListEntries</b></span>
+                        <a href="#calendarListEntries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/Appointment.html" target="_self" >Appointment[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedBlackBoardColumns"></a>
+                    <span class="name">
+                        <span ><b>displayedBlackBoardColumns</b></span>
+                        <a href="#displayedBlackBoardColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;assignment&#x27;, &#x27;title&#x27;, &#x27;finish&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedCalendarColumns"></a>
+                    <span class="name">
+                        <span ><b>displayedCalendarColumns</b></span>
+                        <a href="#displayedCalendarColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;date&#x27;, &#x27;description&#x27;, &#x27;pad&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="entries"></a>
+                    <span class="name">
+                        <span ><b>entries</b></span>
+                        <a href="#entries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>BlackBoardEntry[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formGroup1"></a>
+                    <span class="name">
+                        <span ><b>formGroup1</b></span>
+                        <a href="#formGroup1"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup({
+    title: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    entryCheckBox: new FormControl(false, [Validators.required]),
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:42</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formGroup2"></a>
+                    <span class="name">
+                        <span ><b>formGroup2</b></span>
+                        <a href="#formGroup2"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup({
+    description: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    date: new FormControl(&#x27;&#x27;, [Validators.required]),
+    appointmentCheckBox: new FormControl(false, [Validators.required]),
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listSize"></a>
+                    <span class="name">
+                        <span ><b>listSize</b></span>
+                        <a href="#listSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="users"></a>
+                    <span class="name">
+                        <span ><b>users</b></span>
+                        <a href="#users"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/User.html" target="_self" >User[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/black-board-and-calendar/black-board-and-calendar.component.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { FormControl, FormGroup, Validators } from &#x27;@angular/forms&#x27;;
+import { AppComponent } from &#x27;src/app/app.component&#x27;;
+import AssignEntryDto from &#x27;src/dto/assignEntryDto&#x27;;
+import PostAppointmentDto from &#x27;src/dto/postAppointmentDto&#x27;;
+import PostBlackBoardEntryDto from &#x27;src/dto/postBlackBoardEntryDto&#x27;;
+import { environment } from &#x27;src/environments/environment&#x27;;
+import Appointment from &#x27;src/model/appointment&#x27;;
+import BlackBoardEntry from &#x27;src/model/blackBoardEntry&#x27;;
+import User from &#x27;src/model/user&#x27;;
+import Constants from &#x27;src/util/constants&#x27;;
+import { Buffer } from &#x27;buffer&#x27;;
+
+/**
+ * @author Marius Tews
+ * This component provides two functionalities: The black board and the calendar.
+ * It consists of a list which displays the black board entries and from which
+ * they can be assigned/finished. Furthermore, there is a list which displays all
+ * calendar appointments. Below the lists are input areas, from which black board
+ * entries and calendar appointments can be added.
+ */
+
+@Component({
+  selector: &#x27;app-black-board-and-calendar&#x27;,
+  templateUrl: &#x27;./black-board-and-calendar.component.html&#x27;,
+  styleUrls: [&#x27;./black-board-and-calendar.component.css&#x27;],
+})
+/**
+ * @module components/black-board-and-calendar/BlackBoardAndCalendarComponent
+ */
+export class BlackBoardAndCalendarComponent implements OnInit {
+  blackBoardListEntries: BlackBoardEntry[] &#x3D; [];
+  entries: BlackBoardEntry[] &#x3D; [];
+  displayedBlackBoardColumns: string[] &#x3D; [&#x27;assignment&#x27;, &#x27;title&#x27;, &#x27;finish&#x27;];
+  calendarListEntries: Appointment[] &#x3D; [];
+  appointments: Appointment[] &#x3D; [];
+  displayedCalendarColumns: string[] &#x3D; [&#x27;date&#x27;, &#x27;description&#x27;, &#x27;pad&#x27;];
+  listSize: number &#x3D; 1;
+  users: User[] &#x3D; [];
+
+  formGroup1 &#x3D; new FormGroup({
+    title: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    entryCheckBox: new FormControl(false, [Validators.required]),
+  });
+
+  formGroup2 &#x3D; new FormGroup({
+    description: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    date: new FormControl(&#x27;&#x27;, [Validators.required]),
+    appointmentCheckBox: new FormControl(false, [Validators.required]),
+  });
+
+  /**
+   *
+   * @param appComponent Instance of the AppComponent to get access to global functions.
+   * @param http Http client used to send requests to the backend.
+   */
+  constructor(private appComponent: AppComponent, private http: HttpClient) {}
+
+  /**
+   * Entry point of the component. Ensures that the user is logged in and member of a fire brigade.
+   * Initializes the lists and the orientation listener.
+   * @returns If the user is not logged in, the app component will route to the home component (login page). If the user is logged in but not member of a fire brigade, it will route to the &quot;Search Fire Brigade&quot; page.
+   */
+  ngOnInit() {
+    if (!this.appComponent.authorize()) {
+      return;
+    }
+    if (!this.appComponent.checkFireBrigadeMembership()) {
+      return;
+    }
+
+    // add dummy items to be able to get the list item height in computeListSize()
+    this.blackBoardListEntries &#x3D; [new BlackBoardEntry()];
+    this.calendarListEntries &#x3D; [new Appointment()];
+
+    screen.orientation.addEventListener(&#x27;change&#x27;, (event) &#x3D;&gt; {
+      setTimeout(() &#x3D;&gt; {
+        this.setColumns();
+        this.fillEntryList(this.entries);
+        this.fillAppointmentList(this.appointments);
+      });
+    });
+
+    this.setColumns();
+    this.getEntries();
+    this.getAppointments();
+    this.formGroup2.controls.date.setValue(this.appComponent.getCurrentDateAndTime());
+
+    // The members need to be loaded for the functionality, that a fire brigade leader
+    // can assign black board entries to members. If this component is loaded via url
+    // and not by clicking on the button in the side navigation bar, then the app
+    // component will first get the user position from the backend, in which case
+    // this component needs to wait for it. Therefore a timeout is used here.
+    setTimeout(() &#x3D;&gt; {
+      if (this.isLeader()) {
+        this.getMembers();
+      }
+    }, 2000);
+  }
+
+  /**
+   * Sets the calendar list columns, so that the padding column is removed for small screen widths.
+   */
+  setColumns() {
+    if (window.innerWidth &lt;&#x3D; 600) {
+      this.displayedCalendarColumns &#x3D; [&#x27;date&#x27;, &#x27;description&#x27;];
+    } else {
+      this.displayedCalendarColumns &#x3D; [&#x27;date&#x27;, &#x27;description&#x27;, &#x27;pad&#x27;];
+    }
+  }
+
+  /**
+   * Gets the members of the current fire brigade from the backend.
+   */
+  getMembers() {
+    this.http
+      .get&lt;User[]&gt;(environment.baseurl + &#x27;fire-brigade/&#x27; + this.appComponent.getFireBrigadeId() + &#x27;/members&#x27;)
+      .subscribe({
+        next: (answer) &#x3D;&gt; {
+          this.users &#x3D; answer;
+        },
+        error: (error) &#x3D;&gt; {
+          console.log(&#x27;Error in get users&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;);
+        },
+      });
+  }
+
+  /**
+   * Gets the black board entries of the current fire brigade from the backend.
+   */
+  getEntries() {
+    this.http
+      .get&lt;BlackBoardEntry[]&gt;(environment.baseurl + &#x27;black-board/&#x27; + this.appComponent.getFireBrigadeId())
+      .subscribe({
+        next: (answer) &#x3D;&gt; this.fillEntryList(answer),
+        error: (error) &#x3D;&gt; console.log(&#x27;Error in get entries&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+      });
+  }
+
+  /**
+   * Gets the calendar appointments of the current fire brigade from the backend.
+   */
+  getAppointments() {
+    this.http.get&lt;Appointment[]&gt;(environment.baseurl + &#x27;calendar/&#x27; + this.appComponent.getFireBrigadeId()).subscribe({
+      next: (answer) &#x3D;&gt; this.fillAppointmentList(answer),
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in get appointments&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * Fills the black board entry list with all the given black board entries. If there
+   * are less items than would fit in the given space, the remaining space will be filled
+   * with empty items. Furthmore, if an entry is assigned to a user who has a profile picture,
+   * the profile picture will be loaded.
+   * @param answer List of black board entries to fill the entry list with.
+   */
+  fillEntryList(answer: BlackBoardEntry[]) {
+    this.entries &#x3D; answer;
+    const list: BlackBoardEntry[] &#x3D; [];
+    for (let entry of answer) {
+      list.push(entry);
+    }
+    this.computeListSize();
+    const size: number &#x3D; list.length;
+    if (size &lt; this.listSize) {
+      for (let i &#x3D; 0; i &lt; this.listSize - size; i++) {
+        list.push(new BlackBoardEntry());
+      }
+    }
+    this.blackBoardListEntries &#x3D; list;
+
+    // A timeout is necessary here, as the entries first have to be displayed
+    // in the list so that the profile picture images are loaded already and
+    // can be set to a custom one if given.
+    setTimeout(() &#x3D;&gt; {
+      // set profile pictures
+      for (let entry of answer) {
+        if (entry.assignedTo) {
+          this.setProfilePicture(entry.assignedTo, entry.entryId);
+        }
+      }
+    }, 500);
+  }
+
+  /**
+   * Fills the calendar appointment list with all the given appointments. If there
+   * are less items than would fit in the given space, the remaining space will be filled
+   * with empty items.
+   * @param answer List of calendar appointments to fill the appointment list with.
+   */
+  fillAppointmentList(answer: Appointment[]) {
+    this.appointments &#x3D; answer;
+    const list: Appointment[] &#x3D; [];
+    for (let appointment of answer) {
+      list.push(appointment);
+    }
+    this.computeListSize();
+    const size: number &#x3D; list.length;
+    if (size &lt; this.listSize) {
+      for (let i &#x3D; 0; i &lt; this.listSize - size; i++) {
+        list.push(new Appointment());
+      }
+    }
+    this.calendarListEntries &#x3D; list;
+  }
+
+  /**
+   * Computes the amount of items (listSize) that can fit inside the given space
+   * for the various lists.
+   */
+  computeListSize() {
+    const height: number &#x3D; Math.floor(document.getElementsByClassName(&#x27;table-wrapper&#x27;).item(0)?.clientHeight!);
+    const headerHeight: number &#x3D; Math.floor(document.getElementsByClassName(&#x27;list-header&#x27;).item(0)?.clientHeight!);
+    const itemHeight: number &#x3D; Math.floor(document.getElementsByClassName(&#x27;list-item&#x27;).item(0)?.clientHeight!);
+    this.listSize &#x3D; Math.floor((height - headerHeight) / itemHeight);
+  }
+
+  /**
+   * Checks whether the given black board entry is assigned to
+   * any user or not.
+   * @param entry An entry to be checked whether it is assigned.
+   * @returns True if the black board entry is assigned, otherwise False.
+   */
+  isAssigned(entry: BlackBoardEntry): boolean {
+    return entry.assignedTo !&#x3D; null;
+  }
+
+  /**
+   * Checks whether the given black board entry is assigned to
+   * the own user or not.
+   * @param entry An entry to be checked whether it is assigned to the own user.
+   * @returns True if the black board entry is assigned to the own user, otherwise False.
+   */
+  isAssignedToUser(entry: BlackBoardEntry): boolean {
+    if (this.isAssigned(entry)) {
+      return entry.assignedTo.userId &#x3D;&#x3D;&#x3D; this.appComponent.getUserId();
+    } else {
+      return false;
+    }
+  }
+
+  /**
+   * Checks whether the own user has the leader position (Wehrleiter/in) or not.
+   * @returns True if the own user has the leader position (Wehrleiter/in), otherwise False.
+   */
+  isLeader(): boolean {
+    return this.appComponent.getUserPosition() &#x3D;&#x3D;&#x3D; Constants.LEADER_RANK;
+  }
+
+  /**
+   * Takes a name string which is separated by a semicolon and replaces the semicolon with a space. Used
+   * to transform the name strings obtained from the backend into a normal readible layout.
+   * @param nameString A string which contains the first and last name of a user separated by a semicolon.
+   * @returns The given string, but the semicolon is replaced with a space.
+   * @example
+   * getName(&#x27;Max;Mustermann&#x27;);
+   */
+  getName(nameString: string): string {
+    return nameString.replace(&#x27;;&#x27;, &#x27; &#x27;);
+  }
+
+  /**
+   * Sends a post request to the backend to store a new black board entry in the database.
+   * The title is taken from the input field.
+   */
+  postEntry() {
+    const dto: PostBlackBoardEntryDto &#x3D; {
+      title: this.formGroup1.controls.title.value!,
+      showInDistrict: this.formGroup1.controls.entryCheckBox.value!,
+      creator: this.appComponent.getUserId(),
+    };
+    this.http.post(environment.baseurl + &#x27;black-board/new/&#x27; + this.appComponent.getFireBrigadeId(), dto).subscribe({
+      complete: () &#x3D;&gt; {
+        this.formGroup1.controls.title.setValue(&#x27;&#x27;);
+        this.formGroup1.controls.entryCheckBox.setValue(false);
+        this.getEntries();
+      },
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in post entry&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * Sends a post request to the backend to finish the entry identified by the given id.
+   * @param entryId Id of the entry which should be finished.
+   */
+  postFinishEntry(entryId: string) {
+    this.http.post(environment.baseurl + &#x27;black-board/finish/&#x27; + entryId, {}).subscribe({
+      complete: () &#x3D;&gt; this.getEntries(),
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in post finish entry&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * Sends a post request to the backend to assign the given entry to the user identified
+   * by the given user id (assignTo).
+   * @param entry Entry to be assigned.
+   * @param assignTo User id of the user to whom the entry should be assigned.
+   */
+  assignToUser(entry: BlackBoardEntry, assignTo: string) {
+    const userId: string &#x3D; assignTo &#x3D;&#x3D;&#x3D; &#x27;&#x27; ? this.appComponent.getUserId() : assignTo;
+    const dto: AssignEntryDto &#x3D; {
+      entryId: entry.entryId,
+      userId: userId,
+    };
+    this.http.post(environment.baseurl + &#x27;black-board/assign&#x27;, dto).subscribe({
+      complete: () &#x3D;&gt; this.getEntries(),
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in post assign entry&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * Sends a post request to the backend to store a new calendar appointment in the database.
+   * The description and the date is taken from the inputs.
+   */
+  postAppointment() {
+    const dto: PostAppointmentDto &#x3D; {
+      date: this.formGroup2.controls.date.value!,
+      description: this.formGroup2.controls.description.value!,
+      showInDistrict: this.formGroup2.controls.appointmentCheckBox.value!,
+    };
+    this.http.post(environment.baseurl + &#x27;calendar/&#x27; + this.appComponent.getFireBrigadeId(), dto).subscribe({
+      complete: () &#x3D;&gt; {
+        this.formGroup2.controls.description.setValue(&#x27;&#x27;);
+        this.formGroup2.controls.appointmentCheckBox.setValue(false);
+        this.formGroup2.controls.date.setValue(&#x27;&#x27;);
+        this.getAppointments();
+      },
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in post appointment&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * Transforms a date string as it is stored in the backend to a normal readible layout.
+   * @param date Date string in the YYYY-MM-DDTHH:MM format.
+   * @returns Date string in the &#x27;DD.MM.YYYY, HH:MM Uhr&#x27; format.
+   * @example
+   * getDateString(&#x27;2023-12-08T12:00&#x27;);
+   */
+  getDateString(date: string) {
+    const datePart: string &#x3D; date.split(&#x27;T&#x27;)[0];
+    return (
+      datePart.split(&#x27;-&#x27;)[2] +
+      &#x27;.&#x27; +
+      datePart.split(&#x27;-&#x27;)[1] +
+      &#x27;.&#x27; +
+      datePart.split(&#x27;-&#x27;)[0] +
+      &#x27;, &#x27; +
+      date.split(&#x27;T&#x27;)[1] +
+      &#x27; Uhr&#x27;
+    );
+  }
+
+  /**
+   * Checks whether the date of an appointment is in the past (&#x27;old&#x27;) or not.
+   * Used to display old dates differently in the list.
+   * @param appointment Appointment to be checked whether its date is in the past.
+   * @returns True if the date of the appointment is in the past, otherwise False.
+   */
+  isOldDate(appointment: Appointment): boolean {
+    return new Date(appointment.date).getTime() &lt; Date.now();
+  }
+
+  /**
+   * Sets the profile picture of a given user on a black board entry which is
+   * assigned to the user.
+   * @param user User to whom the entry is assigned, has a profilePicture field.
+   * @param entryId Entry which is assigned to the given user.
+   */
+  setProfilePicture(user: User, entryId: string) {
+    if (user.profilePicture !&#x3D;&#x3D; null) {
+      const buffer &#x3D; Buffer.from(user.profilePicture);
+      const blob &#x3D; new Blob([buffer], {
+        type: &#x27;image&#x27;,
+      });
+      let url &#x3D; URL.createObjectURL(blob);
+      let img &#x3D; document.getElementById(&#x27;picture-&#x27; + entryId) as HTMLImageElement;
+      img.src &#x3D; url;
+    }
+  }
+
+  /**
+   * Calls the routeTo function of the app component to route to the given route.
+   * @param route Route to which the user will be redirected.
+   * @example
+   * routeTo(&#x27;overview&#x27;);
+   */
+  routeTo(route: string) {
+    this.appComponent.routeTo(route);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div id&#x3D;&quot;container&quot;&gt;
+  &lt;div id&#x3D;&quot;black-board&quot;&gt;
+    &lt;h1&gt;Schwarzes Brett&lt;/h1&gt;
+    &lt;div class&#x3D;&quot;table-wrapper&quot;&gt;
+      &lt;table mat-table [dataSource]&#x3D;&quot;blackBoardListEntries&quot;&gt;
+        &lt;!-- Assignment Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;assignment&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef class&#x3D;&quot;header-list-cell&quot; style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;
+            Zuweisung
+          &lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;pad-list-cell&quot;&gt;
+            &lt;div
+              *ngIf&#x3D;&quot;element.entryId&quot;
+              class&#x3D;&quot;assignment-list-cell&quot;
+              (click)&#x3D;&quot;routeTo(&#x27;member/&#x27; + element.assignedTo.userId)&quot;&gt;
+              &lt;img
+                *ngIf&#x3D;&quot;isAssigned(element)&quot;
+                [id]&#x3D;&quot;&#x27;picture-&#x27; + element.entryId&quot;
+                class&#x3D;&quot;profile-picture&quot;
+                src&#x3D;&quot;../assets/img/profile-picture-placeholder.png&quot; /&gt;
+              &lt;span *ngIf&#x3D;&quot;isAssigned(element)&quot;&gt;{{ getName(element.assignedTo.name) }}&lt;/span&gt;
+              &lt;button
+                class&#x3D;&quot;red-button&quot;
+                *ngIf&#x3D;&quot;!isLeader() &amp;&amp; !isAssigned(element) &amp;&amp; !element.finished&quot;
+                (click)&#x3D;&quot;assignToUser(element, &#x27;&#x27;)&quot;&gt;
+                Übernehmen
+              &lt;/button&gt;
+              &lt;div *ngIf&#x3D;&quot;isLeader() &amp;&amp; !isAssigned(element) &amp;&amp; !element.finished&quot;&gt;
+                &lt;button type&#x3D;&quot;button&quot; mat-button [matMenuTriggerFor]&#x3D;&quot;menu1&quot; class&#x3D;&quot;red-dropdown&quot;&gt;
+                  &lt;label class&#x3D;&quot;dropdown-label&quot;&gt;Zuweisen&lt;/label&gt;
+                  &lt;mat-icon&gt;arrow_drop_down&lt;/mat-icon&gt;
+                &lt;/button&gt;
+                &lt;mat-menu #menu1&#x3D;&quot;matMenu&quot; class&#x3D;&quot;mat-menu&quot;&gt;
+                  &lt;button
+                    type&#x3D;&quot;button&quot;
+                    mat-menu-item
+                    *ngFor&#x3D;&quot;let user of users&quot;
+                    (click)&#x3D;&quot;assignToUser(element, user.userId)&quot;&gt;
+                    {{ getName(user.name) }}
+                  &lt;/button&gt;
+                &lt;/mat-menu&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Title Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;title&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef class&#x3D;&quot;header-list-cell&quot; style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;
+            Zu erledigen
+          &lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;title-list-cell&quot;&gt;
+            &lt;span *ngIf&#x3D;&quot;element.entryId&quot;
+              &gt;&lt;span *ngIf&#x3D;&quot;element.finished&quot; style&#x3D;&quot;text-decoration: line-through&quot;&gt;{{ element.title }}&lt;/span
+              &gt;&lt;span *ngIf&#x3D;&quot;!element.finished&quot;&gt;{{ element.title }}&lt;/span&gt;&lt;/span
+            &gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Finish Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;finish&quot;&gt;
+          &lt;th
+            mat-header-cell
+            *matHeaderCellDef
+            class&#x3D;&quot;header-list-cell&quot;
+            style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;&lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;pad-list-cell&quot;&gt;
+            &lt;mat-icon
+              *ngIf&#x3D;&quot;element.entryId &amp;&amp; !element.finished &amp;&amp; isAssignedToUser(element)&quot;
+              (click)&#x3D;&quot;postFinishEntry(element.entryId)&quot;
+              class&#x3D;&quot;finish-icon&quot;
+              &gt;done&lt;/mat-icon
+            &gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;tr mat-header-row class&#x3D;&quot;list-header&quot; *matHeaderRowDef&#x3D;&quot;displayedBlackBoardColumns; sticky: true&quot;&gt;&lt;/tr&gt;
+        &lt;tr mat-row class&#x3D;&quot;list-item&quot; *matRowDef&#x3D;&quot;let row; columns: displayedBlackBoardColumns&quot;&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id&#x3D;&quot;calendar&quot;&gt;
+    &lt;h1&gt;Veranstaltungen&lt;/h1&gt;
+    &lt;div class&#x3D;&quot;table-wrapper&quot;&gt;
+      &lt;table mat-table [dataSource]&#x3D;&quot;calendarListEntries&quot;&gt;
+        &lt;!-- Date Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;date&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef class&#x3D;&quot;header-list-cell&quot; style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;
+            Datum
+          &lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;date-list-cell&quot;&gt;
+            &lt;span *ngIf&#x3D;&quot;element.appointmentId&quot;&gt;{{ getDateString(element.date) }}&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Description Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;description&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef class&#x3D;&quot;header-list-cell&quot; style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;
+            Termin
+          &lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;description-list-cell&quot;&gt;
+            &lt;span *ngIf&#x3D;&quot;element.appointmentId &amp;&amp; !isOldDate(element)&quot;&gt;{{ element.description }}&lt;/span&gt;
+            &lt;span *ngIf&#x3D;&quot;element.appointmentId &amp;&amp; isOldDate(element)&quot; style&#x3D;&quot;text-decoration: line-through&quot;&gt;{{
+              element.description
+            }}&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Pad Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;pad&quot;&gt;
+          &lt;th
+            mat-header-cell
+            *matHeaderCellDef
+            class&#x3D;&quot;header-list-cell&quot;
+            style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;&lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;pad-list-cell&quot;&gt;&lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;tr mat-header-row class&#x3D;&quot;list-header&quot; *matHeaderRowDef&#x3D;&quot;displayedCalendarColumns; sticky: true&quot;&gt;&lt;/tr&gt;
+        &lt;tr mat-row class&#x3D;&quot;list-item&quot; *matRowDef&#x3D;&quot;let row; columns: displayedCalendarColumns&quot;&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;form id&#x3D;&quot;black-board-footer&quot; [formGroup]&#x3D;&quot;formGroup1&quot; (ngSubmit)&#x3D;&quot;postEntry()&quot;&gt;
+    &lt;input id&#x3D;&quot;entry-input&quot; class&#x3D;&quot;white-input&quot; placeholder&#x3D;&quot;Aufgabe&quot; formControlName&#x3D;&quot;title&quot; /&gt;
+    &lt;div class&#x3D;&quot;lower-row&quot;&gt;
+      &lt;button id&#x3D;&quot;add-entry-button&quot; class&#x3D;&quot;grey-button&quot; type&#x3D;&quot;submit&quot; [disabled]&#x3D;&quot;formGroup1.invalid&quot;&gt;
+        Hinzufügen
+      &lt;/button&gt;
+      &lt;mat-checkbox color&#x3D;&quot;white&quot; formControlName&#x3D;&quot;entryCheckBox&quot;&gt;Auf Landkreisebene veröffentlichen&lt;/mat-checkbox&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+  &lt;form id&#x3D;&quot;calendar-footer&quot; [formGroup]&#x3D;&quot;formGroup2&quot; (ngSubmit)&#x3D;&quot;postAppointment()&quot;&gt;
+    &lt;div id&#x3D;&quot;calendar-inputs&quot;&gt;
+      &lt;input id&#x3D;&quot;appointment-input&quot; class&#x3D;&quot;white-input&quot; placeholder&#x3D;&quot;Termin&quot; formControlName&#x3D;&quot;description&quot; /&gt;
+      &lt;input
+        type&#x3D;&quot;datetime-local&quot;
+        placeholder&#x3D;&quot;Datum, Uhrzeit&quot;
+        id&#x3D;&quot;date-input&quot;
+        class&#x3D;&quot;white-dropdown&quot;
+        formControlName&#x3D;&quot;date&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;lower-row&quot;&gt;
+      &lt;button id&#x3D;&quot;add-appointment-button&quot; class&#x3D;&quot;grey-button&quot; type&#x3D;&quot;submit&quot; [disabled]&#x3D;&quot;formGroup2.invalid&quot;&gt;
+        Hinzufügen
+      &lt;/button&gt;
+      &lt;mat-checkbox color&#x3D;&quot;white&quot; formControlName&#x3D;&quot;appointmentCheckBox&quot;
+        &gt;Auf Landkreisebene veröffentlichen&lt;/mat-checkbox
+      &gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./black-board-and-calendar.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">#container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 6.5fr 1fr;
+  grid-template-areas:
+    &quot;black-board calendar&quot;
+    &quot;black-board-footer calendar-footer&quot;;
+  padding: 3rem;
+  gap: 3rem;
+}
+
+h1 {
+  font-weight: bold;
+  font-size: 2rem;
+  background-color: var(--secondary-color);
+  padding-block: 1rem;
+  padding-left: 0.5rem;
+  border-radius: 0.5em;
+}
+
+#black-board {
+  grid-area: black-board;
+  width: 100%;
+  position: relative;
+}
+
+#calendar {
+  grid-area: calendar;
+  width: 100%;
+  position: relative;
+}
+
+#black-board-footer {
+  grid-area: black-board-footer;
+  width: 100%;
+}
+
+#calendar-footer {
+  grid-area: calendar-footer;
+  width: 100%;
+}
+
+#entry-input {
+  width: 100%;
+  font-size: 1.125rem;
+  padding: 0.6em;
+}
+
+#appointment-input {
+  width: 60%;
+  font-size: 1.125rem;
+  padding: 0.6em;
+}
+
+#add-entry-button,
+#add-appointment-button {
+  width: 7em;
+  height: 1.5em;
+  font-size: 1.125rem;
+  margin-right: 1rem;
+}
+
+#date-input {
+  font-size: 1.125rem;
+  width: 35%;
+  padding: 0.6em;
+}
+
+#calendar-inputs {
+  display: flex;
+  justify-content: space-between;
+}
+
+.lower-row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+}
+
+.table-wrapper {
+  overflow-y: auto;
+  position: absolute;
+  height: 90%;
+  width: 100%;
+  border: 2px solid grey;
+  background-color: white;
+  border-radius: 1em;
+}
+
+.header-list-cell {
+  text-align: center;
+  font-size: 1.125rem;
+}
+
+.assignment-list-cell {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding-left: 0.75rem;
+  cursor: pointer;
+}
+
+.title-list-cell,
+.description-list-cell {
+  width: 40%;
+  font-size: 1.125rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.date-list-cell,
+.pad-list-cell {
+  width: 30%;
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.red-button,
+.red-dropdown,
+.dropdown-label {
+  width: auto;
+}
+
+.dropdown-label {
+  margin-right: 1em;
+}
+
+.red-dropdown {
+  background: linear-gradient(
+    to right,
+    var(--primary-color),
+    var(--primary-color) 78%,
+    var(--secondary-color) 78%,
+    var(--secondary-color) 100%
+  );
+  height: 2em;
+}
+
+.profile-picture {
+  margin-right: 0.75rem;
+  border-radius: 50%;
+  background-size: cover;
+  object-fit: cover;
+  object-position: top;
+  min-width: 40px;
+  max-width: 40px;
+  min-height: 40px;
+  max-height: 40px;
+}
+
+.finish-icon:hover {
+  background-color: rgb(240, 240, 225);
+  border-radius: 50%;
+}
+
+@media (width &gt; 1200px) and (max-height: 700px) {
+  #container {
+    grid-template-rows: 60vh 15vh;
+    padding-top: 1rem;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 1200px) {
+  #container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 50vh auto 50vh auto;
+    grid-template-areas:
+      &quot;black-board&quot;
+      &quot;black-board-footer&quot;
+      &quot;calendar&quot;
+      &quot;calendar-footer&quot;;
+  }
+}
+
+@media (max-width: 600px) {
+  #container {
+    padding: 1rem;
+  }
+
+  #calendar-inputs {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+
+  #appointment-input {
+    width: 100%;
+  }
+
+  #date-input {
+    width: 100%;
+  }
+
+  .description-list-cell {
+    width: 70%;
+  }
+
+  .title-list-cell {
+    width: 80%;
+  }
+
+  .description-list-cell,
+  .title-list-cell,
+  .date-list-cell,
+  .pad-list-cell,
+  .dropdown-label {
+    font-size: 0.875rem;
+  }
+}
+
+@media only screen and (hover: none) and (pointer: coarse) {
+  #date-input {
+    background: white;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div id="container">  <div id="black-board">    <h1>Schwarzes Brett</h1>    <div class="table-wrapper">      <table mat-table [dataSource]="blackBoardListEntries">        <!-- Assignment Column -->        <ng-container matColumnDef="assignment">          <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">            Zuweisung          </th>          <td mat-cell *matCellDef="let element" class="pad-list-cell">            <div              *ngIf="element.entryId"              class="assignment-list-cell"              (click)="routeTo(\'member/\' + element.assignedTo.userId)">              <img                *ngIf="isAssigned(element)"                [id]="\'picture-\' + element.entryId"                class="profile-picture"                src="../assets/img/profile-picture-placeholder.png" />              <span *ngIf="isAssigned(element)">{{ getName(element.assignedTo.name) }}</span>              <button                class="red-button"                *ngIf="!isLeader() && !isAssigned(element) && !element.finished"                (click)="assignToUser(element, \'\')">                Übernehmen              </button>              <div *ngIf="isLeader() && !isAssigned(element) && !element.finished">                <button type="button" mat-button [matMenuTriggerFor]="menu1" class="red-dropdown">                  <label class="dropdown-label">Zuweisen</label>                  <mat-icon>arrow_drop_down</mat-icon>                </button>                <mat-menu #menu1="matMenu" class="mat-menu">                  <button                    type="button"                    mat-menu-item                    *ngFor="let user of users"                    (click)="assignToUser(element, user.userId)">                    {{ getName(user.name) }}                  </button>                </mat-menu>              </div>            </div>          </td>        </ng-container>        <!-- Title Column -->        <ng-container matColumnDef="title">          <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">            Zu erledigen          </th>          <td mat-cell *matCellDef="let element" class="title-list-cell">            <span *ngIf="element.entryId"              ><span *ngIf="element.finished" style="text-decoration: line-through">{{ element.title }}</span              ><span *ngIf="!element.finished">{{ element.title }}</span></span            >          </td>        </ng-container>        <!-- Finish Column -->        <ng-container matColumnDef="finish">          <th            mat-header-cell            *matHeaderCellDef            class="header-list-cell"            style="background-color: var(--primary-color)"></th>          <td mat-cell *matCellDef="let element" class="pad-list-cell">            <mat-icon              *ngIf="element.entryId && !element.finished && isAssignedToUser(element)"              (click)="postFinishEntry(element.entryId)"              class="finish-icon"              >done</mat-icon            >          </td>        </ng-container>        <tr mat-header-row class="list-header" *matHeaderRowDef="displayedBlackBoardColumns; sticky: true"></tr>        <tr mat-row class="list-item" *matRowDef="let row; columns: displayedBlackBoardColumns"></tr>      </table>    </div>  </div>  <div id="calendar">    <h1>Veranstaltungen</h1>    <div class="table-wrapper">      <table mat-table [dataSource]="calendarListEntries">        <!-- Date Column -->        <ng-container matColumnDef="date">          <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">            Datum          </th>          <td mat-cell *matCellDef="let element" class="date-list-cell">            <span *ngIf="element.appointmentId">{{ getDateString(element.date) }}</span>          </td>        </ng-container>        <!-- Description Column -->        <ng-container matColumnDef="description">          <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">            Termin          </th>          <td mat-cell *matCellDef="let element" class="description-list-cell">            <span *ngIf="element.appointmentId && !isOldDate(element)">{{ element.description }}</span>            <span *ngIf="element.appointmentId && isOldDate(element)" style="text-decoration: line-through">{{              element.description            }}</span>          </td>        </ng-container>        <!-- Pad Column -->        <ng-container matColumnDef="pad">          <th            mat-header-cell            *matHeaderCellDef            class="header-list-cell"            style="background-color: var(--primary-color)"></th>          <td mat-cell *matCellDef="let element" class="pad-list-cell"></td>        </ng-container>        <tr mat-header-row class="list-header" *matHeaderRowDef="displayedCalendarColumns; sticky: true"></tr>        <tr mat-row class="list-item" *matRowDef="let row; columns: displayedCalendarColumns"></tr>      </table>    </div>  </div>  <form id="black-board-footer" [formGroup]="formGroup1" (ngSubmit)="postEntry()">    <input id="entry-input" class="white-input" placeholder="Aufgabe" formControlName="title" />    <div class="lower-row">      <button id="add-entry-button" class="grey-button" type="submit" [disabled]="formGroup1.invalid">        Hinzufügen      </button>      <mat-checkbox color="white" formControlName="entryCheckBox">Auf Landkreisebene veröffentlichen</mat-checkbox>    </div>  </form>  <form id="calendar-footer" [formGroup]="formGroup2" (ngSubmit)="postAppointment()">    <div id="calendar-inputs">      <input id="appointment-input" class="white-input" placeholder="Termin" formControlName="description" />      <input        type="datetime-local"        placeholder="Datum, Uhrzeit"        id="date-input"        class="white-dropdown"        formControlName="date" />    </div>    <div class="lower-row">      <button id="add-appointment-button" class="grey-button" type="submit" [disabled]="formGroup2.invalid">        Hinzufügen      </button>      <mat-checkbox color="white" formControlName="appointmentCheckBox"        >Auf Landkreisebene veröffentlichen</mat-checkbox      >    </div>  </form></div></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'BlackBoardAndCalendarComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'BlackBoardAndCalendarComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

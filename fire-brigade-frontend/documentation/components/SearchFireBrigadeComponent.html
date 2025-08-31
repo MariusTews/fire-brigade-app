@@ -1,0 +1,3251 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  SearchFireBrigadeComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/search-fire-brigade/search-fire-brigade.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>This component provides the functionality to see all the existing fire brigades and
+the current requests for new fire brigades. They are shown on a map with markers
+and also in a list. It is possible to filter them by state and district.
+Fire brigade requests can be confirmed (to create a fire brigade a request needs
+to be confirmed three times), and a user can send a join request for a fire brigade.
+Finally there is also a button to get to the create fire brigade component, to be able
+to create a new fire brigade.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-search-fire-brigade</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./search-fire-brigade.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./search-fire-brigade.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#buttonText" >buttonText</a>
+                            </li>
+                            <li>
+                                <a href="#center" >center</a>
+                            </li>
+                            <li>
+                                <a href="#defaultLocation" >defaultLocation</a>
+                            </li>
+                            <li>
+                                <a href="#disableDistricts" >disableDistricts</a>
+                            </li>
+                            <li>
+                                <a href="#disableJoinButton" >disableJoinButton</a>
+                            </li>
+                            <li>
+                                <a href="#displayedColumns" >displayedColumns</a>
+                            </li>
+                            <li>
+                                <a href="#items" >items</a>
+                            </li>
+                            <li>
+                                <a href="#listEntries" >listEntries</a>
+                            </li>
+                            <li>
+                                <a href="#listSize" >listSize</a>
+                            </li>
+                            <li>
+                                <a href="#mapZoom" >mapZoom</a>
+                            </li>
+                            <li>
+                                <a href="#markers" >markers</a>
+                            </li>
+                            <li>
+                                <a href="#selectedDistrict" >selectedDistrict</a>
+                            </li>
+                            <li>
+                                <a href="#selectedListItem" >selectedListItem</a>
+                            </li>
+                            <li>
+                                <a href="#selectedState" >selectedState</a>
+                            </li>
+                            <li>
+                                <a href="#showButtonIcon" >showButtonIcon</a>
+                            </li>
+                            <li>
+                                <a href="#showJoinButton" >showJoinButton</a>
+                            </li>
+                            <li>
+                                <a href="#showResetIcon" >showResetIcon</a>
+                            </li>
+                            <li>
+                                <a href="#states" >states</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addMarkers" >addMarkers</a>
+                            </li>
+                            <li>
+                                <a href="#computeListSize" >computeListSize</a>
+                            </li>
+                            <li>
+                                <a href="#confirmOrJoin" >confirmOrJoin</a>
+                            </li>
+                            <li>
+                                <a href="#disableCreateButton" >disableCreateButton</a>
+                            </li>
+                            <li>
+                                <a href="#getDeploymentsText" >getDeploymentsText</a>
+                            </li>
+                            <li>
+                                <a href="#getDistricts" >getDistricts</a>
+                            </li>
+                            <li>
+                                <a href="#getItemById" >getItemById</a>
+                            </li>
+                            <li>
+                                <a href="#getListHeader" >getListHeader</a>
+                            </li>
+                            <li>
+                                <a href="#getListItems" >getListItems</a>
+                            </li>
+                            <li>
+                                <a href="#getMembersText" >getMembersText</a>
+                            </li>
+                            <li>
+                                <a href="#getTypeText" >getTypeText</a>
+                            </li>
+                            <li>
+                                <a href="#isLeader" >isLeader</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#openInfoWindow" >openInfoWindow</a>
+                            </li>
+                            <li>
+                                <a href="#resetList" >resetList</a>
+                            </li>
+                            <li>
+                                <a href="#routeTo" >routeTo</a>
+                            </li>
+                            <li>
+                                <a href="#selectArea" >selectArea</a>
+                            </li>
+                            <li>
+                                <a href="#selectDistrict" >selectDistrict</a>
+                            </li>
+                            <li>
+                                <a href="#selectListItem" >selectListItem</a>
+                            </li>
+                            <li>
+                                <a href="#selectMarker" >selectMarker</a>
+                            </li>
+                            <li>
+                                <a href="#selectState" >selectState</a>
+                            </li>
+                            <li>
+                                <a href="#transformAddress" >transformAddress</a>
+                            </li>
+                            <li>
+                                <a href="#updateList" >updateList</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(http: HttpClient, appComponent: <a href="../components/AppComponent.html" target="_self">AppComponent</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:52</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>http</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Http client used to send requests to the backend.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>appComponent</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/AppComponent.html" target="_self" >AppComponent</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Instance of the AppComponent to get access to global functions.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addMarkers"></a>
+                    <span class="name">
+                        <span ><b>addMarkers</b></span>
+                        <a href="#addMarkers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addMarkers()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="353"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:353</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Adds a marker for every fire brigade list item on the map by
+using the Google Maps API.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="computeListSize"></a>
+                    <span class="name">
+                        <span ><b>computeListSize</b></span>
+                        <a href="#computeListSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>computeListSize()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="148"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:148</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Computes the amount of items necessary to fill up all the space which is
+reserved for the list, but not more.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmOrJoin"></a>
+                    <span class="name">
+                        <span ><b>confirmOrJoin</b></span>
+                        <a href="#confirmOrJoin"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>confirmOrJoin()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="221"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:221</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>If the current selected list item corresponds to a fire brigade request,
+a request will be sent to the backend to confirm this fire brigade request.
+Otherwise a join request will be sent for the selected fire brigade.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="disableCreateButton"></a>
+                    <span class="name">
+                        <span ><b>disableCreateButton</b></span>
+                        <a href="#disableCreateButton"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>disableCreateButton()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="451"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:451</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Disables the create fire brigade button if the user is not a leader,
+already member of a fire brigade, or already created a fire brigade request.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True if the user is allowed to create a new fire brigade request, otherwise False.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDeploymentsText"></a>
+                    <span class="name">
+                        <span ><b>getDeploymentsText</b></span>
+                        <a href="#getDeploymentsText"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDeploymentsText()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="330"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:330</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the text for the amount of deployments of a selected fire brigade.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A string displaying the amount of deployments of a fire brigade. If the selected item is a request, it returns an empty string.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDistricts"></a>
+                    <span class="name">
+                        <span ><b>getDistricts</b></span>
+                        <a href="#getDistricts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDistricts(state: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="293"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:293</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets all the districts corresponding to the given state from the Constants.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">getDistricts(&#39;Hessen&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>state</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>State from which all districts should be returned.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>[] | undefined</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>All districts corresponding to the given state as a list.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getItemById"></a>
+                    <span class="name">
+                        <span ><b>getItemById</b></span>
+                        <a href="#getItemById"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getItemById(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="180"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:180</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets a list items which is identified by the given id.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the item to be returned.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>The item which matches the id. If there is none, it returns a new empty item.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getListHeader"></a>
+                    <span class="name">
+                        <span ><b>getListHeader</b></span>
+                        <a href="#getListHeader"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getListHeader()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="194"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:194</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the list header string, which should display the current
+state and district selection.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A string to be used as list header, which contains the current state and district selection.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getListItems"></a>
+                    <span class="name">
+                        <span ><b>getListItems</b></span>
+                        <a href="#getListItems"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getListItems()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="91"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:91</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the fire brigade list items from the backend. This contains
+all fire brigades and all fire brigade requests. Reselects an item
+if it was previously selected and adds the corresponding fire brigade
+markers on the map.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getMembersText"></a>
+                    <span class="name">
+                        <span ><b>getMembersText</b></span>
+                        <a href="#getMembersText"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getMembersText()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="322"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:322</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the text for the amount of members of a selected fire brigade.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A string displaying the amount of members of a fire brigade. If the selected item is a request, it returns an empty string.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getTypeText"></a>
+                    <span class="name">
+                        <span ><b>getTypeText</b></span>
+                        <a href="#getTypeText"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getTypeText()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="338"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:338</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the text for the type of a fire brigade.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A string displaying the type of the selected fire brigade.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLeader"></a>
+                    <span class="name">
+                        <span ><b>isLeader</b></span>
+                        <a href="#isLeader"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isLeader()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="442"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:442</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks whether the user has the leader position (Wehrleiter/in).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True if the user has the leader position, otherwise False.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="66"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:66</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Starting point of the component. Ensures that the user is logged in.
+Initializes the screen orientation listener and the map and list of
+fire brigades.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>If the user is not logged in, the method will directly return.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openInfoWindow"></a>
+                    <span class="name">
+                        <span ><b>openInfoWindow</b></span>
+                        <a href="#openInfoWindow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openInfoWindow(marker: MapMarker, infoWindow: MapInfoWindow)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="434"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:434</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Opens on info window for a fire brigade marker on the map, when
+it is clicked on.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>marker</td>
+                                            <td>
+                                                        <code>MapMarker</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Marker to be opened the info window for.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>infoWindow</td>
+                                            <td>
+                                                        <code>MapInfoWindow</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Instance of an info window which should be opened.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resetList"></a>
+                    <span class="name">
+                        <span ><b>resetList</b></span>
+                        <a href="#resetList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>resetList()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="207"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:207</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Resets the list and map when the state and district selection is reset to default.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routeTo"></a>
+                    <span class="name">
+                        <span ><b>routeTo</b></span>
+                        <a href="#routeTo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>routeTo(route: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="303"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:303</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calls the routeTo function of the app component to route to the given route.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">routeTo(&#39;overview&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>route</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Route to which the user will be redirected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectArea"></a>
+                    <span class="name">
+                        <span ><b>selectArea</b></span>
+                        <a href="#selectArea"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectArea()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="399"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:399</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Selects an area on the map according to the current state and district
+selection. Also updates the map zoom.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectDistrict"></a>
+                    <span class="name">
+                        <span ><b>selectDistrict</b></span>
+                        <a href="#selectDistrict"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectDistrict(district: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="280"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:280</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Selects a district given as parameter. Updates the map and list accordingly.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">selectDistrict(&#39;Schwalm-Eder-Kreis&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>district</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>District to be selected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectListItem"></a>
+                    <span class="name">
+                        <span ><b>selectListItem</b></span>
+                        <a href="#selectListItem"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectListItem(item: <a href="../classes/FireBrigadeListItem.html" target="_self">FireBrigadeListItem</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="160"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:160</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Selects a list item. Adapts the selection window to fit the selected item.
+Selects the marker on the map which corresponds to the selected fire brigade.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>item</td>
+                                            <td>
+                                                            <code><a href="../classes/FireBrigadeListItem.html" target="_self" >FireBrigadeListItem</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>List item to be selected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectMarker"></a>
+                    <span class="name">
+                        <span ><b>selectMarker</b></span>
+                        <a href="#selectMarker"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectMarker(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="386"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:386</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Selects a marker identified by the given id.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the marker to be selected. Corresponds to the fire brigade id.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectState"></a>
+                    <span class="name">
+                        <span ><b>selectState</b></span>
+                        <a href="#selectState"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectState(state: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="260"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:260</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Selects a state given as parameter. Updates the map and list accordingly.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">selectState(&#39;Hessen&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>state</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>State to be selected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="transformAddress"></a>
+                    <span class="name">
+                        <span ><b>transformAddress</b></span>
+                        <a href="#transformAddress"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>transformAddress(address: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="314"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:314</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Adds a line break to the given address for it to be displayed properly.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">transformAddress(&#39;Musterstraße 1, 12345 Musterstadt&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>address</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Address to be tranformed.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>The given Address with a line break after the comma.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateList"></a>
+                    <span class="name">
+                        <span ><b>updateList</b></span>
+                        <a href="#updateList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateList()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="115"
+                                    class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:115</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Updates the list to display the items matching the state and district selection.
+Fills up remaining space in the list with empty items.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buttonText"></a>
+                    <span class="name">
+                        <span ><b>buttonText</b></span>
+                        <a href="#buttonText"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="center"></a>
+                    <span class="name">
+                        <span ><b>center</b></span>
+                        <a href="#center"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>google.maps.LatLngLiteral</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.defaultLocation</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="defaultLocation"></a>
+                    <span class="name">
+                        <span ><b>defaultLocation</b></span>
+                        <a href="#defaultLocation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>google.maps.LatLngLiteral</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    lat: 51.312801,
+    lng: 9.481544,
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="disableDistricts"></a>
+                    <span class="name">
+                        <span ><b>disableDistricts</b></span>
+                        <a href="#disableDistricts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="disableJoinButton"></a>
+                    <span class="name">
+                        <span ><b>disableJoinButton</b></span>
+                        <a href="#disableJoinButton"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedColumns"></a>
+                    <span class="name">
+                        <span ><b>displayedColumns</b></span>
+                        <a href="#displayedColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;fireBrigade&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="items"></a>
+                    <span class="name">
+                        <span ><b>items</b></span>
+                        <a href="#items"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>FireBrigadeListItem[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:42</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listEntries"></a>
+                    <span class="name">
+                        <span ><b>listEntries</b></span>
+                        <a href="#listEntries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listSize"></a>
+                    <span class="name">
+                        <span ><b>listSize</b></span>
+                        <a href="#listSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:45</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mapZoom"></a>
+                    <span class="name">
+                        <span ><b>mapZoom</b></span>
+                        <a href="#mapZoom"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>12</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="markers"></a>
+                    <span class="name">
+                        <span ><b>markers</b></span>
+                        <a href="#markers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/MarkerProperties.html" target="_self" >MarkerProperties[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:52</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedDistrict"></a>
+                    <span class="name">
+                        <span ><b>selectedDistrict</b></span>
+                        <a href="#selectedDistrict"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>Constants.DISTRICT_STRING</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedListItem"></a>
+                    <span class="name">
+                        <span ><b>selectedListItem</b></span>
+                        <a href="#selectedListItem"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/FireBrigadeListItem.html" target="_self" >FireBrigadeListItem</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FireBrigadeListItem()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedState"></a>
+                    <span class="name">
+                        <span ><b>selectedState</b></span>
+                        <a href="#selectedState"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>Constants.STATE_STRING</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showButtonIcon"></a>
+                    <span class="name">
+                        <span ><b>showButtonIcon</b></span>
+                        <a href="#showButtonIcon"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showJoinButton"></a>
+                    <span class="name">
+                        <span ><b>showJoinButton</b></span>
+                        <a href="#showJoinButton"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showResetIcon"></a>
+                    <span class="name">
+                        <span ><b>showResetIcon</b></span>
+                        <a href="#showResetIcon"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="states"></a>
+                    <span class="name">
+                        <span ><b>states</b></span>
+                        <a href="#states"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>Array.from(Constants.STATE_DISTRICT_MAP.keys())</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/search-fire-brigade/search-fire-brigade.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { MapInfoWindow, MapMarker } from &#x27;@angular/google-maps&#x27;;
+import { AppComponent } from &#x27;src/app/app.component&#x27;;
+import ConfirmCreateRequestDto from &#x27;src/dto/confirmCreateRequestDto&#x27;;
+import JoinFireBrigadeDto from &#x27;src/dto/joinFireBrigadeDto&#x27;;
+import { environment } from &#x27;src/environments/environment&#x27;;
+import { MarkerProperties } from &#x27;src/util/MarkerProperties&#x27;;
+import Constants from &#x27;src/util/constants&#x27;;
+import FireBrigadeListItem from &#x27;src/util/fireBrigadeListItem&#x27;;
+
+/**
+ * @author Marius Tews
+ * This component provides the functionality to see all the existing fire brigades and
+ * the current requests for new fire brigades. They are shown on a map with markers
+ * and also in a list. It is possible to filter them by state and district.
+ * Fire brigade requests can be confirmed (to create a fire brigade a request needs
+ * to be confirmed three times), and a user can send a join request for a fire brigade.
+ * Finally there is also a button to get to the create fire brigade component, to be able
+ * to create a new fire brigade.
+ */
+
+@Component({
+  selector: &#x27;app-search-fire-brigade&#x27;,
+  templateUrl: &#x27;./search-fire-brigade.component.html&#x27;,
+  styleUrls: [&#x27;./search-fire-brigade.component.css&#x27;],
+})
+/**
+ * @module components/search-fire-brigade/SearchFireBrigadeComponent
+ */
+export class SearchFireBrigadeComponent implements OnInit {
+  selectedListItem: FireBrigadeListItem &#x3D; new FireBrigadeListItem();
+  buttonText: string &#x3D; &#x27;&#x27;;
+  showJoinButton: boolean &#x3D; false;
+  showButtonIcon: boolean &#x3D; true;
+  disableJoinButton: boolean &#x3D; false;
+  selectedState: string &#x3D; Constants.STATE_STRING;
+  selectedDistrict: string &#x3D; Constants.DISTRICT_STRING;
+  states: string[] &#x3D; Array.from(Constants.STATE_DISTRICT_MAP.keys());
+  disableDistricts: boolean &#x3D; true;
+  showResetIcon: boolean &#x3D; false;
+  items: FireBrigadeListItem[] &#x3D; []; // all items
+  listEntries: any[] &#x3D; []; // displayed items
+  displayedColumns &#x3D; [&#x27;fireBrigade&#x27;];
+  listSize: number &#x3D; 1;
+  mapZoom &#x3D; 12;
+  defaultLocation: google.maps.LatLngLiteral &#x3D; {
+    lat: 51.312801,
+    lng: 9.481544,
+  };
+  center: google.maps.LatLngLiteral &#x3D; this.defaultLocation;
+  markers: MarkerProperties[] &#x3D; [];
+
+  /**
+   * @param http Http client used to send requests to the backend.
+   * @param appComponent Instance of the AppComponent to get access to global functions.
+   */
+  constructor(private http: HttpClient, private appComponent: AppComponent) {}
+
+  /**
+   * Starting point of the component. Ensures that the user is logged in.
+   * Initializes the screen orientation listener and the map and list of
+   * fire brigades.
+   * @returns If the user is not logged in, the method will directly return.
+   */
+  ngOnInit() {
+    if (!this.appComponent.authorize()) {
+      return;
+    }
+
+    // add a dummy item to be able to get the list item height in computeListSize()
+    this.listEntries &#x3D; [new FireBrigadeListItem()];
+
+    this.getListItems();
+    // sets position to Germany
+    this.selectArea();
+
+    screen.orientation.addEventListener(&#x27;change&#x27;, (event) &#x3D;&gt; {
+      setTimeout(() &#x3D;&gt; {
+        this.updateList();
+      });
+    });
+  }
+
+  /**
+   * Gets the fire brigade list items from the backend. This contains
+   * all fire brigades and all fire brigade requests. Reselects an item
+   * if it was previously selected and adds the corresponding fire brigade
+   * markers on the map.
+   */
+  getListItems() {
+    this.http.get&lt;FireBrigadeListItem[]&gt;(environment.baseurl + &#x27;fire-brigade&#x27;).subscribe({
+      next: (answer) &#x3D;&gt; {
+        this.items &#x3D; answer;
+        this.updateList();
+        // re-select list item if one was selected before (to update confirmations)
+        if (this.selectedListItem.id !&#x3D;&#x3D; undefined) {
+          this.items.forEach((item) &#x3D;&gt; {
+            if (item.id &#x3D;&#x3D;&#x3D; this.selectedListItem.id) {
+              this.selectListItem(item);
+            }
+          });
+        }
+        this.addMarkers();
+      },
+      error: (error) &#x3D;&gt; console.log(&#x27;Error on get fire brigades &#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+      complete: () &#x3D;&gt; {},
+    });
+  }
+
+  /**
+   * Updates the list to display the items matching the state and district selection.
+   * Fills up remaining space in the list with empty items.
+   */
+  updateList() {
+    let list: FireBrigadeListItem[] &#x3D; [];
+    if (this.selectedState &#x3D;&#x3D;&#x3D; Constants.STATE_STRING &amp;&amp; this.selectedDistrict &#x3D;&#x3D;&#x3D; Constants.DISTRICT_STRING) {
+      for (let item of this.items) {
+        list.push(item);
+      }
+    } else if (this.selectedState !&#x3D;&#x3D; Constants.STATE_STRING &amp;&amp; this.selectedDistrict &#x3D;&#x3D;&#x3D; Constants.DISTRICT_STRING) {
+      this.items.forEach((item) &#x3D;&gt; {
+        if (item.state &#x3D;&#x3D;&#x3D; this.selectedState) {
+          list.push(item);
+        }
+      });
+    } else {
+      this.items.forEach((item) &#x3D;&gt; {
+        if (item.state &#x3D;&#x3D;&#x3D; this.selectedState &amp;&amp; item.district &#x3D;&#x3D;&#x3D; this.selectedDistrict) {
+          list.push(item);
+        }
+      });
+    }
+    this.computeListSize();
+    const size: number &#x3D; list.length;
+    if (size &lt; this.listSize) {
+      for (let i &#x3D; 0; i &lt; this.listSize - size; i++) {
+        list.push(new FireBrigadeListItem());
+      }
+    }
+    this.listEntries &#x3D; list;
+  }
+
+  /**
+   * Computes the amount of items necessary to fill up all the space which is
+   * reserved for the list, but not more.
+   */
+  computeListSize() {
+    const height: number &#x3D; Math.floor(document.querySelector(&#x27;#table-wrapper&#x27;)?.clientHeight!);
+    const headerHeight: number &#x3D; Math.floor(document.querySelector(&#x27;#list-header&#x27;)?.clientHeight!);
+    const itemHeight: number &#x3D; Math.floor(document.getElementsByClassName(&#x27;list-item&#x27;).item(0)?.clientHeight!);
+    this.listSize &#x3D; Math.floor((height - headerHeight) / itemHeight);
+  }
+
+  /**
+   * Selects a list item. Adapts the selection window to fit the selected item.
+   * Selects the marker on the map which corresponds to the selected fire brigade.
+   * @param item List item to be selected.
+   */
+  selectListItem(item: FireBrigadeListItem) {
+    if (item.id !&#x3D;&#x3D; undefined) {
+      this.selectedListItem &#x3D; item;
+      this.buttonText &#x3D; item.created
+        ? Constants.JOIN_STRING
+        : Constants.CONFIRM_STRING + &#x27; &#x27; + item.confirmations!.length + &#x27;/3&#x27;;
+      this.showJoinButton &#x3D; !this.appComponent.checkFireBrigadeMembership() || !item.created;
+      this.disableJoinButton &#x3D;
+        !item.created &amp;&amp;
+        (item.creator &#x3D;&#x3D;&#x3D; this.appComponent.getUserId() || item.confirmations!.includes(this.appComponent.getUserId()));
+      this.showButtonIcon &#x3D; true;
+      this.selectMarker(item.id);
+    }
+  }
+
+  /**
+   * Gets a list items which is identified by the given id.
+   * @param id Id of the item to be returned.
+   * @returns The item which matches the id. If there is none, it returns a new empty item.
+   */
+  getItemById(id: string) {
+    for (let item of this.items) {
+      if (item.id &#x3D;&#x3D;&#x3D; id) {
+        return item;
+      }
+    }
+    return new FireBrigadeListItem();
+  }
+
+  /**
+   * Gets the list header string, which should display the current
+   * state and district selection.
+   * @returns A string to be used as list header, which contains the current state and district selection.
+   */
+  getListHeader(): string {
+    if (this.selectedState &#x3D;&#x3D;&#x3D; Constants.STATE_STRING &amp;&amp; this.selectedDistrict &#x3D;&#x3D;&#x3D; Constants.DISTRICT_STRING) {
+      return &#x27;Alle Feuerwehren&#x27;;
+    } else if (this.selectedState !&#x3D;&#x3D; Constants.STATE_STRING &amp;&amp; this.selectedDistrict &#x3D;&#x3D;&#x3D; Constants.DISTRICT_STRING) {
+      return &#x27;Alle Feuerwehren in &#x27; + this.selectedState;
+    } else {
+      return &#x27;Alle Feuerwehren in &#x27; + this.selectedState + &#x27;, &#x27; + this.selectedDistrict;
+    }
+  }
+
+  /**
+   * Resets the list and map when the state and district selection is reset to default.
+   */
+  resetList() {
+    this.selectedState &#x3D; Constants.STATE_STRING;
+    this.selectedDistrict &#x3D; Constants.DISTRICT_STRING;
+    this.disableDistricts &#x3D; true;
+    this.updateList();
+    this.selectArea();
+    this.showResetIcon &#x3D; false;
+  }
+
+  /**
+   * If the current selected list item corresponds to a fire brigade request,
+   * a request will be sent to the backend to confirm this fire brigade request.
+   * Otherwise a join request will be sent for the selected fire brigade.
+   */
+  confirmOrJoin() {
+    const id: string &#x3D; this.selectedListItem.id;
+    if (!this.selectedListItem.created) {
+      const dto: ConfirmCreateRequestDto &#x3D; {
+        userId: this.appComponent.getUserId(),
+        fireBrigadeId: id,
+      };
+      this.http.post&lt;any&gt;(environment.baseurl + &#x27;fire-brigade/confirm&#x27;, dto).subscribe({
+        next: (answer) &#x3D;&gt; {
+          if (answer.joined) {
+            this.appComponent.setFireBrigadeId(id);
+            this.appComponent.routeTo(&#x27;/overview&#x27;);
+          }
+          this.getListItems();
+        },
+        error: (error) &#x3D;&gt; console.log(&#x27;Error on post confirm &#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+      });
+    } else {
+      const dto: JoinFireBrigadeDto &#x3D; {
+        userId: this.appComponent.getUserId(),
+        fireBrigadeId: id,
+      };
+      this.http.post(environment.baseurl + &#x27;fire-brigade/join&#x27;, dto).subscribe({
+        complete: () &#x3D;&gt; {
+          this.buttonText &#x3D; Constants.REQUEST_SENT_STRING;
+          this.showButtonIcon &#x3D; false;
+          this.disableJoinButton &#x3D; true;
+        },
+        error: (error) &#x3D;&gt; console.log(&#x27;Error on post join &#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+      });
+    }
+  }
+
+  /**
+   * Selects a state given as parameter. Updates the map and list accordingly.
+   * @param state State to be selected.
+   * @example
+   * selectState(&#x27;Hessen&#x27;);
+   */
+  selectState(state: string) {
+    this.selectedState &#x3D; state;
+    if (Constants.STATES_WITHOUT_DISTRICTS.includes(state)) {
+      this.disableDistricts &#x3D; true;
+      this.selectedDistrict &#x3D; state;
+    } else {
+      this.disableDistricts &#x3D; false;
+      this.selectedDistrict &#x3D; Constants.DISTRICT_STRING;
+    }
+    this.showResetIcon &#x3D; true;
+    this.updateList();
+    this.selectArea();
+  }
+
+  /**
+   * Selects a district given as parameter. Updates the map and list accordingly.
+   * @param district District to be selected.
+   * @example
+   * selectDistrict(&#x27;Schwalm-Eder-Kreis&#x27;);
+   */
+  selectDistrict(district: string) {
+    this.selectedDistrict &#x3D; district;
+    this.updateList();
+    this.selectArea();
+  }
+
+  /**
+   * Gets all the districts corresponding to the given state from the Constants.
+   * @param state State from which all districts should be returned.
+   * @returns All districts corresponding to the given state as a list.
+   * @example
+   * getDistricts(&#x27;Hessen&#x27;);
+   */
+  getDistricts(state: string): string[] | undefined {
+    return Constants.STATE_DISTRICT_MAP.get(state);
+  }
+
+  /**
+   * Calls the routeTo function of the app component to route to the given route.
+   * @param route Route to which the user will be redirected.
+   * @example
+   * routeTo(&#x27;overview&#x27;);
+   */
+  routeTo(route: string) {
+    this.appComponent.routeTo(route);
+  }
+
+  /**
+   * Adds a line break to the given address for it to be displayed properly.
+   * @param address Address to be tranformed.
+   * @returns The given Address with a line break after the comma.
+   * @example
+   * transformAddress(&#x27;Musterstraße 1, 12345 Musterstadt&#x27;);
+   */
+  transformAddress(address: string): string {
+    return address?.replace(&#x27;,&#x27;, &#x27;, \n&#x27;);
+  }
+
+  /**
+   * Gets the text for the amount of members of a selected fire brigade.
+   * @returns A string displaying the amount of members of a fire brigade. If the selected item is a request, it returns an empty string.
+   */
+  getMembersText(): string {
+    return this.selectedListItem.created ? Constants.MEMBERS_STRING + this.selectedListItem.members : &#x27;&#x27;;
+  }
+
+  /**
+   * Gets the text for the amount of deployments of a selected fire brigade.
+   * @returns A string displaying the amount of deployments of a fire brigade. If the selected item is a request, it returns an empty string.
+   */
+  getDeploymentsText(): string {
+    return this.selectedListItem.created ? Constants.DEPLOYMENTS_STRING + this.selectedListItem.deployments : &#x27;&#x27;;
+  }
+
+  /**
+   * Gets the text for the type of a fire brigade.
+   * @returns A string displaying the type of the selected fire brigade.
+   */
+  getTypeText(): string {
+    // It needs to be checked whether the item is not an empty dummy item
+    // (if it has an id), otherwise this will be triggered when clicking on
+    // an empty item.
+    return this.selectedListItem.id
+      ? this.selectedListItem.voluntary
+        ? Constants.TYPE_STRING + &#x27;: &#x27; + Constants.VOLUNTARY_STRING
+        : Constants.TYPE_STRING + &#x27;: &#x27; + Constants.PROFESSIONAL_STRING
+      : &#x27;&#x27;;
+  }
+
+  /**
+   * Adds a marker for every fire brigade list item on the map by
+   * using the Google Maps API.
+   */
+  addMarkers(): void {
+    let geocoder &#x3D; new google.maps.Geocoder();
+    this.items.forEach((item) &#x3D;&gt; {
+      geocoder
+        .geocode({
+          address: item.address,
+        })
+        .then(
+          (result: any) &#x3D;&gt; {
+            const marker: MarkerProperties &#x3D; {
+              position: {
+                lat: result.results[0].geometry.location.lat(),
+                lng: result.results[0].geometry.location.lng(),
+              },
+              label: {
+                color: &#x27;white&#x27;,
+                text: &#x27; &#x27;,
+              },
+              title: item.name + &#x27;: \n&#x27; + item.address,
+              id: item.id,
+              options: { clickable: true, icon: &#x27;assets/img/fire-station.png&#x27; },
+            };
+            this.markers.push(marker);
+          },
+          (error) &#x3D;&gt; {}
+        );
+    });
+  }
+
+  /**
+   * Selects a marker identified by the given id.
+   * @param id Id of the marker to be selected. Corresponds to the fire brigade id.
+   */
+  selectMarker(id: string) {
+    this.markers.forEach((marker) &#x3D;&gt; {
+      if (marker.id &#x3D;&#x3D;&#x3D; id) {
+        this.center &#x3D; marker.position;
+        this.mapZoom &#x3D; 15;
+      }
+    });
+  }
+
+  /**
+   * Selects an area on the map according to the current state and district
+   * selection. Also updates the map zoom.
+   */
+  selectArea() {
+    let geocoder &#x3D; new google.maps.Geocoder();
+    let address: string &#x3D; &#x27;&#x27;;
+    if (this.selectedState &#x3D;&#x3D;&#x3D; Constants.STATE_STRING &amp;&amp; this.selectedDistrict &#x3D;&#x3D;&#x3D; Constants.DISTRICT_STRING) {
+      address &#x3D; Constants.GERMANY;
+      this.mapZoom &#x3D; 7;
+    } else if (this.selectedState !&#x3D;&#x3D; Constants.STATE_STRING &amp;&amp; this.selectedDistrict &#x3D;&#x3D;&#x3D; Constants.DISTRICT_STRING) {
+      address &#x3D; this.selectedState;
+      this.mapZoom &#x3D; 8;
+    } else {
+      address &#x3D; this.selectedState + &#x27;, &#x27; + this.selectedDistrict;
+      this.mapZoom &#x3D; 10;
+    }
+
+    geocoder
+      .geocode({
+        address: address,
+      })
+      .then(
+        (result: any) &#x3D;&gt; {
+          this.center &#x3D; {
+            lat: result.results[0].geometry.location.lat(),
+            lng: result.results[0].geometry.location.lng(),
+          };
+        },
+        (error) &#x3D;&gt; {}
+      );
+  }
+
+  /**
+   * Opens on info window for a fire brigade marker on the map, when
+   * it is clicked on.
+   * @param marker Marker to be opened the info window for.
+   * @param infoWindow Instance of an info window which should be opened.
+   */
+  openInfoWindow(marker: MapMarker, infoWindow: MapInfoWindow) {
+    infoWindow.open(marker);
+  }
+
+  /**
+   * Checks whether the user has the leader position (Wehrleiter/in).
+   * @returns True if the user has the leader position, otherwise False.
+   */
+  isLeader(): boolean {
+    return this.appComponent.getUserPosition() &#x3D;&#x3D;&#x3D; Constants.LEADER_RANK;
+  }
+
+  /**
+   * Disables the create fire brigade button if the user is not a leader,
+   * already member of a fire brigade, or already created a fire brigade request.
+   * @returns True if the user is allowed to create a new fire brigade request, otherwise False.
+   */
+  disableCreateButton(): boolean {
+    for (let item of this.items) {
+      if (!item.created) {
+        if (item.creator &#x3D;&#x3D;&#x3D; this.appComponent.getUserId()) {
+          return true;
+        }
+      }
+    }
+    return !this.isLeader() || this.appComponent.getFireBrigadeId() !&#x3D; &#x27;&#x27;;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;content-container&quot;&gt;
+  &lt;div id&#x3D;&quot;dropdown&quot;&gt;
+    &lt;div id&#x3D;&quot;dropdowns&quot;&gt;
+      &lt;button type&#x3D;&quot;button&quot; mat-button [matMenuTriggerFor]&#x3D;&quot;menu1&quot; class&#x3D;&quot;red-dropdown&quot;&gt;
+        &lt;label class&#x3D;&quot;dropdown-label&quot;&gt;{{ selectedState }}&lt;/label&gt;
+        &lt;mat-icon&gt;arrow_drop_down&lt;/mat-icon&gt;
+      &lt;/button&gt;
+      &lt;mat-menu #menu1&#x3D;&quot;matMenu&quot; class&#x3D;&quot;mat-menu&quot;&gt;
+        &lt;button type&#x3D;&quot;button&quot; mat-menu-item *ngFor&#x3D;&quot;let state of states&quot; (click)&#x3D;&quot;selectState(state)&quot;&gt;
+          {{ state }}
+        &lt;/button&gt;
+      &lt;/mat-menu&gt;
+      &lt;button type&#x3D;&quot;button&quot; mat-button [disabled]&#x3D;&quot;disableDistricts&quot; [matMenuTriggerFor]&#x3D;&quot;menu2&quot; class&#x3D;&quot;red-dropdown&quot;&gt;
+        &lt;label class&#x3D;&quot;dropdown-label&quot;&gt;{{ selectedDistrict }}&lt;/label&gt;
+        &lt;mat-icon&gt;arrow_drop_down&lt;/mat-icon&gt;
+      &lt;/button&gt;
+      &lt;mat-menu #menu2&#x3D;&quot;matMenu&quot; class&#x3D;&quot;mat-menu&quot;&gt;
+        &lt;button
+          type&#x3D;&quot;button&quot;
+          mat-menu-item
+          *ngFor&#x3D;&quot;let district of getDistricts(selectedState)&quot;
+          (click)&#x3D;&quot;selectDistrict(district)&quot;&gt;
+          {{ district }}
+        &lt;/button&gt;
+      &lt;/mat-menu&gt;
+    &lt;/div&gt;
+    &lt;mat-icon id&#x3D;&quot;undo-icon&quot; *ngIf&#x3D;&quot;showResetIcon&quot; (click)&#x3D;&quot;resetList()&quot;&gt;undo&lt;/mat-icon&gt;
+  &lt;/div&gt;
+  &lt;div id&#x3D;&quot;map&quot; class&#x3D;&quot;border&quot;&gt;
+    &lt;google-map height&#x3D;&quot;100%&quot; width&#x3D;&quot;100%&quot; [center]&#x3D;&quot;center&quot; [zoom]&#x3D;&quot;mapZoom&quot;
+      &gt;&lt;ng-container *ngFor&#x3D;&quot;let marker of markers&quot;
+        &gt;&lt;map-marker
+          #marker1&#x3D;&quot;mapMarker&quot;
+          [position]&#x3D;&quot;marker.position&quot;
+          [label]&#x3D;&quot;marker.label&quot;
+          [title]&#x3D;&quot;marker.title&quot;
+          [options]&#x3D;&quot;marker.options&quot;
+          (mapClick)&#x3D;&quot;selectListItem(getItemById(marker.id)); openInfoWindow(marker1, infoWindow)&quot;&gt;
+        &lt;/map-marker
+        &gt;&lt;map-info-window #infoWindow&#x3D;&quot;mapInfoWindow&quot;&gt;
+          &lt;span&gt;{{ marker.title }}&lt;/span&gt;&lt;/map-info-window
+        &gt;&lt;/ng-container
+      &gt;&lt;/google-map
+    &gt;
+  &lt;/div&gt;
+  &lt;div id&#x3D;&quot;list&quot;&gt;
+    &lt;div id&#x3D;&quot;table-wrapper&quot;&gt;
+      &lt;table mat-table [dataSource]&#x3D;&quot;listEntries&quot; class&#x3D;&quot;border&quot;&gt;
+        &lt;!-- Fire Brigade Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;fireBrigade&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef style&#x3D;&quot;background-color: var(--primary-color)&quot; class&#x3D;&quot;list-cell&quot;&gt;
+            {{ getListHeader() }}
+          &lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; (click)&#x3D;&quot;selectListItem(element)&quot; class&#x3D;&quot;list-cell&quot;&gt;
+            &lt;span *ngIf&#x3D;&quot;element.id&quot;
+              &gt;{{ element.name }}, {{ element.address }} {{ element.created ? &quot;&quot; : &quot;(Anfrage)&quot; }}&lt;/span
+            &gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;tr mat-header-row id&#x3D;&quot;list-header&quot; *matHeaderRowDef&#x3D;&quot;displayedColumns; sticky: true&quot;&gt;&lt;/tr&gt;
+        &lt;tr mat-row class&#x3D;&quot;list-item&quot; *matRowDef&#x3D;&quot;let row; columns: displayedColumns&quot;&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+    &lt;div id&#x3D;&quot;selection&quot;&gt;
+      &lt;div class&#x3D;&quot;row d-flex&quot;&gt;
+        &lt;div class&#x3D;&quot;col-8 justify-content-start selection-header&quot;&gt;
+          &lt;label id&#x3D;&quot;name-label&quot;&gt;{{ selectedListItem.name }}&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;col-4 justify-content-end selection-header&quot;&gt;
+          &lt;button
+            class&#x3D;&quot;red-button&quot;
+            id&#x3D;&quot;join-button&quot;
+            *ngIf&#x3D;&quot;showJoinButton&quot;
+            (click)&#x3D;&quot;confirmOrJoin()&quot;
+            [disabled]&#x3D;&quot;disableJoinButton&quot;&gt;
+            &lt;mat-icon *ngIf&#x3D;&quot;showButtonIcon&quot; id&#x3D;&quot;button-icon&quot;&gt;add_circle&lt;/mat-icon&gt;{{ buttonText }}
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;row d-flex selection-content&quot;&gt;
+        &lt;div class&#x3D;&quot;col d-flex m-1&quot;&gt;
+          &lt;label id&#x3D;&quot;address-label&quot;&gt;{{ transformAddress(selectedListItem.address) }}&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;col d-flex m-1&quot;&gt;
+          &lt;label style&#x3D;&quot;text-align: start&quot;
+            &gt;{{ getTypeText() }}&lt;br /&gt;{{ getDeploymentsText() }}&lt;br /&gt;{{ getMembersText() }}&lt;/label
+          &gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id&#x3D;&quot;bottom&quot;&gt;
+    &lt;button
+      class&#x3D;&quot;red-button&quot;
+      id&#x3D;&quot;create-button&quot;
+      type&#x3D;&quot;submit&quot;
+      (click)&#x3D;&quot;routeTo(&#x27;/createFireBrigade&#x27;)&quot;
+      [disabled]&#x3D;&quot;disableCreateButton()&quot;
+      matTooltip&#x3D;&quot;Jeder Benutzer, der Wehrleiter/in ist, kann genau eine Feuerwehr erstellen.&quot;
+      [matTooltipDisabled]&#x3D;&quot;!disableCreateButton()&quot;&gt;
+      &lt;mat-icon&gt;add_circle&lt;/mat-icon&gt; Neue Feuerwehr erstellen
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./search-fire-brigade.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.content-container {
+  display: grid;
+  height: 100%;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 8fr 1fr;
+  grid-template-areas:
+    &quot;dropdown dropdown&quot;
+    &quot;map list&quot;
+    &quot;bottom bottom&quot;;
+  grid-gap: 0.5rem;
+  border-top: 1px solid grey;
+  grid-auto-flow: row;
+  grid-auto-rows: 25%;
+  overflow-x: scroll;
+}
+
+#dropdown {
+  grid-area: dropdown;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 2rem;
+  min-height: 60px;
+}
+
+#dropdowns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#undo-icon:hover {
+  color: var(--secondary-color);
+}
+
+#map {
+  grid-area: map;
+  width: 90%;
+  height: 100%;
+  margin-left: 2rem;
+  min-height: 300px;
+}
+
+#list {
+  grid-area: list;
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  height: 100%;
+  min-height: 450px;
+}
+
+#table-wrapper {
+  overflow-y: auto;
+  height: 75%;
+  margin-bottom: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.list-cell {
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+#selection {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 25%;
+  min-height: 80px;
+  border: 2px solid black;
+  border-radius: 1.3em;
+  background-color: var(--primary-color);
+  padding: 0.75rem;
+  font-weight: bold;
+}
+
+.selection-header {
+  display: flex;
+  align-items: flex-start;
+  height: 3rem;
+}
+
+#name-label {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+#join-button {
+  width: 11em;
+  border: 1px solid black;
+  font-size: 1.25rem;
+  font-weight: bold;
+  height: 2em;
+}
+
+#join-button:hover:enabled {
+  border: 2px solid black;
+}
+
+.selection-content {
+  font-size: 1.25rem;
+  color: white;
+}
+
+#address-label {
+  text-align: start;
+  white-space: pre-line;
+}
+
+#bottom {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-left: 2rem;
+}
+
+#create-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+@media (max-width: 1500px) {
+  #list {
+    width: 90%;
+  }
+
+  #button-icon {
+    display: none;
+  }
+}
+
+@media (width &gt; 1000px) and (max-height: 850px) {
+  .content-container {
+    grid-template-rows: 10vh 60vh 10vh;
+  }
+
+  #map {
+    min-height: 100%;
+  }
+
+  #list {
+    min-height: 100%;
+  }
+
+  #table-wrapper {
+    height: 65%;
+  }
+
+  #selection {
+    min-height: none;
+    height: 30%;
+  }
+
+  .selection-header {
+    height: 2rem;
+  }
+
+  .selection-content {
+    font-size: 1rem;
+  }
+
+  #join-button {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .content-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 4fr 4fr 1fr;
+    /*grid-template-rows: 10vh 30vh 40vh 10vh;*/
+    grid-template-areas:
+      &quot;dropdown&quot;
+      &quot;map&quot;
+      &quot;list&quot;
+      &quot;bottom&quot;;
+    padding-bottom: 0.5rem;
+  }
+
+  #map {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #list {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #selection {
+    padding: auto;
+  }
+
+  .selection-header {
+    height: fit-content;
+  }
+
+  .selection-content {
+    font-size: 1rem;
+  }
+
+  #name-label {
+    font-size: 1.125rem;
+  }
+
+  #join-button {
+    width: 8em;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .red-dropdown {
+    width: 12em;
+  }
+
+  .list-cell {
+    font-size: 1rem;
+  }
+
+  #join-button {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .content-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr 8fr 8fr 2fr;
+    /*grid-template-rows: 5vh 5vh 25vh 40vh 7vh;*/
+    grid-template-areas:
+      &quot;dropdown&quot;
+      &quot;dropdown&quot;
+      &quot;map&quot;
+      &quot;list&quot;
+      &quot;bottom&quot;;
+    padding-top: 0.5rem;
+  }
+
+  .red-dropdown {
+    width: 17em;
+  }
+
+  #dropdown {
+    min-height: 80px;
+  }
+
+  #dropdowns {
+    flex-direction: column;
+  }
+
+  #address-label {
+    white-space: normal;
+  }
+
+  #table-wrapper {
+    height: 70%;
+  }
+
+  #selection {
+    height: 30%;
+  }
+
+  #join-button {
+    height: 2.5em;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="content-container">  <div id="dropdown">    <div id="dropdowns">      <button type="button" mat-button [matMenuTriggerFor]="menu1" class="red-dropdown">        <label class="dropdown-label">{{ selectedState }}</label>        <mat-icon>arrow_drop_down</mat-icon>      </button>      <mat-menu #menu1="matMenu" class="mat-menu">        <button type="button" mat-menu-item *ngFor="let state of states" (click)="selectState(state)">          {{ state }}        </button>      </mat-menu>      <button type="button" mat-button [disabled]="disableDistricts" [matMenuTriggerFor]="menu2" class="red-dropdown">        <label class="dropdown-label">{{ selectedDistrict }}</label>        <mat-icon>arrow_drop_down</mat-icon>      </button>      <mat-menu #menu2="matMenu" class="mat-menu">        <button          type="button"          mat-menu-item          *ngFor="let district of getDistricts(selectedState)"          (click)="selectDistrict(district)">          {{ district }}        </button>      </mat-menu>    </div>    <mat-icon id="undo-icon" *ngIf="showResetIcon" (click)="resetList()">undo</mat-icon>  </div>  <div id="map" class="border">    <google-map height="100%" width="100%" [center]="center" [zoom]="mapZoom"      ><ng-container *ngFor="let marker of markers"        ><map-marker          #marker1="mapMarker"          [position]="marker.position"          [label]="marker.label"          [title]="marker.title"          [options]="marker.options"          (mapClick)="selectListItem(getItemById(marker.id)); openInfoWindow(marker1, infoWindow)">        </map-marker        ><map-info-window #infoWindow="mapInfoWindow">          <span>{{ marker.title }}</span></map-info-window        ></ng-container      ></google-map    >  </div>  <div id="list">    <div id="table-wrapper">      <table mat-table [dataSource]="listEntries" class="border">        <!-- Fire Brigade Column -->        <ng-container matColumnDef="fireBrigade">          <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)" class="list-cell">            {{ getListHeader() }}          </th>          <td mat-cell *matCellDef="let element" (click)="selectListItem(element)" class="list-cell">            <span *ngIf="element.id"              >{{ element.name }}, {{ element.address }} {{ element.created ? "" : "(Anfrage)" }}</span            >          </td>        </ng-container>        <tr mat-header-row id="list-header" *matHeaderRowDef="displayedColumns; sticky: true"></tr>        <tr mat-row class="list-item" *matRowDef="let row; columns: displayedColumns"></tr>      </table>    </div>    <div id="selection">      <div class="row d-flex">        <div class="col-8 justify-content-start selection-header">          <label id="name-label">{{ selectedListItem.name }}</label>        </div>        <div class="col-4 justify-content-end selection-header">          <button            class="red-button"            id="join-button"            *ngIf="showJoinButton"            (click)="confirmOrJoin()"            [disabled]="disableJoinButton">            <mat-icon *ngIf="showButtonIcon" id="button-icon">add_circle</mat-icon>{{ buttonText }}          </button>        </div>      </div>      <div class="row d-flex selection-content">        <div class="col d-flex m-1">          <label id="address-label">{{ transformAddress(selectedListItem.address) }}</label>        </div>        <div class="col d-flex m-1">          <label style="text-align: start"            >{{ getTypeText() }}<br />{{ getDeploymentsText() }}<br />{{ getMembersText() }}</label          >        </div>      </div>    </div>  </div>  <div id="bottom">    <button      class="red-button"      id="create-button"      type="submit"      (click)="routeTo(\'/createFireBrigade\')"      [disabled]="disableCreateButton()"      matTooltip="Jeder Benutzer, der Wehrleiter/in ist, kann genau eine Feuerwehr erstellen."      [matTooltipDisabled]="!disableCreateButton()">      <mat-icon>add_circle</mat-icon> Neue Feuerwehr erstellen    </button>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'SearchFireBrigadeComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'SearchFireBrigadeComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

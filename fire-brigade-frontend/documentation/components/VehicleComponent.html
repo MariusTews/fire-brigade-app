@@ -1,0 +1,3098 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  VehicleComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/vehicle/vehicle.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>This component provides the functionality to list up the vehicles of a fire brigade and their equipment.
+It is also possible to add/edit vehicles/vehicle equipment.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-vehicle</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./vehicle.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./vehicle.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addEquipment" >addEquipment</a>
+                            </li>
+                            <li>
+                                <a href="#addVehicle" >addVehicle</a>
+                            </li>
+                            <li>
+                                <a href="#displayedVehicleColumns" >displayedVehicleColumns</a>
+                            </li>
+                            <li>
+                                <a href="#editEquipment" >editEquipment</a>
+                            </li>
+                            <li>
+                                <a href="#editVehicle" >editVehicle</a>
+                            </li>
+                            <li>
+                                <a href="#equipment" >equipment</a>
+                            </li>
+                            <li>
+                                <a href="#formGroup1" >formGroup1</a>
+                            </li>
+                            <li>
+                                <a href="#formGroup2" >formGroup2</a>
+                            </li>
+                            <li>
+                                <a href="#formGroup3" >formGroup3</a>
+                            </li>
+                            <li>
+                                <a href="#formGroup4" >formGroup4</a>
+                            </li>
+                            <li>
+                                <a href="#listEntries" >listEntries</a>
+                            </li>
+                            <li>
+                                <a href="#listSize" >listSize</a>
+                            </li>
+                            <li>
+                                <a href="#selectedEquipmentId" >selectedEquipmentId</a>
+                            </li>
+                            <li>
+                                <a href="#selectedEquipmentName" >selectedEquipmentName</a>
+                            </li>
+                            <li>
+                                <a href="#selectedVehicleId" >selectedVehicleId</a>
+                            </li>
+                            <li>
+                                <a href="#selectedVehicleName" >selectedVehicleName</a>
+                            </li>
+                            <li>
+                                <a href="#showButtons" >showButtons</a>
+                            </li>
+                            <li>
+                                <a href="#showEquipment" >showEquipment</a>
+                            </li>
+                            <li>
+                                <a href="#showEquipmentButtons" >showEquipmentButtons</a>
+                            </li>
+                            <li>
+                                <a href="#vehicles" >vehicles</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#closeEquipment" >closeEquipment</a>
+                            </li>
+                            <li>
+                                <a href="#computeListSize" >computeListSize</a>
+                            </li>
+                            <li>
+                                <a href="#getDateString" >getDateString</a>
+                            </li>
+                            <li>
+                                <a href="#getEquipment" >getEquipment</a>
+                            </li>
+                            <li>
+                                <a href="#getEquipmentList" >getEquipmentList</a>
+                            </li>
+                            <li>
+                                <a href="#getInvalidFields" >getInvalidFields</a>
+                            </li>
+                            <li>
+                                <a href="#getPowerInKW" >getPowerInKW</a>
+                            </li>
+                            <li>
+                                <a href="#getVehicles" >getVehicles</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#postEditEquipment" >postEditEquipment</a>
+                            </li>
+                            <li>
+                                <a href="#postEditVehicle" >postEditVehicle</a>
+                            </li>
+                            <li>
+                                <a href="#postEquipment" >postEquipment</a>
+                            </li>
+                            <li>
+                                <a href="#postVehicle" >postVehicle</a>
+                            </li>
+                            <li>
+                                <a href="#resize" >resize</a>
+                            </li>
+                            <li>
+                                <a href="#selectEquipment" >selectEquipment</a>
+                            </li>
+                            <li>
+                                <a href="#selectVehicle" >selectVehicle</a>
+                            </li>
+                            <li>
+                                <a href="#unselectEquipment" >unselectEquipment</a>
+                            </li>
+                            <li>
+                                <a href="#unselectVehicle" >unselectVehicle</a>
+                            </li>
+                            <li>
+                                <a href="#updateList" >updateList</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(appComponent: <a href="../components/AppComponent.html" target="_self">AppComponent</a>, http: HttpClient)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="96" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:96</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>appComponent</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/AppComponent.html" target="_self" >AppComponent</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Instance of the AppComponent to get access to global functions.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>http</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Http client used to send requests to the backend.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="closeEquipment"></a>
+                    <span class="name">
+                        <span ><b>closeEquipment</b></span>
+                        <a href="#closeEquipment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>closeEquipment()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="290"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:290</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Closes the equipment part if it was opened before.
+Resets the view to default (two buttons to add/edit vehicles).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="computeListSize"></a>
+                    <span class="name">
+                        <span ><b>computeListSize</b></span>
+                        <a href="#computeListSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>computeListSize()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="186"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:186</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Computes the amount of items necessary to fill up all the space which is
+reserved for the list, but not more.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDateString"></a>
+                    <span class="name">
+                        <span ><b>getDateString</b></span>
+                        <a href="#getDateString"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDateString(date: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="399"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:399</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Transforms a date string as it is stored in the backend to a normal readible layout.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">getDateString(&#39;2023-12-08&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>date</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Date string in the YYYY-MM-DD format.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Date string in the &#39;DD.MM.YYYY&#39; format.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getEquipment"></a>
+                    <span class="name">
+                        <span ><b>getEquipment</b></span>
+                        <a href="#getEquipment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getEquipment(vehicle: <a href="../classes/Vehicle.html" target="_self">Vehicle</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="276"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:276</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Called when the equipment of a vehicle should be shown.
+Selects the equipment and updates the view.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>vehicle</td>
+                                            <td>
+                                                            <code><a href="../classes/Vehicle.html" target="_self" >Vehicle</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Vehicle from which the equipment should be shown.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getEquipmentList"></a>
+                    <span class="name">
+                        <span ><b>getEquipmentList</b></span>
+                        <a href="#getEquipmentList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getEquipmentList()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="301"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:301</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets a string containing all the equipment of the currently selected vehicle/equipment.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A string containing all equipment with their name and amount of the selected vehicle/equipment.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getInvalidFields"></a>
+                    <span class="name">
+                        <span ><b>getInvalidFields</b></span>
+                        <a href="#getInvalidFields"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getInvalidFields(formGroup: FormGroup)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="408"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:408</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Creates a string which is used to show a tooltip on the add/edit buttons
+when they are disabled. It contains all the input fields that have invalid values.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>formGroup</td>
+                                            <td>
+                                                        <code>FormGroup</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A string listing all inputs with invalid values.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getPowerInKW"></a>
+                    <span class="name">
+                        <span ><b>getPowerInKW</b></span>
+                        <a href="#getPowerInKW"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getPowerInKW(power: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="388"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:388</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Transforms a power value from PS to KW.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">getPowerInKW(80);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>power</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Power value in PS.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>The amount of KW corresponding to the given power in PS.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getVehicles"></a>
+                    <span class="name">
+                        <span ><b>getVehicles</b></span>
+                        <a href="#getVehicles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getVehicles()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="148"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:148</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets all vehicles of the fire brigade from the backend.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="110"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:110</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Starting point of the component. Ensures that the user is logged in
+and member of a fire brigade. Initializes the vehicle list and the
+screen orientation listener.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>If the user is not member of a fire brigade or not even logged in, the method will directly return.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="postEditEquipment"></a>
+                    <span class="name">
+                        <span ><b>postEditEquipment</b></span>
+                        <a href="#postEditEquipment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>postEditEquipment()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="365"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:365</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a post request to the backend to edit equipment
+using the data given in the inputs.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="postEditVehicle"></a>
+                    <span class="name">
+                        <span ><b>postEditVehicle</b></span>
+                        <a href="#postEditVehicle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>postEditVehicle()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="254"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:254</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a post request to the backend to edit vehicle data using
+the data given in the inputs.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="postEquipment"></a>
+                    <span class="name">
+                        <span ><b>postEquipment</b></span>
+                        <a href="#postEquipment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>postEquipment()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="314"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:314</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a post request to the backend to add equipment to the selected vehicle
+using the data from the inputs.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="postVehicle"></a>
+                    <span class="name">
+                        <span ><b>postVehicle</b></span>
+                        <a href="#postVehicle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>postVehicle()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="197"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:197</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a post request to the backend to create a new vehicle
+with the data given in the inputs.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resize"></a>
+                    <span class="name">
+                        <span ><b>resize</b></span>
+                        <a href="#resize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>resize()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:137</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Removes the &#39;power&#39; and &#39;nextService&#39; columns for small
+screen widths. Adds them back in for larger screen widths.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectEquipment"></a>
+                    <span class="name">
+                        <span ><b>selectEquipment</b></span>
+                        <a href="#selectEquipment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectEquipment(equipment: <a href="../classes/VehicleEquipment.html" target="_self">VehicleEquipment</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="335"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:335</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Selects equipment in the dropdown for the edit equipment functionality.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>equipment</td>
+                                            <td>
+                                                            <code><a href="../classes/VehicleEquipment.html" target="_self" >VehicleEquipment</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Equipment to be selected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectVehicle"></a>
+                    <span class="name">
+                        <span ><b>selectVehicle</b></span>
+                        <a href="#selectVehicle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectVehicle(vehicle: <a href="../classes/Vehicle.html" target="_self">Vehicle</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="219"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:219</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Selects a vehicle in the dropdown for the edit vehicle functionality.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>vehicle</td>
+                                            <td>
+                                                            <code><a href="../classes/Vehicle.html" target="_self" >Vehicle</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Vehicle to be selected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="unselectEquipment"></a>
+                    <span class="name">
+                        <span ><b>unselectEquipment</b></span>
+                        <a href="#unselectEquipment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>unselectEquipment()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="351"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:351</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Unselects equipment, mainly to ensure that old data is not left
+in the inputs when successfully editing equipment data.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="unselectVehicle"></a>
+                    <span class="name">
+                        <span ><b>unselectVehicle</b></span>
+                        <a href="#unselectVehicle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>unselectVehicle()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="238"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:238</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Unselects a vehicle in the edit vehicle part, mainly to ensure
+that old data is not left in the inputs when successfully editing
+vehicle data.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateList"></a>
+                    <span class="name">
+                        <span ><b>updateList</b></span>
+                        <a href="#updateList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateList(answer: <a href="../classes/Vehicle.html" target="_self">Vehicle[]</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="161"
+                                    class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:161</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Fills the vehicle list with the vehicles given in the answer parameter.
+Ensures that all space reserved for the list is used by adding empty
+dummy items.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>answer</td>
+                                            <td>
+                                                            <code><a href="../classes/Vehicle.html" target="_self" >Vehicle[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>List of vehicles to be displayed.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addEquipment"></a>
+                    <span class="name">
+                        <span ><b>addEquipment</b></span>
+                        <a href="#addEquipment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addVehicle"></a>
+                    <span class="name">
+                        <span ><b>addVehicle</b></span>
+                        <a href="#addVehicle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedVehicleColumns"></a>
+                    <span class="name">
+                        <span ><b>displayedVehicleColumns</b></span>
+                        <a href="#displayedVehicleColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;name&#x27;, &#x27;power&#x27;, &#x27;nextService&#x27;, &#x27;equipment&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editEquipment"></a>
+                    <span class="name">
+                        <span ><b>editEquipment</b></span>
+                        <a href="#editEquipment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editVehicle"></a>
+                    <span class="name">
+                        <span ><b>editVehicle</b></span>
+                        <a href="#editVehicle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="equipment"></a>
+                    <span class="name">
+                        <span ><b>equipment</b></span>
+                        <a href="#equipment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>VehicleEquipment[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formGroup1"></a>
+                    <span class="name">
+                        <span ><b>formGroup1</b></span>
+                        <a href="#formGroup1"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup({
+    name: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    power: new FormControl(&#x27;&#x27;, [Validators.required, Validators.maxLength(16), Validators.pattern(&#x27;[0-9]*&#x27;)]),
+    nextService: new FormControl(&#x27;&#x27;, [Validators.required]),
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formGroup2"></a>
+                    <span class="name">
+                        <span ><b>formGroup2</b></span>
+                        <a href="#formGroup2"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup({
+    name: new FormControl({ value: &#x27;&#x27;, disabled: true }, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    power: new FormControl({ value: &#x27;&#x27;, disabled: true }, [
+      Validators.required,
+      Validators.maxLength(16),
+      Validators.pattern(&#x27;[0-9]*&#x27;),
+    ]),
+    nextService: new FormControl({ value: &#x27;&#x27;, disabled: true }, [Validators.required]),
+    vehicleSelected: new FormControl(&#x27;&#x27;, [Validators.required]),
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formGroup3"></a>
+                    <span class="name">
+                        <span ><b>formGroup3</b></span>
+                        <a href="#formGroup3"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup({
+    name: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    amount: new FormControl(&#x27;&#x27;, [Validators.required, Validators.maxLength(16), Validators.pattern(&#x27;[0-9]*&#x27;)]),
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="74" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:74</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formGroup4"></a>
+                    <span class="name">
+                        <span ><b>formGroup4</b></span>
+                        <a href="#formGroup4"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup({
+    name: new FormControl({ value: &#x27;&#x27;, disabled: true }, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    amount: new FormControl({ value: &#x27;&#x27;, disabled: true }, [
+      Validators.required,
+      Validators.maxLength(16),
+      Validators.pattern(&#x27;[0-9]*&#x27;),
+    ]),
+    equipmentSelected: new FormControl(&#x27;&#x27;, [Validators.required]),
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:84</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listEntries"></a>
+                    <span class="name">
+                        <span ><b>listEntries</b></span>
+                        <a href="#listEntries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/Vehicle.html" target="_self" >Vehicle[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listSize"></a>
+                    <span class="name">
+                        <span ><b>listSize</b></span>
+                        <a href="#listSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedEquipmentId"></a>
+                    <span class="name">
+                        <span ><b>selectedEquipmentId</b></span>
+                        <a href="#selectedEquipmentId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedEquipmentName"></a>
+                    <span class="name">
+                        <span ><b>selectedEquipmentName</b></span>
+                        <a href="#selectedEquipmentName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>Constants.SELECT_EQUIPMENT_STRING</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:42</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedVehicleId"></a>
+                    <span class="name">
+                        <span ><b>selectedVehicleId</b></span>
+                        <a href="#selectedVehicleId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedVehicleName"></a>
+                    <span class="name">
+                        <span ><b>selectedVehicleName</b></span>
+                        <a href="#selectedVehicleName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>Constants.SELECT_VEHICLE_STRING</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showButtons"></a>
+                    <span class="name">
+                        <span ><b>showButtons</b></span>
+                        <a href="#showButtons"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showEquipment"></a>
+                    <span class="name">
+                        <span ><b>showEquipment</b></span>
+                        <a href="#showEquipment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showEquipmentButtons"></a>
+                    <span class="name">
+                        <span ><b>showEquipmentButtons</b></span>
+                        <a href="#showEquipmentButtons"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="vehicles"></a>
+                    <span class="name">
+                        <span ><b>vehicles</b></span>
+                        <a href="#vehicles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/Vehicle.html" target="_self" >Vehicle[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/components/vehicle/vehicle.component.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { FormControl, FormGroup, Validators } from &#x27;@angular/forms&#x27;;
+import { AppComponent } from &#x27;src/app/app.component&#x27;;
+import EditEquipmentDto from &#x27;src/dto/editEquipmentDto&#x27;;
+import EditVehicleDto from &#x27;src/dto/editVehicleDto&#x27;;
+import PostEquipmentDto from &#x27;src/dto/postEquipmentDto&#x27;;
+import PostVehicleDto from &#x27;src/dto/postVehicleDto&#x27;;
+import { environment } from &#x27;src/environments/environment&#x27;;
+import Vehicle from &#x27;src/model/vehicle&#x27;;
+import VehicleEquipment from &#x27;src/model/vehicleEquipment&#x27;;
+import Constants from &#x27;src/util/constants&#x27;;
+
+/**
+ * @author Marius Tews
+ * This component provides the functionality to list up the vehicles of a fire brigade and their equipment.
+ * It is also possible to add/edit vehicles/vehicle equipment.
+ */
+
+@Component({
+  selector: &#x27;app-vehicle&#x27;,
+  templateUrl: &#x27;./vehicle.component.html&#x27;,
+  styleUrls: [&#x27;./vehicle.component.css&#x27;],
+})
+/**
+ * @module components/vehicle/VehicleComponent
+ */
+export class VehicleComponent implements OnInit {
+  listEntries: Vehicle[] &#x3D; [];
+  vehicles: Vehicle[] &#x3D; []; // needed for the edit vehicle dropdown (in listEntries might be empty dummy vehicles to fill the table)
+  displayedVehicleColumns &#x3D; [&#x27;name&#x27;, &#x27;power&#x27;, &#x27;nextService&#x27;, &#x27;equipment&#x27;];
+  listSize: number &#x3D; 1;
+  equipment: VehicleEquipment[] &#x3D; [];
+  showButtons: boolean &#x3D; true;
+  showEquipmentButtons: boolean &#x3D; true;
+  addVehicle: boolean &#x3D; false;
+  addEquipment: boolean &#x3D; false;
+  editVehicle: boolean &#x3D; false;
+  editEquipment: boolean &#x3D; false;
+  showEquipment: boolean &#x3D; false;
+  selectedVehicleName: string &#x3D; Constants.SELECT_VEHICLE_STRING;
+  selectedEquipmentName: string &#x3D; Constants.SELECT_EQUIPMENT_STRING;
+  selectedVehicleId: string &#x3D; &#x27;&#x27;;
+  selectedEquipmentId: string &#x3D; &#x27;&#x27;;
+
+  // used for the add vehicle part
+  formGroup1 &#x3D; new FormGroup({
+    name: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    power: new FormControl(&#x27;&#x27;, [Validators.required, Validators.maxLength(16), Validators.pattern(&#x27;[0-9]*&#x27;)]),
+    nextService: new FormControl(&#x27;&#x27;, [Validators.required]),
+  });
+
+  // used for the edit vehicle part
+  formGroup2 &#x3D; new FormGroup({
+    name: new FormControl({ value: &#x27;&#x27;, disabled: true }, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    power: new FormControl({ value: &#x27;&#x27;, disabled: true }, [
+      Validators.required,
+      Validators.maxLength(16),
+      Validators.pattern(&#x27;[0-9]*&#x27;),
+    ]),
+    nextService: new FormControl({ value: &#x27;&#x27;, disabled: true }, [Validators.required]),
+    vehicleSelected: new FormControl(&#x27;&#x27;, [Validators.required]),
+  });
+
+  // used for the add equipment part
+  formGroup3 &#x3D; new FormGroup({
+    name: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    amount: new FormControl(&#x27;&#x27;, [Validators.required, Validators.maxLength(16), Validators.pattern(&#x27;[0-9]*&#x27;)]),
+  });
+
+  // used for the edit equipment part
+  formGroup4 &#x3D; new FormGroup({
+    name: new FormControl({ value: &#x27;&#x27;, disabled: true }, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    amount: new FormControl({ value: &#x27;&#x27;, disabled: true }, [
+      Validators.required,
+      Validators.maxLength(16),
+      Validators.pattern(&#x27;[0-9]*&#x27;),
+    ]),
+    equipmentSelected: new FormControl(&#x27;&#x27;, [Validators.required]),
+  });
+
+  /**
+   * @param appComponent Instance of the AppComponent to get access to global functions.
+   * @param http Http client used to send requests to the backend.
+   */
+  constructor(private appComponent: AppComponent, private http: HttpClient) {}
+
+  /**
+   * Starting point of the component. Ensures that the user is logged in
+   * and member of a fire brigade. Initializes the vehicle list and the
+   * screen orientation listener.
+   * @returns If the user is not member of a fire brigade or not even logged in, the method will directly return.
+   */
+  ngOnInit() {
+    if (!this.appComponent.authorize()) {
+      return;
+    }
+    if (!this.appComponent.checkFireBrigadeMembership()) {
+      return;
+    }
+
+    // add a dummy item to be able to get the list item height in computeListSize()
+    this.listEntries &#x3D; [new Vehicle()];
+
+    this.resize();
+    screen.orientation.addEventListener(&#x27;change&#x27;, (event) &#x3D;&gt; {
+      setTimeout(() &#x3D;&gt; {
+        this.resize();
+        this.updateList(this.vehicles);
+      });
+    });
+
+    this.getVehicles();
+    this.formGroup1.controls.nextService.setValue(this.appComponent.getCurrentDate());
+  }
+
+  /**
+   * Removes the &#x27;power&#x27; and &#x27;nextService&#x27; columns for small
+   * screen widths. Adds them back in for larger screen widths.
+   */
+  resize() {
+    if (window.innerWidth &lt;&#x3D; 500) {
+      this.displayedVehicleColumns &#x3D; [&#x27;name&#x27;, &#x27;equipment&#x27;];
+    } else {
+      this.displayedVehicleColumns &#x3D; [&#x27;name&#x27;, &#x27;power&#x27;, &#x27;nextService&#x27;, &#x27;equipment&#x27;];
+    }
+  }
+
+  /**
+   * Gets all vehicles of the fire brigade from the backend.
+   */
+  getVehicles() {
+    this.http.get&lt;Vehicle[]&gt;(environment.baseurl + &#x27;vehicles/&#x27; + this.appComponent.getFireBrigadeId()).subscribe({
+      next: (answer) &#x3D;&gt; this.updateList(answer),
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in get vehicles&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * Fills the vehicle list with the vehicles given in the answer parameter.
+   * Ensures that all space reserved for the list is used by adding empty
+   * dummy items.
+   * @param answer List of vehicles to be displayed.
+   */
+  updateList(answer: Vehicle[]) {
+    this.vehicles &#x3D; [];
+    // do not assign answer to vehicles here, as it creates a reference (the empty items which will be pushed to listEntries will be in vehicles too then)
+    // therefore use the for loop here
+    for (let vehicle of answer) {
+      this.vehicles.push(vehicle);
+      if (this.selectedVehicleId &#x3D;&#x3D;&#x3D; vehicle.vehicleId) {
+        this.selectedVehicleName &#x3D; vehicle.name;
+        this.equipment &#x3D; vehicle.equipment;
+      }
+    }
+    this.listEntries &#x3D; answer;
+    this.computeListSize();
+    const size: number &#x3D; this.listEntries.length;
+    if (size &lt; this.listSize) {
+      for (let i &#x3D; 0; i &lt; this.listSize - size; i++) {
+        this.listEntries.push(new Vehicle());
+      }
+    }
+  }
+
+  /**
+   * Computes the amount of items necessary to fill up all the space which is
+   * reserved for the list, but not more.
+   */
+  computeListSize() {
+    const height: number &#x3D; Math.floor(document.querySelector(&#x27;#table-wrapper&#x27;)?.clientHeight!);
+    const headerHeight: number &#x3D; Math.floor(document.querySelector(&#x27;#list-header&#x27;)?.clientHeight!);
+    const itemHeight: number &#x3D; Math.floor(document.getElementsByClassName(&#x27;list-item&#x27;).item(0)?.clientHeight!);
+    this.listSize &#x3D; Math.floor((height - headerHeight) / itemHeight);
+  }
+
+  /**
+   * Sends a post request to the backend to create a new vehicle
+   * with the data given in the inputs.
+   */
+  postVehicle() {
+    const postVehicleDto: PostVehicleDto &#x3D; {
+      name: this.formGroup1.controls.name.value!,
+      power: parseInt(this.formGroup1.controls.power.value!),
+      nextService: this.formGroup1.controls.nextService.value!,
+      fireBrigadeId: this.appComponent.getFireBrigadeId(),
+      equipment: [],
+    };
+    this.http.post(environment.baseurl + &#x27;vehicles&#x27;, postVehicleDto).subscribe({
+      complete: () &#x3D;&gt; {
+        this.addVehicle &#x3D; false;
+        this.showButtons &#x3D; true;
+        this.getVehicles();
+      },
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in post vehicle&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * Selects a vehicle in the dropdown for the edit vehicle functionality.
+   * @param vehicle Vehicle to be selected.
+   */
+  selectVehicle(vehicle: Vehicle) {
+    this.selectedVehicleName &#x3D; vehicle.name;
+    this.selectedVehicleId &#x3D; vehicle.vehicleId;
+    this.formGroup2.controls.name.setValue(vehicle.name);
+    this.formGroup2.controls.name.enable();
+    this.formGroup2.controls.power.setValue(&#x27;&#x27; + vehicle.power);
+    this.formGroup2.controls.power.enable();
+    this.formGroup2.controls.nextService.setValue(vehicle.nextService);
+    this.formGroup2.controls.nextService.enable();
+
+    // workaround for the problem that formgroup2 is valid as long as all attributes are disabled
+    this.formGroup2.controls.vehicleSelected.setValue(&#x27; &#x27;);
+  }
+
+  /**
+   * Unselects a vehicle in the edit vehicle part, mainly to ensure
+   * that old data is not left in the inputs when successfully editing
+   * vehicle data.
+   */
+  unselectVehicle() {
+    this.selectedVehicleName &#x3D; Constants.SELECT_VEHICLE_STRING;
+    this.selectedVehicleId &#x3D; &#x27;&#x27;;
+    this.formGroup2.controls.name.setValue(&#x27;&#x27;);
+    this.formGroup2.controls.name.disable();
+    this.formGroup2.controls.power.setValue(&#x27;&#x27;);
+    this.formGroup2.controls.power.disable();
+    this.formGroup2.controls.nextService.setValue(&#x27;&#x27;);
+    this.formGroup2.controls.nextService.disable();
+    this.formGroup2.controls.vehicleSelected.setValue(&#x27;&#x27;);
+  }
+
+  /**
+   * Sends a post request to the backend to edit vehicle data using
+   * the data given in the inputs.
+   */
+  postEditVehicle() {
+    const editVehicleDto: EditVehicleDto &#x3D; {
+      name: this.formGroup2.controls.name.value!,
+      power: parseInt(this.formGroup2.controls.power.value!),
+      nextService: this.formGroup2.controls.nextService.value!,
+    };
+    this.http.post(environment.baseurl + &#x27;vehicles/&#x27; + this.selectedVehicleId + &#x27;/edit&#x27;, editVehicleDto).subscribe({
+      complete: () &#x3D;&gt; {
+        this.editVehicle &#x3D; false;
+        this.showButtons &#x3D; true;
+        this.getVehicles();
+        this.unselectVehicle();
+      },
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in post edit vehicle&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * Called when the equipment of a vehicle should be shown.
+   * Selects the equipment and updates the view.
+   * @param vehicle Vehicle from which the equipment should be shown.
+   */
+  getEquipment(vehicle: Vehicle) {
+    this.showButtons &#x3D; false;
+    this.addVehicle &#x3D; false;
+    this.editVehicle &#x3D; false;
+    this.showEquipment &#x3D; true;
+    this.selectedVehicleName &#x3D; vehicle.name;
+    this.selectedVehicleId &#x3D; vehicle.vehicleId;
+    this.equipment &#x3D; vehicle.equipment;
+  }
+
+  /**
+   * Closes the equipment part if it was opened before.
+   * Resets the view to default (two buttons to add/edit vehicles).
+   */
+  closeEquipment() {
+    this.selectedVehicleName &#x3D; Constants.SELECT_VEHICLE_STRING;
+    this.selectedVehicleId &#x3D; &#x27;&#x27;;
+    this.showEquipment &#x3D; false;
+    this.showButtons &#x3D; true;
+  }
+
+  /**
+   * Gets a string containing all the equipment of the currently selected vehicle/equipment.
+   * @returns A string containing all equipment with their name and amount of the selected vehicle/equipment.
+   */
+  getEquipmentList(): string {
+    let list: string &#x3D; &#x27;&#x27;;
+    for (let equipment of this.equipment) {
+      list &#x3D; list.concat(equipment.name + &#x27;(&#x27; + equipment.amount + &#x27;), &#x27;);
+    }
+    list &#x3D; list.substring(0, list.length - 2);
+    return list;
+  }
+
+  /**
+   * Sends a post request to the backend to add equipment to the selected vehicle
+   * using the data from the inputs.
+   */
+  postEquipment() {
+    const postEquipmentDto: PostEquipmentDto &#x3D; {
+      name: this.formGroup3.controls.name.value!,
+      amount: parseInt(this.formGroup3.controls.amount.value!),
+    };
+    this.http
+      .post(environment.baseurl + &#x27;vehicles/&#x27; + this.selectedVehicleId + &#x27;/equipment&#x27;, postEquipmentDto)
+      .subscribe({
+        complete: () &#x3D;&gt; {
+          this.addEquipment &#x3D; false;
+          this.showEquipmentButtons &#x3D; true;
+          this.getVehicles();
+        },
+        error: (error) &#x3D;&gt; console.log(&#x27;Error in post equipment&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+      });
+  }
+
+  /**
+   * Selects equipment in the dropdown for the edit equipment functionality.
+   * @param equipment Equipment to be selected.
+   */
+  selectEquipment(equipment: VehicleEquipment) {
+    this.selectedEquipmentName &#x3D; equipment.name;
+    this.selectedEquipmentId &#x3D; equipment.equipmentId!;
+    this.formGroup4.controls.name.setValue(equipment.name);
+    this.formGroup4.controls.name.enable();
+    this.formGroup4.controls.amount.setValue(&#x27;&#x27; + equipment.amount);
+    this.formGroup4.controls.amount.enable();
+
+    // workaround for the problem that formgroup4 is valid as long as all attributes are disabled
+    this.formGroup4.controls.equipmentSelected.setValue(&#x27; &#x27;);
+  }
+
+  /**
+   * Unselects equipment, mainly to ensure that old data is not left
+   * in the inputs when successfully editing equipment data.
+   */
+  unselectEquipment() {
+    this.selectedEquipmentName &#x3D; Constants.SELECT_EQUIPMENT_STRING;
+    this.selectedEquipmentId &#x3D; &#x27;&#x27;;
+    this.formGroup4.controls.name.setValue(&#x27;&#x27;);
+    this.formGroup4.controls.name.disable();
+    this.formGroup4.controls.amount.setValue(&#x27;&#x27;);
+    this.formGroup4.controls.amount.disable();
+    this.formGroup4.controls.equipmentSelected.setValue(&#x27;&#x27;);
+  }
+
+  /**
+   * Sends a post request to the backend to edit equipment
+   * using the data given in the inputs.
+   */
+  postEditEquipment() {
+    const editEquipmentDto: EditEquipmentDto &#x3D; {
+      name: this.formGroup4.controls.name.value!,
+      amount: parseInt(this.formGroup4.controls.amount.value!),
+    };
+    this.http.post(environment.baseurl + &#x27;vehicles/equipment/&#x27; + this.selectedEquipmentId, editEquipmentDto).subscribe({
+      complete: () &#x3D;&gt; {
+        this.editEquipment &#x3D; false;
+        this.showEquipmentButtons &#x3D; true;
+        this.getVehicles();
+        this.unselectEquipment();
+      },
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in post edit equipment&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * Transforms a power value from PS to KW.
+   * @param power Power value in PS.
+   * @returns The amount of KW corresponding to the given power in PS.
+   * @example
+   * getPowerInKW(80);
+   */
+  getPowerInKW(power: number): number {
+    return Math.floor(0.74 * power);
+  }
+
+  /**
+   * Transforms a date string as it is stored in the backend to a normal readible layout.
+   * @param date Date string in the YYYY-MM-DD format.
+   * @returns Date string in the &#x27;DD.MM.YYYY&#x27; format.
+   * @example
+   * getDateString(&#x27;2023-12-08&#x27;);
+   */
+  getDateString(date: string) {
+    return date.split(&#x27;-&#x27;)[2] + &#x27;.&#x27; + date.split(&#x27;-&#x27;)[1] + &#x27;.&#x27; + date.split(&#x27;-&#x27;)[0];
+  }
+
+  /**
+   * Creates a string which is used to show a tooltip on the add/edit buttons
+   * when they are disabled. It contains all the input fields that have invalid values.
+   * @returns A string listing all inputs with invalid values.
+   */
+  getInvalidFields(formGroup: FormGroup): string {
+    let string: string &#x3D; &#x27;Folgende Werte sind ungültig: &#x27;;
+    if (formGroup &#x3D;&#x3D;&#x3D; this.formGroup1 || formGroup &#x3D;&#x3D;&#x3D; this.formGroup2) {
+      if (formGroup.get(&#x27;name&#x27;)?.invalid) {
+        string &#x3D; string + &#x27;Name, &#x27;;
+      }
+      if (formGroup.get(&#x27;power&#x27;)?.invalid) {
+        string &#x3D; string + &#x27;Leistung, &#x27;;
+      }
+      if (formGroup.get(&#x27;nextService&#x27;)?.invalid) {
+        string &#x3D; string + &#x27;Nächste Wartung, &#x27;;
+      }
+      string &#x3D; string.substring(0, string.length - 2);
+      string &#x3D; string + &#x27;.&#x27;;
+      if (string &#x3D;&#x3D;&#x3D; &#x27;Folgende Werte sind ungültig.&#x27;) {
+        string &#x3D; &#x27;Bitte ein Fahrzeug auswählen.&#x27;;
+      }
+    } else {
+      if (formGroup.get(&#x27;name&#x27;)?.invalid) {
+        string &#x3D; string + &#x27;Name, &#x27;;
+      }
+      if (formGroup.get(&#x27;amount&#x27;)?.invalid) {
+        string &#x3D; string + &#x27;Anzahl, &#x27;;
+      }
+      string &#x3D; string.substring(0, string.length - 2);
+      string &#x3D; string + &#x27;.&#x27;;
+      if (string &#x3D;&#x3D;&#x3D; &#x27;Folgende Werte sind ungültig.&#x27;) {
+        string &#x3D; &#x27;Bitte eine Beladung auswählen.&#x27;;
+      }
+    }
+    return string;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div id&#x3D;&quot;container&quot;&gt;
+  &lt;div id&#x3D;&quot;table&quot;&gt;
+    &lt;div id&#x3D;&quot;table-wrapper&quot;&gt;
+      &lt;table mat-table [dataSource]&#x3D;&quot;listEntries&quot; class&#x3D;&quot;black-border&quot;&gt;
+        &lt;!-- Name Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;name&quot;&gt;
+          &lt;th
+            mat-header-cell
+            *matHeaderCellDef
+            style&#x3D;&quot;background-color: var(--primary-color)&quot;
+            class&#x3D;&quot;list-cell black-border&quot;&gt;
+            &lt;span class&#x3D;&quot;header-content&quot;&gt;Fahrzeug&lt;/span&gt;
+          &lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;list-cell black-border&quot;&gt;
+            &lt;div class&#x3D;&quot;cell-content&quot;&gt;
+              &lt;span *ngIf&#x3D;&quot;element.vehicleId&quot;&gt;{{ element.name }}&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Power Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;power&quot;&gt;
+          &lt;th
+            mat-header-cell
+            *matHeaderCellDef
+            style&#x3D;&quot;background-color: var(--primary-color)&quot;
+            class&#x3D;&quot;list-cell black-border&quot;&gt;
+            &lt;span class&#x3D;&quot;header-content&quot;&gt;Leistung&lt;/span&gt;
+          &lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;list-cell black-border&quot;&gt;
+            &lt;div class&#x3D;&quot;cell-content&quot;&gt;
+              &lt;span *ngIf&#x3D;&quot;element.vehicleId&quot;&gt;{{ element.power }} PS / {{ getPowerInKW(element.power) }} kW&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Next Service Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;nextService&quot;&gt;
+          &lt;th
+            mat-header-cell
+            *matHeaderCellDef
+            style&#x3D;&quot;background-color: var(--primary-color)&quot;
+            class&#x3D;&quot;list-cell black-border&quot;&gt;
+            &lt;span class&#x3D;&quot;header-content&quot;&gt;Nächste Wartung&lt;/span&gt;
+          &lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;list-cell black-border&quot;&gt;
+            &lt;div class&#x3D;&quot;cell-content&quot;&gt;
+              &lt;span *ngIf&#x3D;&quot;element.vehicleId&quot;&gt;{{ getDateString(element.nextService) }}&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Equipment Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;equipment&quot;&gt;
+          &lt;th
+            mat-header-cell
+            *matHeaderCellDef
+            style&#x3D;&quot;background-color: var(--primary-color)&quot;
+            class&#x3D;&quot;list-cell black-border&quot;&gt;
+            &lt;span class&#x3D;&quot;header-content&quot;&gt;Beladung&lt;/span&gt;
+          &lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;list-cell black-border&quot;&gt;
+            &lt;div class&#x3D;&quot;cell-content&quot;&gt;
+              &lt;a *ngIf&#x3D;&quot;element.vehicleId&quot; (click)&#x3D;&quot;getEquipment(element)&quot;&gt;Beladung anzeigen&lt;/a&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;tr id&#x3D;&quot;list-header&quot; mat-header-row *matHeaderRowDef&#x3D;&quot;displayedVehicleColumns; sticky: true&quot;&gt;&lt;/tr&gt;
+        &lt;tr class&#x3D;&quot;list-item&quot; mat-row *matRowDef&#x3D;&quot;let row; columns: displayedVehicleColumns&quot;&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id&#x3D;&quot;footer&quot;&gt;
+    &lt;div class&#x3D;&quot;footer&quot; *ngIf&#x3D;&quot;showButtons&quot;&gt;
+      &lt;button
+        class&#x3D;&quot;round-button mx-1&quot;
+        [disabled]&#x3D;&quot;vehicles.length &#x3D;&#x3D;&#x3D; 0&quot;
+        (click)&#x3D;&quot;editVehicle &#x3D; true; showButtons &#x3D; false&quot;&gt;
+        &lt;mat-icon&gt;create&lt;/mat-icon&gt;
+      &lt;/button&gt;
+      &lt;button class&#x3D;&quot;round-button mx-1&quot; (click)&#x3D;&quot;addVehicle &#x3D; true; showButtons &#x3D; false&quot;&gt;
+        &lt;mat-icon&gt;add&lt;/mat-icon&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;form [formGroup]&#x3D;&quot;formGroup1&quot; (ngSubmit)&#x3D;&quot;postVehicle()&quot; *ngIf&#x3D;&quot;addVehicle&quot; class&#x3D;&quot;footer&quot;&gt;
+      &lt;mat-icon class&#x3D;&quot;undo-icon&quot; (click)&#x3D;&quot;addVehicle &#x3D; false; showButtons &#x3D; true&quot;&gt;undo&lt;/mat-icon&gt;
+      &lt;div id&#x3D;&quot;add-vehicle-inputs&quot;&gt;
+        &lt;input class&#x3D;&quot;red-input mx-2&quot; placeholder&#x3D;&quot;Bezeichnung&quot; formControlName&#x3D;&quot;name&quot; /&gt;
+        &lt;input class&#x3D;&quot;red-input mx-2&quot; placeholder&#x3D;&quot;Leistung (in PS)&quot; formControlName&#x3D;&quot;power&quot; /&gt;
+        &lt;input
+          type&#x3D;&quot;date&quot;
+          class&#x3D;&quot;red-dropdown date-input mx-2&quot;
+          placeholder&#x3D;&quot;Nächste Wartung&quot;
+          formControlName&#x3D;&quot;nextService&quot; /&gt;
+      &lt;/div&gt;
+      &lt;button
+        type&#x3D;&quot;submit&quot;
+        class&#x3D;&quot;round-button mx-2&quot;
+        [disabled]&#x3D;&quot;formGroup1.invalid&quot;
+        [matTooltip]&#x3D;&quot;getInvalidFields(formGroup1)&quot;
+        [matTooltipDisabled]&#x3D;&quot;formGroup1.valid&quot;&gt;
+        &lt;mat-icon&gt;add&lt;/mat-icon&gt;
+      &lt;/button&gt;
+    &lt;/form&gt;
+    &lt;form [formGroup]&#x3D;&quot;formGroup2&quot; (ngSubmit)&#x3D;&quot;postEditVehicle()&quot; *ngIf&#x3D;&quot;editVehicle&quot; class&#x3D;&quot;footer&quot;&gt;
+      &lt;mat-icon class&#x3D;&quot;undo-icon&quot; (click)&#x3D;&quot;editVehicle &#x3D; false; showButtons &#x3D; true; unselectVehicle()&quot;&gt;undo&lt;/mat-icon&gt;
+      &lt;div id&#x3D;&quot;edit-vehicle-inputs&quot;&gt;
+        &lt;button
+          type&#x3D;&quot;button&quot;
+          mat-button
+          [matMenuTriggerFor]&#x3D;&quot;menu&quot;
+          class&#x3D;&quot;red-dropdown mx-2&quot;
+          [disabled]&#x3D;&quot;vehicles.length &#x3D;&#x3D;&#x3D; 0&quot;&gt;
+          &lt;label class&#x3D;&quot;dropdown-label&quot;&gt;{{ selectedVehicleName }}&lt;/label&gt;
+          &lt;mat-icon&gt;arrow_drop_down&lt;/mat-icon&gt;
+        &lt;/button&gt;
+        &lt;mat-menu #menu&#x3D;&quot;matMenu&quot; class&#x3D;&quot;mat-menu&quot;&gt;
+          &lt;button type&#x3D;&quot;button&quot; mat-menu-item *ngFor&#x3D;&quot;let vehicle of vehicles&quot; (click)&#x3D;&quot;selectVehicle(vehicle)&quot;&gt;
+            {{ vehicle.name }}
+          &lt;/button&gt;
+        &lt;/mat-menu&gt;
+        &lt;input class&#x3D;&quot;red-input mx-2&quot; placeholder&#x3D;&quot;Bezeichnung&quot; formControlName&#x3D;&quot;name&quot; /&gt;
+        &lt;input class&#x3D;&quot;red-input mx-2&quot; placeholder&#x3D;&quot;Leistung (in PS)&quot; formControlName&#x3D;&quot;power&quot; /&gt;
+        &lt;input
+          type&#x3D;&quot;date&quot;
+          class&#x3D;&quot;red-dropdown date-input mx-2&quot;
+          placeholder&#x3D;&quot;Nächste Wartung&quot;
+          formControlName&#x3D;&quot;nextService&quot; /&gt;
+      &lt;/div&gt;
+      &lt;button
+        type&#x3D;&quot;submit&quot;
+        class&#x3D;&quot;round-button mx-2&quot;
+        [disabled]&#x3D;&quot;formGroup2.invalid&quot;
+        [matTooltip]&#x3D;&quot;getInvalidFields(formGroup2)&quot;
+        [matTooltipDisabled]&#x3D;&quot;formGroup2.valid&quot;&gt;
+        &lt;mat-icon&gt;create&lt;/mat-icon&gt;
+      &lt;/button&gt;
+    &lt;/form&gt;
+    &lt;div id&#x3D;&quot;equipment-wrapper&quot; *ngIf&#x3D;&quot;showEquipment&quot;&gt;
+      &lt;div id&#x3D;&quot;equipment&quot;&gt;
+        &lt;div id&#x3D;&quot;equipment-header&quot;&gt;
+          &lt;h3&gt;Beladung für {{ selectedVehicleName }}:&lt;/h3&gt;
+        &lt;/div&gt;
+        &lt;div id&#x3D;&quot;equipment-list&quot;&gt;
+          &lt;span&gt;{{ getEquipmentList() }}&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div id&#x3D;&quot;equipment-controls&quot;&gt;
+        &lt;div class&#x3D;&quot;footer&quot; *ngIf&#x3D;&quot;showEquipmentButtons&quot;&gt;
+          &lt;button
+            class&#x3D;&quot;round-button mx-1&quot;
+            [disabled]&#x3D;&quot;equipment.length &#x3D;&#x3D;&#x3D; 0&quot;
+            (click)&#x3D;&quot;editEquipment &#x3D; true; showEquipmentButtons &#x3D; false&quot;&gt;
+            &lt;mat-icon&gt;create&lt;/mat-icon&gt;
+          &lt;/button&gt;
+          &lt;button class&#x3D;&quot;round-button mx-1&quot; (click)&#x3D;&quot;addEquipment &#x3D; true; showEquipmentButtons &#x3D; false&quot;&gt;
+            &lt;mat-icon&gt;add&lt;/mat-icon&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;form [formGroup]&#x3D;&quot;formGroup3&quot; (ngSubmit)&#x3D;&quot;postEquipment()&quot; *ngIf&#x3D;&quot;addEquipment&quot; class&#x3D;&quot;footer&quot;&gt;
+          &lt;mat-icon class&#x3D;&quot;undo-icon&quot; (click)&#x3D;&quot;addEquipment &#x3D; false; showEquipmentButtons &#x3D; true&quot;&gt;undo&lt;/mat-icon&gt;
+          &lt;div id&#x3D;&quot;add-equipment-inputs&quot;&gt;
+            &lt;input class&#x3D;&quot;red-input equipment-input mx-2&quot; placeholder&#x3D;&quot;Beladung&quot; formControlName&#x3D;&quot;name&quot; /&gt;
+            &lt;input class&#x3D;&quot;red-input equipment-input mx-2&quot; placeholder&#x3D;&quot;Anzahl&quot; formControlName&#x3D;&quot;amount&quot; /&gt;
+          &lt;/div&gt;
+          &lt;button
+            type&#x3D;&quot;submit&quot;
+            class&#x3D;&quot;round-button mx-2&quot;
+            [disabled]&#x3D;&quot;formGroup3.invalid&quot;
+            [matTooltip]&#x3D;&quot;getInvalidFields(formGroup3)&quot;
+            [matTooltipDisabled]&#x3D;&quot;formGroup3.valid&quot;&gt;
+            &lt;mat-icon&gt;add&lt;/mat-icon&gt;
+          &lt;/button&gt;
+        &lt;/form&gt;
+        &lt;form [formGroup]&#x3D;&quot;formGroup4&quot; (ngSubmit)&#x3D;&quot;postEditEquipment()&quot; *ngIf&#x3D;&quot;editEquipment&quot; class&#x3D;&quot;footer&quot;&gt;
+          &lt;mat-icon class&#x3D;&quot;undo-icon&quot; (click)&#x3D;&quot;editEquipment &#x3D; false; showEquipmentButtons &#x3D; true; unselectEquipment()&quot;
+            &gt;undo&lt;/mat-icon
+          &gt;
+          &lt;div id&#x3D;&quot;edit-equipment-inputs&quot;&gt;
+            &lt;button
+              type&#x3D;&quot;button&quot;
+              mat-button
+              [matMenuTriggerFor]&#x3D;&quot;menu2&quot;
+              class&#x3D;&quot;red-dropdown equipment-input mx-2&quot;
+              [disabled]&#x3D;&quot;equipment.length &#x3D;&#x3D;&#x3D; 0&quot;&gt;
+              &lt;label class&#x3D;&quot;dropdown-label&quot;&gt;{{ selectedEquipmentName }}&lt;/label&gt;
+              &lt;mat-icon&gt;arrow_drop_down&lt;/mat-icon&gt;
+            &lt;/button&gt;
+            &lt;mat-menu #menu2&#x3D;&quot;matMenu&quot; class&#x3D;&quot;mat-menu&quot;&gt;
+              &lt;button
+                type&#x3D;&quot;button&quot;
+                mat-menu-item
+                *ngFor&#x3D;&quot;let equipment of equipment&quot;
+                (click)&#x3D;&quot;selectEquipment(equipment)&quot;&gt;
+                {{ equipment.name }}
+              &lt;/button&gt;
+            &lt;/mat-menu&gt;
+            &lt;div id&#x3D;&quot;edit-equipment-inputs-2&quot;&gt;
+              &lt;input class&#x3D;&quot;red-input equipment-input mx-2&quot; placeholder&#x3D;&quot;Beladung&quot; formControlName&#x3D;&quot;name&quot; /&gt;
+              &lt;input class&#x3D;&quot;red-input equipment-input mx-2&quot; placeholder&#x3D;&quot;Anzahl&quot; formControlName&#x3D;&quot;amount&quot; /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;button
+            type&#x3D;&quot;submit&quot;
+            class&#x3D;&quot;round-button mx-2&quot;
+            [disabled]&#x3D;&quot;formGroup4.invalid&quot;
+            [matTooltip]&#x3D;&quot;getInvalidFields(formGroup4)&quot;
+            [matTooltipDisabled]&#x3D;&quot;formGroup4.valid&quot;&gt;
+            &lt;mat-icon&gt;create&lt;/mat-icon&gt;
+          &lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+      &lt;mat-icon id&#x3D;&quot;close-icon&quot; (click)&#x3D;&quot;closeEquipment()&quot;&gt;close&lt;/mat-icon&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./vehicle.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">#container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2em;
+}
+
+#table-wrapper {
+  overflow-y: auto;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+}
+
+#table {
+  position: relative;
+  width: 90%;
+  height: 55vh;
+}
+
+#footer {
+  position: relative;
+  width: 90%;
+  min-height: 20vh;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.date-input {
+  padding: 0.6em;
+}
+
+#add-vehicle-inputs {
+  width: 70%;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+#edit-vehicle-inputs {
+  width: 90%;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+#equipment-wrapper {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  min-height: 20vh;
+  width: 100%;
+}
+
+#equipment {
+  position: relative;
+  height: 100%;
+}
+
+#equipment-header {
+  position: absolute;
+  top: 0;
+  width: 90%;
+}
+
+#equipment-list {
+  position: absolute;
+  overflow-y: auto;
+  height: 72%;
+  width: 90%;
+  bottom: 0;
+}
+
+#add-equipment-inputs,
+#edit-equipment-inputs {
+  display: flex;
+  align-items: center;
+}
+
+#edit-equipment-inputs-2 {
+  display: grid;
+  gap: 0.5rem;
+}
+
+#close-icon {
+  position: absolute;
+  right: 0;
+  top: 7%;
+}
+
+#close-icon:hover {
+  color: var(--secondary-color);
+}
+
+.undo-icon:hover {
+  color: var(--secondary-color);
+}
+
+.cell-content {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  font-size: 1.125rem;
+}
+
+.header-content {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.125rem;
+}
+
+.black-border {
+  border: 1px solid black;
+}
+
+.list-cell {
+  width: 25%;
+  height: 5em;
+}
+
+h3 {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+a {
+  color: black;
+  cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+  .equipment-input {
+    width: 12em;
+  }
+}
+
+@media (max-width: 1000px) {
+  #edit-vehicle-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 0.5rem;
+    width: fit-content;
+  }
+
+  #add-vehicle-inputs {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 0.5rem;
+    width: fit-content;
+  }
+
+  #equipment-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 20vh auto;
+  }
+
+  .equipment-input {
+    width: 14em;
+  }
+
+  #edit-equipment-inputs-2 {
+    display: flex;
+    gap: 0;
+  }
+
+  .footer {
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 800px) {
+  #edit-equipment-inputs-2 {
+    display: grid;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 670px) {
+  #container {
+    gap: 0.8rem;
+  }
+
+  #edit-vehicle-inputs {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+  }
+
+  #add-equipment-inputs {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  #edit-equipment-inputs {
+    display: grid;
+    grid-template-rows: 1fr 2.7fr;
+    gap: 0;
+  }
+
+  #footer {
+    bottom: 1%;
+  }
+}
+
+@media (max-width: 500px) {
+  .list-cell {
+    width: 50%;
+  }
+
+  .red-input,
+  .red-dropdown {
+    width: 14em;
+  }
+}
+
+@media only screen and (hover: none) and (pointer: coarse) {
+  .date-input {
+    background: var(--primary-color);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div id="container">  <div id="table">    <div id="table-wrapper">      <table mat-table [dataSource]="listEntries" class="black-border">        <!-- Name Column -->        <ng-container matColumnDef="name">          <th            mat-header-cell            *matHeaderCellDef            style="background-color: var(--primary-color)"            class="list-cell black-border">            <span class="header-content">Fahrzeug</span>          </th>          <td mat-cell *matCellDef="let element" class="list-cell black-border">            <div class="cell-content">              <span *ngIf="element.vehicleId">{{ element.name }}</span>            </div>          </td>        </ng-container>        <!-- Power Column -->        <ng-container matColumnDef="power">          <th            mat-header-cell            *matHeaderCellDef            style="background-color: var(--primary-color)"            class="list-cell black-border">            <span class="header-content">Leistung</span>          </th>          <td mat-cell *matCellDef="let element" class="list-cell black-border">            <div class="cell-content">              <span *ngIf="element.vehicleId">{{ element.power }} PS / {{ getPowerInKW(element.power) }} kW</span>            </div>          </td>        </ng-container>        <!-- Next Service Column -->        <ng-container matColumnDef="nextService">          <th            mat-header-cell            *matHeaderCellDef            style="background-color: var(--primary-color)"            class="list-cell black-border">            <span class="header-content">Nächste Wartung</span>          </th>          <td mat-cell *matCellDef="let element" class="list-cell black-border">            <div class="cell-content">              <span *ngIf="element.vehicleId">{{ getDateString(element.nextService) }}</span>            </div>          </td>        </ng-container>        <!-- Equipment Column -->        <ng-container matColumnDef="equipment">          <th            mat-header-cell            *matHeaderCellDef            style="background-color: var(--primary-color)"            class="list-cell black-border">            <span class="header-content">Beladung</span>          </th>          <td mat-cell *matCellDef="let element" class="list-cell black-border">            <div class="cell-content">              <a *ngIf="element.vehicleId" (click)="getEquipment(element)">Beladung anzeigen</a>            </div>          </td>        </ng-container>        <tr id="list-header" mat-header-row *matHeaderRowDef="displayedVehicleColumns; sticky: true"></tr>        <tr class="list-item" mat-row *matRowDef="let row; columns: displayedVehicleColumns"></tr>      </table>    </div>  </div>  <div id="footer">    <div class="footer" *ngIf="showButtons">      <button        class="round-button mx-1"        [disabled]="vehicles.length === 0"        (click)="editVehicle = true; showButtons = false">        <mat-icon>create</mat-icon>      </button>      <button class="round-button mx-1" (click)="addVehicle = true; showButtons = false">        <mat-icon>add</mat-icon>      </button>    </div>    <form [formGroup]="formGroup1" (ngSubmit)="postVehicle()" *ngIf="addVehicle" class="footer">      <mat-icon class="undo-icon" (click)="addVehicle = false; showButtons = true">undo</mat-icon>      <div id="add-vehicle-inputs">        <input class="red-input mx-2" placeholder="Bezeichnung" formControlName="name" />        <input class="red-input mx-2" placeholder="Leistung (in PS)" formControlName="power" />        <input          type="date"          class="red-dropdown date-input mx-2"          placeholder="Nächste Wartung"          formControlName="nextService" />      </div>      <button        type="submit"        class="round-button mx-2"        [disabled]="formGroup1.invalid"        [matTooltip]="getInvalidFields(formGroup1)"        [matTooltipDisabled]="formGroup1.valid">        <mat-icon>add</mat-icon>      </button>    </form>    <form [formGroup]="formGroup2" (ngSubmit)="postEditVehicle()" *ngIf="editVehicle" class="footer">      <mat-icon class="undo-icon" (click)="editVehicle = false; showButtons = true; unselectVehicle()">undo</mat-icon>      <div id="edit-vehicle-inputs">        <button          type="button"          mat-button          [matMenuTriggerFor]="menu"          class="red-dropdown mx-2"          [disabled]="vehicles.length === 0">          <label class="dropdown-label">{{ selectedVehicleName }}</label>          <mat-icon>arrow_drop_down</mat-icon>        </button>        <mat-menu #menu="matMenu" class="mat-menu">          <button type="button" mat-menu-item *ngFor="let vehicle of vehicles" (click)="selectVehicle(vehicle)">            {{ vehicle.name }}          </button>        </mat-menu>        <input class="red-input mx-2" placeholder="Bezeichnung" formControlName="name" />        <input class="red-input mx-2" placeholder="Leistung (in PS)" formControlName="power" />        <input          type="date"          class="red-dropdown date-input mx-2"          placeholder="Nächste Wartung"          formControlName="nextService" />      </div>      <button        type="submit"        class="round-button mx-2"        [disabled]="formGroup2.invalid"        [matTooltip]="getInvalidFields(formGroup2)"        [matTooltipDisabled]="formGroup2.valid">        <mat-icon>create</mat-icon>      </button>    </form>    <div id="equipment-wrapper" *ngIf="showEquipment">      <div id="equipment">        <div id="equipment-header">          <h3>Beladung für {{ selectedVehicleName }}:</h3>        </div>        <div id="equipment-list">          <span>{{ getEquipmentList() }}</span>        </div>      </div>      <div id="equipment-controls">        <div class="footer" *ngIf="showEquipmentButtons">          <button            class="round-button mx-1"            [disabled]="equipment.length === 0"            (click)="editEquipment = true; showEquipmentButtons = false">            <mat-icon>create</mat-icon>          </button>          <button class="round-button mx-1" (click)="addEquipment = true; showEquipmentButtons = false">            <mat-icon>add</mat-icon>          </button>        </div>        <form [formGroup]="formGroup3" (ngSubmit)="postEquipment()" *ngIf="addEquipment" class="footer">          <mat-icon class="undo-icon" (click)="addEquipment = false; showEquipmentButtons = true">undo</mat-icon>          <div id="add-equipment-inputs">            <input class="red-input equipment-input mx-2" placeholder="Beladung" formControlName="name" />            <input class="red-input equipment-input mx-2" placeholder="Anzahl" formControlName="amount" />          </div>          <button            type="submit"            class="round-button mx-2"            [disabled]="formGroup3.invalid"            [matTooltip]="getInvalidFields(formGroup3)"            [matTooltipDisabled]="formGroup3.valid">            <mat-icon>add</mat-icon>          </button>        </form>        <form [formGroup]="formGroup4" (ngSubmit)="postEditEquipment()" *ngIf="editEquipment" class="footer">          <mat-icon class="undo-icon" (click)="editEquipment = false; showEquipmentButtons = true; unselectEquipment()"            >undo</mat-icon          >          <div id="edit-equipment-inputs">            <button              type="button"              mat-button              [matMenuTriggerFor]="menu2"              class="red-dropdown equipment-input mx-2"              [disabled]="equipment.length === 0">              <label class="dropdown-label">{{ selectedEquipmentName }}</label>              <mat-icon>arrow_drop_down</mat-icon>            </button>            <mat-menu #menu2="matMenu" class="mat-menu">              <button                type="button"                mat-menu-item                *ngFor="let equipment of equipment"                (click)="selectEquipment(equipment)">                {{ equipment.name }}              </button>            </mat-menu>            <div id="edit-equipment-inputs-2">              <input class="red-input equipment-input mx-2" placeholder="Beladung" formControlName="name" />              <input class="red-input equipment-input mx-2" placeholder="Anzahl" formControlName="amount" />            </div>          </div>          <button            type="submit"            class="round-button mx-2"            [disabled]="formGroup4.invalid"            [matTooltip]="getInvalidFields(formGroup4)"            [matTooltipDisabled]="formGroup4.valid">            <mat-icon>create</mat-icon>          </button>        </form>      </div>      <mat-icon id="close-icon" (click)="closeEquipment()">close</mat-icon>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'VehicleComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'VehicleComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

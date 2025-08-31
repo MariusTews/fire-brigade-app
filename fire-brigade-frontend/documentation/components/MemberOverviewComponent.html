@@ -1,0 +1,2404 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  MemberOverviewComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/member-overview/member-overview.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>displays two lists, one for members in the firebrigade and one for member requests of the firebrigade (only visible for user with postition &#39;Wehrleiter&#39;).</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-member-overview</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./member-overview.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./member-overview.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#displayedColumns" >displayedColumns</a>
+                            </li>
+                            <li>
+                                <a href="#listSize" >listSize</a>
+                            </li>
+                            <li>
+                                <a href="#memberList" >memberList</a>
+                            </li>
+                            <li>
+                                <a href="#memberRequestList" >memberRequestList</a>
+                            </li>
+                            <li>
+                                <a href="#members" >members</a>
+                            </li>
+                            <li>
+                                <a href="#reducedButtons" >reducedButtons</a>
+                            </li>
+                            <li>
+                                <a href="#requests" >requests</a>
+                            </li>
+                            <li>
+                                <a href="#showRequestList" >showRequestList</a>
+                            </li>
+                            <li>
+                                <a href="#userPosition" >userPosition</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#acceptRequest" >acceptRequest</a>
+                            </li>
+                            <li>
+                                <a href="#computeListSize" >computeListSize</a>
+                            </li>
+                            <li>
+                                <a href="#declineRequest" >declineRequest</a>
+                            </li>
+                            <li>
+                                <a href="#fillMemberList" >fillMemberList</a>
+                            </li>
+                            <li>
+                                <a href="#fillMemberRequestsList" >fillMemberRequestsList</a>
+                            </li>
+                            <li>
+                                <a href="#getMemberRequests" >getMemberRequests</a>
+                            </li>
+                            <li>
+                                <a href="#getMembers" >getMembers</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#getScreenSize" >getScreenSize</a>
+                            </li>
+                            <li>
+                                <a href="#getUserRequests" >getUserRequests</a>
+                            </li>
+                            <li>
+                                <a href="#isOwnId" >isOwnId</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onChatButtonClicked" >onChatButtonClicked</a>
+                            </li>
+                            <li>
+                                <a href="#onViewProfileDetailsButtonClicked" >onViewProfileDetailsButtonClicked</a>
+                            </li>
+                            <li>
+                                <a href="#padMemberList" >padMemberList</a>
+                            </li>
+                            <li>
+                                <a href="#padRequestList" >padRequestList</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#routeTo" >routeTo</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>HostListeners</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#window:resize" >window:resize</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(appComponent: <a href="../components/AppComponent.html" target="_self">AppComponent</a>, httpClient: HttpClient)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:33</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>appComponent</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/AppComponent.html" target="_self" >AppComponent</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>instance of the AppComponent to get access to global functions</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>httpClient</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>HttpClient to send requests to the backend</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+    <section data-compodoc="block-methods">
+    <h3>HostListeners</h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="window:resize"></a>
+                    <span class="name">
+                        <span ><b>window:resize</b></span>
+                        <a href="#window:resize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <i>Arguments : </i><code>'$event' </code>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>window:resize(event?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="88"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:88</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks if the screen width is smaller than 768px and sets reducedButtons to true if it is.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>event of the screen orientation change</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="acceptRequest"></a>
+                    <span class="name">
+                        <span ><b>acceptRequest</b></span>
+                        <a href="#acceptRequest"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>acceptRequest(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="281"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:281</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a request to the backend to accept the request of the user with the given id.
+If successful: Sends a request to the backend to set the user&#39;s fire brigade to the fire brigade of the user.
+Reloads both lists after the requests are complete.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>id of the user to accept the request of</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="computeListSize"></a>
+                    <span class="name">
+                        <span ><b>computeListSize</b></span>
+                        <a href="#computeListSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>computeListSize()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="319"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:319</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Computes the list size based on the screen height and the list item height.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="declineRequest"></a>
+                    <span class="name">
+                        <span ><b>declineRequest</b></span>
+                        <a href="#declineRequest"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>declineRequest(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="261"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:261</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a request to the backend to decline the request of the user with the given id.
+Reloads both lists after the request is complete.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>id of the user to decline the request of</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fillMemberList"></a>
+                    <span class="name">
+                        <span ><b>fillMemberList</b></span>
+                        <a href="#fillMemberList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>fillMemberList(members: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="120"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:120</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Fills the memberList with the members of the fire brigade.
+Calls computeListSize() to compute the list size.
+Calls padMemberList() to pad the list with dummy items if the list size is smaller than the list height.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>members</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>list of members of the fire brigade</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fillMemberRequestsList"></a>
+                    <span class="name">
+                        <span ><b>fillMemberRequestsList</b></span>
+                        <a href="#fillMemberRequestsList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>fillMemberRequestsList(requests: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="233"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:233</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Fills the memberRequestList with the member requests of the fire brigade.
+Calls computeListSize() to compute the list size.
+Calls padRequestList() to pad the list with dummy items if the list size is smaller than the list height.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>requests</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>list of all member requests of the fire brigade</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getMemberRequests"></a>
+                    <span class="name">
+                        <span ><b>getMemberRequests</b></span>
+                        <a href="#getMemberRequests"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getMemberRequests()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="154"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:154</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets all member requests of the fire brigade from the backend.
+Calls getUserRequests() with the result.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getMembers"></a>
+                    <span class="name">
+                        <span ><b>getMembers</b></span>
+                        <a href="#getMembers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getMembers()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="101"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:101</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets all members of the fire brigade from the backend.
+Calls fillMemberList() with the result.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getScreenSize"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>getScreenSize</b></span>
+                        <a href="#getScreenSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getScreenSize(event?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <b>Decorators : </b>
+                    <br />
+                    <code>@HostListener(&#x27;window:resize&#x27;, [&#x27;$event&#x27;])<br /></code>
+                </td>
+            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="88"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:88</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks if the screen width is smaller than 768px and sets reducedButtons to true if it is.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>event of the screen orientation change</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getUserRequests"></a>
+                    <span class="name">
+                        <span ><b>getUserRequests</b></span>
+                        <a href="#getUserRequests"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getUserRequests(result: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="202"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:202</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets all users from the backend.
+Filters the users to the ones with the ids from the member requests.
+Calls fillMemberRequestsList() with the filtered users.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>result</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>list of all member requests of the fire brigade</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isOwnId"></a>
+                    <span class="name">
+                        <span ><b>isOwnId</b></span>
+                        <a href="#isOwnId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isOwnId(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="337"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:337</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks if the given id is the id of the user.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>id of the user to check</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>true if the given id is the id of the user, false otherwise</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="54"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:54</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks if the user is authorized and a member of a fire brigade.
+Sets the userPositions to the position of the user (after a small delay).
+Adds dummy items to the lists to be able to get the list item height in computeListSize().
+Adds an event listener to the screen orientation change event to re-fill the lists.
+Calls getMemberRequests() and getMembers().</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>if the user is not authorized or not a member of a fire brigade.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onChatButtonClicked"></a>
+                    <span class="name">
+                        <span ><b>onChatButtonClicked</b></span>
+                        <a href="#onChatButtonClicked"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onChatButtonClicked(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="174"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:174</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Creates a chat with the user to the backend.
+Calls routeTo() with the chat id from the backend.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>id of the user to chat with</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onViewProfileDetailsButtonClicked"></a>
+                    <span class="name">
+                        <span ><b>onViewProfileDetailsButtonClicked</b></span>
+                        <a href="#onViewProfileDetailsButtonClicked"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onViewProfileDetailsButtonClicked(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="190"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:190</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calls routeTo() with the userId.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>id of the user to view the profile of</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="padMemberList"></a>
+                    <span class="name">
+                        <span ><b>padMemberList</b></span>
+                        <a href="#padMemberList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>padMemberList()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="143"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:143</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Adds dummy items to the memberList to ensure that the list height is always filled with items.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="padRequestList"></a>
+                    <span class="name">
+                        <span ><b>padRequestList</b></span>
+                        <a href="#padRequestList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>padRequestList()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="309"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:309</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Adds dummy items to the memberRequestList to ensure that the list height is always filled with items.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routeTo"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>routeTo</b></span>
+                        <a href="#routeTo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>routeTo(route: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="326"
+                                    class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:326</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>route</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedColumns"></a>
+                    <span class="name">
+                        <span ><b>displayedColumns</b></span>
+                        <a href="#displayedColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;name&#x27;, &#x27;position&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listSize"></a>
+                    <span class="name">
+                        <span ><b>listSize</b></span>
+                        <a href="#listSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="memberList"></a>
+                    <span class="name">
+                        <span ><b>memberList</b></span>
+                        <a href="#memberList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/MemberListItem.html" target="_self" >MemberListItem[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="memberRequestList"></a>
+                    <span class="name">
+                        <span ><b>memberRequestList</b></span>
+                        <a href="#memberRequestList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/MemberListItem.html" target="_self" >MemberListItem[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="members"></a>
+                    <span class="name">
+                        <span ><b>members</b></span>
+                        <a href="#members"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reducedButtons"></a>
+                    <span class="name">
+                        <span ><b>reducedButtons</b></span>
+                        <a href="#reducedButtons"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="requests"></a>
+                    <span class="name">
+                        <span ><b>requests</b></span>
+                        <a href="#requests"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showRequestList"></a>
+                    <span class="name">
+                        <span ><b>showRequestList</b></span>
+                        <a href="#showRequestList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userPosition"></a>
+                    <span class="name">
+                        <span ><b>userPosition</b></span>
+                        <a href="#userPosition"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/member-overview/member-overview.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { Component, HostListener, OnInit } from &#x27;@angular/core&#x27;;
+import { AppComponent } from &#x27;src/app/app.component&#x27;;
+import JoinFireBrigadeDto from &#x27;src/dto/joinFireBrigadeDto&#x27;;
+import PostChatRequestDto from &#x27;src/dto/postChatRequestDto&#x27;;
+import SetUserFireBrigadeDto from &#x27;src/dto/setUserFireBrigadeDto&#x27;;
+import { environment } from &#x27;src/environments/environment&#x27;;
+import { MemberListItem } from &#x27;src/util/MemberListItem&#x27;;
+
+/**
+ * @author Jannis Umbach
+ * @description
+ * displays two lists, one for members in the firebrigade and one for member requests of the firebrigade (only visible for user with postition &#x27;Wehrleiter&#x27;).
+ */
+
+@Component({
+  selector: &#x27;app-member-overview&#x27;,
+  templateUrl: &#x27;./member-overview.component.html&#x27;,
+  styleUrls: [&#x27;./member-overview.component.css&#x27;],
+})
+/**
+ * @module components/member-overview/MemberOverviewComponent
+ */
+export class MemberOverviewComponent implements OnInit {
+  displayedColumns &#x3D; [&#x27;name&#x27;, &#x27;position&#x27;];
+  memberRequestList: MemberListItem[] &#x3D; [];
+  requests: any[] &#x3D; []; // used to re-fill the list on screen orientation change
+  memberList: MemberListItem[] &#x3D; [];
+  members: any[] &#x3D; []; // used to re-fill the list on screen orientation change
+  listSize: number &#x3D; 1;
+  showRequestList: boolean &#x3D; false;
+  userPosition: string &#x3D; &#x27;&#x27;;
+  reducedButtons: boolean &#x3D; false;
+
+  /**
+   *
+   * @param appComponent instance of the AppComponent to get access to global functions
+   * @param httpClient HttpClient to send requests to the backend
+   */
+  constructor(private appComponent: AppComponent, private httpClient: HttpClient) {
+    this.getScreenSize();
+  }
+
+  /**
+   *
+   * @returns if the user is not authorized or not a member of a fire brigade.
+   * @description
+   * Checks if the user is authorized and a member of a fire brigade.
+   * Sets the userPositions to the position of the user (after a small delay).
+   * Adds dummy items to the lists to be able to get the list item height in computeListSize().
+   * Adds an event listener to the screen orientation change event to re-fill the lists.
+   * Calls getMemberRequests() and getMembers().
+   */
+  ngOnInit() {
+    if (!this.appComponent.authorize()) {
+      return;
+    }
+    if (!this.appComponent.checkFireBrigadeMembership()) {
+      return;
+    }
+    // problem with getting userPosition from appComponent
+    setTimeout(() &#x3D;&gt; {
+      this.userPosition &#x3D; this.appComponent.getUserPosition();
+    }, 500);
+
+    // add dummy items to be able to get the list item height in computeListSize()
+    this.memberList.push({ id: &#x27;&#x27;, name: &#x27;&#x27;, position: &#x27;&#x27; });
+    this.memberRequestList.push({ id: &#x27;&#x27;, name: &#x27;&#x27;, position: &#x27;&#x27; });
+
+    screen.orientation.addEventListener(&#x27;change&#x27;, (event) &#x3D;&gt; {
+      setTimeout(() &#x3D;&gt; {
+        this.fillMemberList(this.members);
+        this.fillMemberRequestsList(this.requests);
+      });
+    });
+
+    this.getMemberRequests();
+    this.getMembers();
+  }
+
+  /**
+   *
+   * @param event event of the screen orientation change
+   * @description
+   * Checks if the screen width is smaller than 768px and sets reducedButtons to true if it is.
+   */
+  @HostListener(&#x27;window:resize&#x27;, [&#x27;$event&#x27;])
+  getScreenSize(event?: any) {
+    if (window.innerWidth &lt; 768) {
+      this.reducedButtons &#x3D; true;
+    } else {
+      this.reducedButtons &#x3D; false;
+    }
+  }
+
+  /**
+   * @description
+   * Gets all members of the fire brigade from the backend.
+   * Calls fillMemberList() with the result.
+   */
+  getMembers() {
+    this.httpClient.get&lt;any&gt;(environment.baseurl + &#x27;users&#x27;).subscribe({
+      next: (result) &#x3D;&gt; {
+        this.fillMemberList(result);
+      },
+      error: (error) &#x3D;&gt; {
+        console.error(error);
+      },
+    });
+  }
+
+  /**
+   *
+   * @param members list of members of the fire brigade
+   * @description
+   * Fills the memberList with the members of the fire brigade.
+   * Calls computeListSize() to compute the list size.
+   * Calls padMemberList() to pad the list with dummy items if the list size is smaller than the list height.
+   */
+  fillMemberList(members: any[]) {
+    this.members &#x3D; members;
+    this.memberList &#x3D; [];
+    for (let user of members) {
+      if (user.fireBrigade &#x3D;&#x3D; this.appComponent.getCookie(&#x27;fireBrigadeId&#x27;)) {
+        this.memberList.push({
+          id: user.userId,
+          name: user.name.split(&#x27;;&#x27;)[0] + &#x27; &#x27; + user.name.split(&#x27;;&#x27;)[1],
+          position: user.position,
+        });
+      }
+    }
+    this.computeListSize();
+    if (this.memberList.length &lt; this.listSize) {
+      this.padMemberList();
+    }
+    this.memberList &#x3D; [...this.memberList];
+  }
+
+  /**
+   * @description
+   * Adds dummy items to the memberList to ensure that the list height is always filled with items.
+   */
+  padMemberList() {
+    for (let i &#x3D; this.memberList.length; i &lt; this.listSize; i++) {
+      this.memberList.push({ id: &#x27;&#x27;, name: &#x27;&#x27;, position: &#x27;&#x27; });
+    }
+  }
+
+  /**
+   * @description
+   * Gets all member requests of the fire brigade from the backend.
+   * Calls getUserRequests() with the result.
+   */
+  getMemberRequests() {
+    this.httpClient
+      .get&lt;any&gt;(environment.baseurl + &#x27;fire-brigade/requests/&#x27; + this.appComponent.getCookie(&#x27;fireBrigadeId&#x27;))
+      .subscribe({
+        next: (result) &#x3D;&gt; {
+          this.getUserRequests(result);
+        },
+        error: (error) &#x3D;&gt; {
+          console.error(error);
+        },
+      });
+  }
+
+  /**
+   *
+   * @param userId id of the user to chat with
+   * @description
+   * Creates a chat with the user to the backend.
+   * Calls routeTo() with the chat id from the backend.
+   */
+  onChatButtonClicked(userId: string) {
+    const dto: PostChatRequestDto &#x3D; {
+      members: [this.appComponent.getUserId(), userId],
+    };
+    this.httpClient.post&lt;any&gt;(environment.baseurl + &#x27;chat&#x27;, dto).subscribe({
+      next: (answer) &#x3D;&gt; this.appComponent.routeTo(&#x27;/chat/&#x27; + answer.id),
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in post chat&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   *
+   * @param userId id of the user to view the profile of
+   * @description
+   * Calls routeTo() with the userId.
+   */
+  onViewProfileDetailsButtonClicked(userId: string) {
+    this.routeTo(&#x27;member/&#x27; + userId);
+  }
+
+  /**
+   *
+   * @param result list of all member requests of the fire brigade
+   * @description
+   * Gets all users from the backend.
+   * Filters the users to the ones with the ids from the member requests.
+   * Calls fillMemberRequestsList() with the filtered users.
+   */
+  getUserRequests(result: any) {
+    let userIds: String[] &#x3D; [];
+    for (let request of result) {
+      userIds.push(request.userId);
+    }
+
+    this.httpClient.get&lt;any&gt;(environment.baseurl + &#x27;users&#x27;).subscribe({
+      next: (result) &#x3D;&gt; {
+        let userRequests: any[] &#x3D; [];
+        for (let user of result) {
+          if (userIds.includes(user.userId)) {
+            userRequests.push(user);
+          }
+        }
+        this.requests &#x3D; [...userRequests];
+        this.fillMemberRequestsList(userRequests);
+      },
+      error: (error) &#x3D;&gt; {
+        console.error(error);
+      },
+    });
+  }
+
+  /**
+   *
+   * @param requests list of all member requests of the fire brigade
+   * @description
+   * Fills the memberRequestList with the member requests of the fire brigade.
+   * Calls computeListSize() to compute the list size.
+   * Calls padRequestList() to pad the list with dummy items if the list size is smaller than the list height.
+   */
+  fillMemberRequestsList(requests: any[]) {
+    this.memberRequestList &#x3D; [];
+    for (let user of requests) {
+      this.memberRequestList.push({
+        id: user.userId,
+        name: user.name.split(&#x27;;&#x27;)[0] + &#x27; &#x27; + user.name.split(&#x27;;&#x27;)[1],
+        position: user.position,
+      });
+    }
+    if (this.memberRequestList.length &gt; 0) {
+      this.showRequestList &#x3D; true;
+    } else {
+      this.showRequestList &#x3D; false;
+    }
+    this.memberRequestList &#x3D; [...this.memberRequestList];
+    this.computeListSize();
+    if (this.memberRequestList.length &lt; this.listSize) {
+      this.padRequestList();
+    }
+  }
+
+  /**
+   *
+   * @param userId id of the user to decline the request of
+   * @description
+   * Sends a request to the backend to decline the request of the user with the given id.
+   * Reloads both lists after the request is complete.
+   */
+  declineRequest(userId: string) {
+    let dto: JoinFireBrigadeDto &#x3D; new JoinFireBrigadeDto();
+    dto.userId &#x3D; userId;
+    dto.fireBrigadeId &#x3D; this.appComponent.getCookie(&#x27;fireBrigadeId&#x27;);
+    this.httpClient.post(environment.baseurl + &#x27;fire-brigade/requests/decline&#x27;, dto).subscribe({
+      complete: () &#x3D;&gt; {
+        this.getMemberRequests();
+        this.getMembers();
+      },
+    });
+  }
+
+  /**
+   *
+   * @param userId id of the user to accept the request of
+   * @description
+   * Sends a request to the backend to accept the request of the user with the given id.
+   * If successful: Sends a request to the backend to set the user&#x27;s fire brigade to the fire brigade of the user.
+   * Reloads both lists after the requests are complete.
+   */
+  acceptRequest(userId: string) {
+    let dto: SetUserFireBrigadeDto &#x3D; new SetUserFireBrigadeDto();
+    dto.userId &#x3D; userId;
+    dto.fireBrigadeId &#x3D; this.appComponent.getCookie(&#x27;fireBrigadeId&#x27;);
+    this.httpClient.post&lt;any&gt;(environment.baseurl + &#x27;fire-brigade/requests/accept&#x27;, dto).subscribe({
+      next: (answer) &#x3D;&gt; {
+        if (answer.accepted) {
+          this.httpClient.post&lt;any&gt;(environment.baseurl + &#x27;users/setFireBrigade&#x27;, dto).subscribe({
+            complete: () &#x3D;&gt; {
+              this.getMemberRequests();
+              this.getMembers();
+            },
+            error: (error) &#x3D;&gt; {
+              console.error(error);
+            },
+          });
+        } else {
+          this.getMemberRequests();
+          this.getMembers();
+        }
+      },
+    });
+  }
+
+  /**
+   * @description
+   * Adds dummy items to the memberRequestList to ensure that the list height is always filled with items.
+   */
+  padRequestList() {
+    for (let i &#x3D; this.memberRequestList.length; i &lt; this.listSize; i++) {
+      this.memberRequestList.push({ id: &#x27;&#x27;, name: &#x27;&#x27;, position: &#x27;&#x27; });
+    }
+  }
+
+  /**
+   * @description
+   * Computes the list size based on the screen height and the list item height.
+   */
+  computeListSize() {
+    const height: number &#x3D; Math.floor(document.querySelector(&#x27;#memberList&#x27;)?.clientHeight!);
+    const headerHeight: number &#x3D; Math.floor(document.getElementsByClassName(&#x27;list-header&#x27;).item(0)?.clientHeight!);
+    const itemHeight: number &#x3D; Math.floor(document.getElementsByClassName(&#x27;list-item&#x27;).item(0)?.clientHeight!);
+    this.listSize &#x3D; Math.floor((height - headerHeight) / itemHeight);
+  }
+
+  public routeTo(route: string) {
+    this.appComponent.routeTo(route);
+  }
+
+  /**
+   *
+   * @param id id of the user to check
+   * @returns true if the given id is the id of the user, false otherwise
+   * @description
+   * Checks if the given id is the id of the user.
+   */
+  isOwnId(id: string): boolean {
+    return id &#x3D;&#x3D;&#x3D; this.appComponent.getUserId();
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;container&quot;&gt;
+  &lt;div id&#x3D;&quot;memberList&quot;&gt;
+    &lt;table mat-table [dataSource]&#x3D;&quot;memberList&quot;&gt;
+      &lt;!-- Name Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;name&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;Name&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot;&gt;{{ element.name }}&lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;!-- Position Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;position&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;Position&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot;&gt;
+          &lt;div style&#x3D;&quot;display: flex; flex-direction: row; justify-content: space-between; align-items: center&quot;&gt;
+            &lt;span&gt;{{ element.position }}&lt;/span&gt;
+            &lt;div *ngIf&#x3D;&quot;element.position !&#x3D; &#x27;&#x27;&quot; style&#x3D;&quot;min-width: 56px&quot;&gt;
+              &lt;mat-icon class&#x3D;&quot;viewProfileDetailsButton&quot; (click)&#x3D;&quot;onViewProfileDetailsButtonClicked(element.id)&quot;
+                &gt;portrait&lt;/mat-icon
+              &gt;
+              &lt;mat-icon class&#x3D;&quot;chatButton&quot; (click)&#x3D;&quot;onChatButtonClicked(element.id)&quot; *ngIf&#x3D;&quot;!isOwnId(element.id)&quot;
+                &gt;chat&lt;/mat-icon
+              &gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/td&gt;
+      &lt;/ng-container&gt;
+      &lt;tr class&#x3D;&quot;list-header&quot; mat-header-row *matHeaderRowDef&#x3D;&quot;displayedColumns; sticky: true&quot;&gt;&lt;/tr&gt;
+      &lt;tr class&#x3D;&quot;list-item&quot; mat-row *matRowDef&#x3D;&quot;let row; columns: displayedColumns&quot;&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;div *ngIf&#x3D;&quot;userPosition &#x3D;&#x3D; &#x27;Wehrleiter/in&#x27; &amp;&amp; showRequestList&quot;&gt;
+    &lt;div id&#x3D;&quot;memberRequests&quot;&gt;
+      &lt;table mat-table [dataSource]&#x3D;&quot;memberRequestList&quot;&gt;
+        &lt;!-- Name Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;name&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;Name&lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot;&gt;{{ element.name }}&lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Position Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;position&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;Position&lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot;&gt;
+            &lt;div style&#x3D;&quot;display: flex; justify-content: space-between; align-items: center&quot;&gt;
+              &lt;span&gt;{{ element.position }}&lt;/span&gt;
+              &lt;div *ngIf&#x3D;&quot;element.position !&#x3D; &#x27;&#x27;&quot;&gt;
+                &lt;div *ngIf&#x3D;&quot;reducedButtons&quot; class&#x3D;&quot;reducedButtonsContainer&quot;&gt;
+                  &lt;mat-icon class&#x3D;&quot;cancelButton&quot; color&#x3D;&quot;warn&quot; (click)&#x3D;&quot;declineRequest(element.id)&quot;&gt;cancel&lt;/mat-icon&gt;
+                  &lt;mat-icon class&#x3D;&quot;checkButton&quot; (click)&#x3D;&quot;acceptRequest(element.id)&quot;&gt;check_circle&lt;/mat-icon&gt;
+                &lt;/div&gt;
+                &lt;div *ngIf&#x3D;&quot;!reducedButtons&quot;&gt;
+                  &lt;button
+                    (click)&#x3D;&quot;declineRequest(element.id)&quot;
+                    class&#x3D;&quot;declineRequestButton&quot;
+                    mat-raised-button
+                    color&#x3D;&quot;warn&quot;&gt;
+                    Ablehnen
+                  &lt;/button&gt;
+                  &lt;button (click)&#x3D;&quot;acceptRequest(element.id)&quot; mat-raised-button color&#x3D;&quot;success&quot;&gt;Annehmen&lt;/button&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+        &lt;tr class&#x3D;&quot;list-header&quot; mat-header-row *matHeaderRowDef&#x3D;&quot;displayedColumns; sticky: true&quot;&gt;&lt;/tr&gt;
+        &lt;tr class&#x3D;&quot;list-item&quot; mat-row *matRowDef&#x3D;&quot;let row; columns: displayedColumns&quot;&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./member-overview.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.container {
+  display: grid;
+  height: 90%;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  grid-template-areas: &quot;memberList memberRequests &quot;;
+  grid-gap: 3rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: #004d40;
+  text-align: center;
+  grid-auto-flow: row;
+  grid-auto-rows: 25%;
+  margin-top: 2rem;
+}
+
+#memberList {
+  grid-area: memberList;
+  height: 100%;
+  overflow-y: auto;
+}
+
+#memberRequests {
+  grid-area: memberRequests;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.mat-success {
+  background-color: #155724 !important;
+  color: white !important;
+  font-size: 0.7rem !important;
+}
+
+.mat-warn {
+  font-size: 0.7rem !important;
+}
+
+.declineRequestButton {
+  margin-right: 0.5rem;
+}
+
+.chatButton {
+  color: var(--secondary-color);
+}
+
+.viewProfileDetailsButton {
+  color: var(--tertiary-color);
+  margin-right: 0.5rem;
+}
+
+.checkButton {
+  color: #155724;
+  font-size: 2rem !important;
+  height: 2rem !important;
+  width: 2rem !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cancelButton {
+  font-size: 2rem !important;
+  height: 2rem !important;
+  width: 2rem !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 0.5rem;
+}
+
+.reducedButtonsContainer {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+@media (max-width: 1200px) {
+  .mat-success {
+    padding: 0.2rem !important;
+  }
+  .mat-warn {
+    padding: 0.2rem !important;
+  }
+}
+
+@media only screen and (max-width: 992px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 60vh 60vh;
+    grid-template-areas:
+      &quot;memberList&quot;
+      &quot;memberRequests&quot;;
+  }
+
+  #memberList {
+    height: 100%;
+  }
+
+  .mat-success {
+    padding: 1rem !important;
+  }
+
+  .mat-warn {
+    padding: 1rem !important;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="container">  <div id="memberList">    <table mat-table [dataSource]="memberList">      <!-- Name Column -->      <ng-container matColumnDef="name">        <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)">Name</th>        <td mat-cell *matCellDef="let element">{{ element.name }}</td>      </ng-container>      <!-- Position Column -->      <ng-container matColumnDef="position">        <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)">Position</th>        <td mat-cell *matCellDef="let element">          <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center">            <span>{{ element.position }}</span>            <div *ngIf="element.position != \'\'" style="min-width: 56px">              <mat-icon class="viewProfileDetailsButton" (click)="onViewProfileDetailsButtonClicked(element.id)"                >portrait</mat-icon              >              <mat-icon class="chatButton" (click)="onChatButtonClicked(element.id)" *ngIf="!isOwnId(element.id)"                >chat</mat-icon              >            </div>          </div>        </td>      </ng-container>      <tr class="list-header" mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>      <tr class="list-item" mat-row *matRowDef="let row; columns: displayedColumns"></tr>    </table>  </div>  <div *ngIf="userPosition == \'Wehrleiter/in\' && showRequestList">    <div id="memberRequests">      <table mat-table [dataSource]="memberRequestList">        <!-- Name Column -->        <ng-container matColumnDef="name">          <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)">Name</th>          <td mat-cell *matCellDef="let element">{{ element.name }}</td>        </ng-container>        <!-- Position Column -->        <ng-container matColumnDef="position">          <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)">Position</th>          <td mat-cell *matCellDef="let element">            <div style="display: flex; justify-content: space-between; align-items: center">              <span>{{ element.position }}</span>              <div *ngIf="element.position != \'\'">                <div *ngIf="reducedButtons" class="reducedButtonsContainer">                  <mat-icon class="cancelButton" color="warn" (click)="declineRequest(element.id)">cancel</mat-icon>                  <mat-icon class="checkButton" (click)="acceptRequest(element.id)">check_circle</mat-icon>                </div>                <div *ngIf="!reducedButtons">                  <button                    (click)="declineRequest(element.id)"                    class="declineRequestButton"                    mat-raised-button                    color="warn">                    Ablehnen                  </button>                  <button (click)="acceptRequest(element.id)" mat-raised-button color="success">Annehmen</button>                </div>              </div>            </div>          </td>        </ng-container>        <tr class="list-header" mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>        <tr class="list-item" mat-row *matRowDef="let row; columns: displayedColumns"></tr>      </table>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'MemberOverviewComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'MemberOverviewComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

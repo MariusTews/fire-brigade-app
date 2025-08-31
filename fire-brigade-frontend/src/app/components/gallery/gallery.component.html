@@ -1,0 +1,52 @@
+<div id="content">
+  <h1 id="upper-h1">
+    Feuerwache<label for="files1"><mat-icon class="mx-3 add-icon">add_photo_alternate</mat-icon></label>
+    <input type="file" (change)="handleUpperFileInputChange($event)" id="files1" accept=".png, .jpg" />
+    <mat-icon class="delete-icon" id="upper-delete-icon" (click)="initRemoveStationPictures()">remove</mat-icon>
+    <label *ngIf="removeStationPictures" class="delete-label">Bild anklicken, um es zu löschen.</label>
+  </h1>
+  <div class="gallery-row" id="upper-gallery-row">
+    <span class="arrow" (click)="moveStationPictures(false)">
+      <mat-icon class="left-arrow-image" *ngIf="stationPictureIndex !== 0">arrow_forward_ios</mat-icon>
+      <mat-icon class="left-arrow-image invisible-arrow" *ngIf="stationPictureIndex === 0">arrow_forward_ios</mat-icon>
+    </span>
+    <img *ngFor="let image of displayedStationPictures" [src]="image.picture" [id]="'image#' + image.id" />
+    <span class="arrow" (click)="moveStationPictures(true)">
+      <mat-icon *ngIf="stationPictureIndex + rowLength < stationPictures.length">arrow_forward_ios</mat-icon>
+      <mat-icon class="invisible-arrow" *ngIf="stationPictureIndex + rowLength >= stationPictures.length"
+        >arrow_forward_ios</mat-icon
+      >
+    </span>
+  </div>
+  <div class="dot-row" id="upper-dots">
+    <span
+      *ngFor="let index of getIndexArray(stationPictures)"
+      class="dot mx-1 background-grey"
+      id="upper-dot-{{ index }}"></span>
+  </div>
+  <h1 id="lower-h1">
+    Einsatzfahrzeuge<label for="files2"><mat-icon class="mx-3 add-icon">add_photo_alternate</mat-icon></label>
+    <input type="file" (change)="handleLowerFileInputChange($event)" id="files2" accept=".png, .jpg" />
+    <mat-icon class="delete-icon" id="lower-delete-icon" (click)="initRemoveVehiclePictures()">remove</mat-icon>
+    <label *ngIf="removeVehiclePictures" class="delete-label">Bild anklicken, um es zu löschen.</label>
+  </h1>
+  <div class="gallery-row" id="lower-gallery-row">
+    <span class="arrow" (click)="moveVehiclePictures(false)">
+      <mat-icon class="left-arrow-image" *ngIf="vehiclePictureIndex !== 0">arrow_forward_ios</mat-icon>
+      <mat-icon class="left-arrow-image invisible-arrow" *ngIf="vehiclePictureIndex === 0">arrow_forward_ios</mat-icon>
+    </span>
+    <img *ngFor="let image of displayedVehiclePictures" [src]="image.picture" [id]="'image#' + image.id" />
+    <span class="arrow" (click)="moveVehiclePictures(true)">
+      <mat-icon *ngIf="vehiclePictureIndex + rowLength < vehiclePictures.length">arrow_forward_ios</mat-icon>
+      <mat-icon class="invisible-arrow" *ngIf="vehiclePictureIndex + rowLength >= vehiclePictures.length"
+        >arrow_forward_ios</mat-icon
+      >
+    </span>
+  </div>
+  <div class="dot-row" id="lower-dots">
+    <span
+      *ngFor="let index of getIndexArray(vehiclePictures)"
+      class="dot mx-1 background-grey"
+      id="lower-dot-{{ index }}"></span>
+  </div>
+</div>

@@ -1,0 +1,1955 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  EditUserComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/edit-user/edit-user.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-edit-user</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./edit-user.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./edit-user.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#dialog" >dialog</a>
+                            </li>
+                            <li>
+                                <a href="#displayedUser" >displayedUser</a>
+                            </li>
+                            <li>
+                                <a href="#user" >user</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addCourse" >addCourse</a>
+                            </li>
+                            <li>
+                                <a href="#editAddress" >editAddress</a>
+                            </li>
+                            <li>
+                                <a href="#editName" >editName</a>
+                            </li>
+                            <li>
+                                <a href="#editPassword" >editPassword</a>
+                            </li>
+                            <li>
+                                <a href="#editPhone" >editPhone</a>
+                            </li>
+                            <li>
+                                <a href="#editPosition" >editPosition</a>
+                            </li>
+                            <li>
+                                <a href="#editProfilePicture" >editProfilePicture</a>
+                            </li>
+                            <li>
+                                <a href="#editUsername" >editUsername</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#reloadWindow" >reloadWindow</a>
+                            </li>
+                            <li>
+                                <a href="#removeCourse" >removeCourse</a>
+                            </li>
+                            <li>
+                                <a href="#separateStrings" >separateStrings</a>
+                            </li>
+                            <li>
+                                <a href="#showPDF" >showPDF</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(appComponent: <a href="../components/AppComponent.html" target="_self">AppComponent</a>, httpClient: HttpClient, dialog: MatDialog)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:28</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>appComponent</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/AppComponent.html" target="_self" >AppComponent</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>instance of the AppComponent to get access to global functions</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>httpClient</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>HttpClient to send requests to the backend</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>dialog</td>
+                                                  
+                                                        <td>
+                                                                    <code>MatDialog</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>MatDialog, used to show a small input popup where the user can edit a certain profile information</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addCourse"></a>
+                    <span class="name">
+                        <span ><b>addCourse</b></span>
+                        <a href="#addCourse"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addCourse()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="373"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:373</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function is used to edit the certified courses of the user. It opens a small popup where the user can input the name,
+the date of acquisition and the file of the certified course.
+After the user clicked on the save button, the new certified course will be sent to the backend and the page will be reloaded.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editAddress"></a>
+                    <span class="name">
+                        <span ><b>editAddress</b></span>
+                        <a href="#editAddress"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>editAddress()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="217"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:217</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function is used to edit the address of the user. It opens a small popup where the user can edit the address.
+After the user clicked on the save button, the new address will be sent to the backend and the page will be reloaded.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editName"></a>
+                    <span class="name">
+                        <span ><b>editName</b></span>
+                        <a href="#editName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>editName()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="131"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:131</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function is used to edit the name of the user. It opens a small popup where the user can edit the name.
+After the user clicked on the save button, the new name will be sent to the backend and the page will be reloaded.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editPassword"></a>
+                    <span class="name">
+                        <span ><b>editPassword</b></span>
+                        <a href="#editPassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>editPassword()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="286"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:286</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function is used to edit the password of the user. It opens a small popup where the user can edit the password.
+After the user clicked on the save button, the new password will be sent to the backend and the page will be reloaded.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editPhone"></a>
+                    <span class="name">
+                        <span ><b>editPhone</b></span>
+                        <a href="#editPhone"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>editPhone()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="255"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:255</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function is used to edit the phone number of the user. It opens a small popup where the user can edit the phone number.
+After the user clicked on the save button, the new phone number will be sent to the backend and the page will be reloaded.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editPosition"></a>
+                    <span class="name">
+                        <span ><b>editPosition</b></span>
+                        <a href="#editPosition"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>editPosition()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="100"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:100</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function is used to edit the position of the user. It opens a small popup where the user can edit the position.
+After the user clicked on the save button, the new position will be sent to the backend and the page will be reloaded.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editProfilePicture"></a>
+                    <span class="name">
+                        <span ><b>editProfilePicture</b></span>
+                        <a href="#editProfilePicture"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>editProfilePicture()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="163"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:163</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function is used to edit the profile picture of the user. It opens a small popup where the user can edit the profile picture.
+After the user clicked on the save button, the new profile picture or null (user deleted its profile picture)
+will be sent to the backend and the page will be reloaded.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editUsername"></a>
+                    <span class="name">
+                        <span ><b>editUsername</b></span>
+                        <a href="#editUsername"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>editUsername()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="316"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:316</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function is used to edit the username of the user. It opens a small popup where the user can edit the username.
+After the user clicked on the save button, the new username will be sent to the backend and the page will be reloaded.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="44"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function will be called at the very beginning of the component. It first checks if the user is logged in.
+If the user is logged in, the user profile will be loaded from the backend and the values will be processed to be displayed for the user
+in the frontend. Furthermore the profile picture will be loaded from the backend and displayed in the frontend (if existent).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reloadWindow"></a>
+                    <span class="name">
+                        <span ><b>reloadWindow</b></span>
+                        <a href="#reloadWindow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>reloadWindow()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="418"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:418</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeCourse"></a>
+                    <span class="name">
+                        <span ><b>removeCourse</b></span>
+                        <a href="#removeCourse"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeCourse(course: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="351"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:351</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function is called when the user clicks on the delete icon of a certified course. After sending the request with
+the Id of the course to the backend (deletes the course), the page will be reloaded.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>course</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>course which should be removed</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="separateStrings"></a>
+                    <span class="name">
+                        <span ><b>separateStrings</b></span>
+                        <a href="#separateStrings"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>separateStrings(result: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="83"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:83</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function is used to separate the address and the name of the user from the result of the get request.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">result.name = &#39;Max;Mustermann&#39;
+this.displayedUser.name = &#39;Max Mustermann&#39;</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>result</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>result of the get request from the backend (contains a user object)</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showPDF"></a>
+                    <span class="name">
+                        <span ><b>showPDF</b></span>
+                        <a href="#showPDF"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>showPDF(course: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="411"
+                                    class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:411</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function is called when the user clicks on the download icon of a certified course. It extracts the file url
+out of the file and opens a new tab with the file.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>course</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>course related to the download which was clicked</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dialog"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>dialog</b></span>
+                        <a href="#dialog"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MatDialog</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description">MatDialog, used to show a small input popup where the user can edit a certain profile information</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedUser"></a>
+                    <span class="name">
+                        <span ><b>displayedUser</b></span>
+                        <a href="#displayedUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="user"></a>
+                    <span class="name">
+                        <span ><b>user</b></span>
+                        <a href="#user"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/edit-user/edit-user.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { environment } from &#x27;src/environments/environment&#x27;;
+import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { AppComponent } from &#x27;src/app/app.component&#x27;;
+import { Buffer } from &#x27;buffer&#x27;;
+import { MatDialog } from &#x27;@angular/material/dialog&#x27;;
+import { EditUserDialogComponent } from &#x27;./dialogs/edit-user-dialog/edit-user-dialog.component&#x27;;
+import EditUserDto from &#x27;src/dto/editUserDto&#x27;;
+
+@Component({
+  selector: &#x27;app-edit-user&#x27;,
+  templateUrl: &#x27;./edit-user.component.html&#x27;,
+  styleUrls: [&#x27;./edit-user.component.css&#x27;],
+})
+/**
+ * @module components/edit-user/EditUserComponent
+ */
+export class EditUserComponent implements OnInit {
+  user: any &#x3D; {};
+  displayedUser: any &#x3D; {};
+
+  /**
+   *
+   * @param {HttpClient} httpClient HttpClient to send requests to the backend
+   * @param {AppComponent} appComponent instance of the AppComponent to get access to global functions
+   * @param {MatDialog} dialog MatDialog, used to show a small input popup where the user can edit a certain profile information
+   */
+  constructor(private appComponent: AppComponent, private httpClient: HttpClient, public dialog: MatDialog) {}
+
+  /**
+   * @description
+   * This function will be called at the very beginning of the component. It first checks if the user is logged in.
+   * If the user is logged in, the user profile will be loaded from the backend and the values will be processed to be displayed for the user
+   * in the frontend. Furthermore the profile picture will be loaded from the backend and displayed in the frontend (if existent).
+   */
+  ngOnInit() {
+    if (!this.appComponent.authorize()) {
+      return;
+    }
+    this.httpClient.get&lt;any&gt;(environment.baseurl + &#x27;users/&#x27; + this.appComponent.getCookie(&#x27;userId&#x27;)).subscribe({
+      next: (result) &#x3D;&gt; {
+        if (result !&#x3D; null) {
+          this.user &#x3D; result.user;
+          this.separateStrings(result.user);
+        }
+        if (result.user.profilePicture !&#x3D; null) {
+          const buffer &#x3D; Buffer.from(result.user.profilePicture);
+          const blob &#x3D; new Blob([buffer], {
+            type: &#x27;image/jpeg&#x27;,
+          });
+          let url &#x3D; URL.createObjectURL(blob);
+          let img &#x3D; document.getElementById(&#x27;profile-picture&#x27;) as HTMLImageElement;
+          img.src &#x3D; url;
+        }
+        if (result.user.profilePicture &#x3D;&#x3D; null) {
+          let img &#x3D; document.getElementById(&#x27;profile-picture&#x27;) as HTMLImageElement;
+          img.src &#x3D; &#x27;../assets/img/profile-picture-placeholder.png&#x27;;
+        }
+      },
+      error: (error) &#x3D;&gt; {
+        console.error(error);
+      },
+    });
+  }
+
+  /**
+   *
+   * @param {JSON} result result of the get request from the backend (contains a user object)
+   * @description
+   * This function is used to separate the address and the name of the user from the result of the get request.
+   * @example
+   * result.name &#x3D; &#x27;Max;Mustermann&#x27;
+   * this.displayedUser.name &#x3D; &#x27;Max Mustermann&#x27;
+   */
+  separateStrings(result: any) {
+    this.displayedUser &#x3D; {
+      name: result.name.split(&#x27;;&#x27;)[0] + &#x27; &#x27; + result.name.split(&#x27;;&#x27;)[1],
+      streetAndNumber: result.address.split(&#x27;;&#x27;)[0] + &#x27; &#x27; + result.address.split(&#x27;;&#x27;)[1],
+      postalCodeAndCity: result.address.split(&#x27;;&#x27;)[2] + &#x27; &#x27; + result.address.split(&#x27;;&#x27;)[3],
+      username: result.username,
+      password: result.password,
+      position: result.position,
+      phone: result.telephoneNumber,
+    };
+  }
+
+  /**
+   * @description
+   * This function is used to edit the position of the user. It opens a small popup where the user can edit the position.
+   * After the user clicked on the save button, the new position will be sent to the backend and the page will be reloaded.
+   */
+  editPosition() {
+    const dialogRef &#x3D; this.dialog.open(EditUserDialogComponent, {
+      width: &#x27;350px&#x27;,
+      data: { editMode: &#x27;position&#x27;, position: this.user.position },
+    });
+
+    dialogRef.afterClosed().subscribe((result) &#x3D;&gt; {
+      if (result !&#x3D; null &amp;&amp; result !&#x3D; &#x27;&#x27;) {
+        let dto: EditUserDto &#x3D; new EditUserDto();
+        dto.editMode &#x3D; &#x27;position&#x27;;
+        dto.payload &#x3D; { position: result.position };
+
+        this.httpClient
+          .post&lt;any&gt;(environment.baseurl + &#x27;users/editUser/&#x27; + this.appComponent.getCookie(&#x27;userId&#x27;), dto)
+          .subscribe({
+            next: (result) &#x3D;&gt; {
+              this.reloadWindow();
+            },
+            error: (error) &#x3D;&gt; {
+              console.error(error);
+            },
+          });
+      }
+    });
+  }
+
+  /**
+   * @description
+   * This function is used to edit the name of the user. It opens a small popup where the user can edit the name.
+   * After the user clicked on the save button, the new name will be sent to the backend and the page will be reloaded.
+   */
+  editName() {
+    const dialogRef &#x3D; this.dialog.open(EditUserDialogComponent, {
+      width: &#x27;350px&#x27;,
+      data: { editMode: &#x27;name&#x27;, firstname: this.user.name.split(&#x27;;&#x27;)[0], lastname: this.user.name.split(&#x27;;&#x27;)[1] },
+    });
+
+    dialogRef.afterClosed().subscribe((result) &#x3D;&gt; {
+      if (result !&#x3D; null &amp;&amp; result !&#x3D; &#x27;&#x27;) {
+        let dto: EditUserDto &#x3D; new EditUserDto();
+        dto.editMode &#x3D; &#x27;name&#x27;;
+        dto.payload &#x3D; { name: result.firstName + &#x27;;&#x27; + result.lastName };
+
+        this.httpClient
+          .post&lt;any&gt;(environment.baseurl + &#x27;users/editUser/&#x27; + this.appComponent.getCookie(&#x27;userId&#x27;), dto)
+          .subscribe({
+            next: (result) &#x3D;&gt; {
+              this.reloadWindow();
+            },
+            error: (error) &#x3D;&gt; {
+              console.error(error);
+            },
+          });
+      }
+    });
+  }
+
+  /**
+   * @description
+   * This function is used to edit the profile picture of the user. It opens a small popup where the user can edit the profile picture.
+   * After the user clicked on the save button, the new profile picture or null (user deleted its profile picture)
+   * will be sent to the backend and the page will be reloaded.
+   */
+  editProfilePicture() {
+    const dialogRef &#x3D; this.dialog.open(EditUserDialogComponent, {
+      width: &#x27;350px&#x27;,
+      data: { editMode: &#x27;profilePicture&#x27; },
+    });
+
+    dialogRef.afterClosed().subscribe((result) &#x3D;&gt; {
+      if (result !&#x3D; null &amp;&amp; result !&#x3D; &#x27;&#x27;) {
+        let dto: EditUserDto &#x3D; new EditUserDto();
+        dto.editMode &#x3D; &#x27;profilePicture&#x27;;
+        dto.payload &#x3D; { profilePicture: result.profilePicture };
+        const fd &#x3D; new FormData();
+        fd.append(&#x27;editMode&#x27;, dto.editMode);
+        if (result.profilePicture !&#x3D; null) {
+          fd.append(&#x27;profilePicture&#x27;, result.profilePicture, result.profilePicture.name);
+        } else {
+          fd.append(&#x27;profilePicture&#x27;, &#x27;&#x27;);
+        }
+
+        if (
+          result.profilePicture !&#x3D; null &amp;&amp;
+          (result.profilePicture.type &#x3D;&#x3D;&#x3D; &#x27;image/jpeg&#x27; || result.profilePicture.type &#x3D;&#x3D;&#x3D; &#x27;image/png&#x27;)
+        ) {
+          this.httpClient
+            .post&lt;any&gt;(environment.baseurl + &#x27;users/editUser/&#x27; + this.appComponent.getCookie(&#x27;userId&#x27;), fd)
+            .subscribe({
+              complete: () &#x3D;&gt; {
+                this.reloadWindow();
+              },
+              error: (error) &#x3D;&gt; {
+                console.error(error);
+              },
+            });
+        } else if (result.profilePicture &#x3D;&#x3D; null) {
+          this.httpClient
+            .post&lt;any&gt;(environment.baseurl + &#x27;users/editUser/&#x27; + this.appComponent.getCookie(&#x27;userId&#x27;), fd)
+            .subscribe({
+              complete: () &#x3D;&gt; {
+                this.reloadWindow();
+              },
+              error: (error) &#x3D;&gt; {
+                console.error(error);
+              },
+            });
+        }
+      }
+    });
+  }
+
+  /**
+   * @description
+   * This function is used to edit the address of the user. It opens a small popup where the user can edit the address.
+   * After the user clicked on the save button, the new address will be sent to the backend and the page will be reloaded.
+   */
+  editAddress() {
+    const dialogRef &#x3D; this.dialog.open(EditUserDialogComponent, {
+      width: &#x27;550px&#x27;,
+      data: {
+        editMode: &#x27;address&#x27;,
+        street: this.user.address.split(&#x27;;&#x27;)[0],
+        houseNumber: this.user.address.split(&#x27;;&#x27;)[1],
+        postalCode: this.user.address.split(&#x27;;&#x27;)[2],
+        city: this.user.address.split(&#x27;;&#x27;)[3],
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((result) &#x3D;&gt; {
+      if (result !&#x3D; null &amp;&amp; result !&#x3D; &#x27;&#x27;) {
+        let dto: EditUserDto &#x3D; new EditUserDto();
+        dto.editMode &#x3D; &#x27;address&#x27;;
+        dto.payload &#x3D; {
+          address: result.street + &#x27;;&#x27; + result.houseNumber + &#x27;;&#x27; + result.postalCode + &#x27;;&#x27; + result.city,
+        };
+        this.httpClient
+          .post&lt;any&gt;(environment.baseurl + &#x27;users/editUser/&#x27; + this.appComponent.getCookie(&#x27;userId&#x27;), dto)
+          .subscribe({
+            next: (result) &#x3D;&gt; {
+              this.reloadWindow();
+            },
+            error: (error) &#x3D;&gt; {
+              console.error(error);
+            },
+          });
+      }
+    });
+  }
+
+  /**
+   * @description
+   * This function is used to edit the phone number of the user. It opens a small popup where the user can edit the phone number.
+   * After the user clicked on the save button, the new phone number will be sent to the backend and the page will be reloaded.
+   */
+  editPhone() {
+    const dialgoRef &#x3D; this.dialog.open(EditUserDialogComponent, {
+      width: &#x27;350px&#x27;,
+      data: { editMode: &#x27;phone&#x27;, phone: this.user.telephoneNumber },
+    });
+
+    dialgoRef.afterClosed().subscribe((result) &#x3D;&gt; {
+      if (result !&#x3D; null &amp;&amp; result !&#x3D; &#x27;&#x27;) {
+        let dto: EditUserDto &#x3D; new EditUserDto();
+        dto.editMode &#x3D; &#x27;phone&#x27;;
+        dto.payload &#x3D; { phone: result.phone };
+
+        this.httpClient
+          .post&lt;any&gt;(environment.baseurl + &#x27;users/editUser/&#x27; + this.appComponent.getCookie(&#x27;userId&#x27;), dto)
+          .subscribe({
+            next: (result) &#x3D;&gt; {
+              this.reloadWindow();
+            },
+            error: (error) &#x3D;&gt; {
+              console.error(error);
+            },
+          });
+      }
+    });
+  }
+
+  /**
+   * @description
+   * This function is used to edit the password of the user. It opens a small popup where the user can edit the password.
+   * After the user clicked on the save button, the new password will be sent to the backend and the page will be reloaded.
+   */
+  editPassword() {
+    const dialgoRef &#x3D; this.dialog.open(EditUserDialogComponent, {
+      width: &#x27;350px&#x27;,
+      data: { editMode: &#x27;password&#x27;, password: this.user.password },
+    });
+
+    dialgoRef.afterClosed().subscribe((result) &#x3D;&gt; {
+      if (result !&#x3D; null &amp;&amp; result !&#x3D; &#x27;&#x27;) {
+        let dto: EditUserDto &#x3D; new EditUserDto();
+        dto.editMode &#x3D; &#x27;password&#x27;;
+        dto.payload &#x3D; { password: result.password, username: this.user.username };
+        this.httpClient
+          .post&lt;any&gt;(environment.baseurl + &#x27;users/editUser/&#x27; + this.appComponent.getCookie(&#x27;userId&#x27;), dto)
+          .subscribe({
+            next: (result) &#x3D;&gt; {
+              this.reloadWindow();
+            },
+            error: (error) &#x3D;&gt; {
+              console.error(error);
+            },
+          });
+      }
+    });
+  }
+
+  /**
+   * @description
+   * This function is used to edit the username of the user. It opens a small popup where the user can edit the username.
+   * After the user clicked on the save button, the new username will be sent to the backend and the page will be reloaded.
+   */
+  editUsername() {
+    const dialogRef &#x3D; this.dialog.open(EditUserDialogComponent, {
+      width: &#x27;350px&#x27;,
+      data: { editMode: &#x27;username&#x27;, username: this.user.username },
+    });
+
+    dialogRef.afterClosed().subscribe((result) &#x3D;&gt; {
+      if (result !&#x3D; null &amp;&amp; result !&#x3D; &#x27;&#x27; &amp;&amp; this.user.username !&#x3D; result.username) {
+        let dto: EditUserDto &#x3D; new EditUserDto();
+        dto.editMode &#x3D; &#x27;username&#x27;;
+        dto.payload &#x3D; { username: result.username };
+
+        this.httpClient
+          .post&lt;any&gt;(environment.baseurl + &#x27;users/editUser/&#x27; + this.appComponent.getCookie(&#x27;userId&#x27;), dto)
+          .subscribe({
+            next: (result) &#x3D;&gt; {
+              if (result &#x3D;&#x3D; null) {
+                alert(&#x27;Username already exists!&#x27;);
+              }
+              this.reloadWindow();
+            },
+            error: (error) &#x3D;&gt; {
+              console.error(error);
+            },
+          });
+      }
+    });
+  }
+
+  /**
+   * @param {any} course course which should be removed
+   * @description
+   * This function is called when the user clicks on the delete icon of a certified course. After sending the request with
+   * the Id of the course to the backend (deletes the course), the page will be reloaded.
+   */
+  removeCourse(course: any) {
+    let dto: EditUserDto &#x3D; new EditUserDto();
+    dto.editMode &#x3D; &#x27;certifiedCourses&#x27;;
+    dto.payload &#x3D; { certifiedCourseId: course.courseId };
+    this.httpClient
+      .post&lt;any&gt;(environment.baseurl + &#x27;users/editUser/&#x27; + this.appComponent.getCookie(&#x27;userId&#x27;), dto)
+      .subscribe({
+        next: (result) &#x3D;&gt; {
+          this.reloadWindow();
+        },
+        error: (error) &#x3D;&gt; {
+          console.error(error);
+        },
+      });
+  }
+
+  /**
+   * @description
+   * This function is used to edit the certified courses of the user. It opens a small popup where the user can input the name,
+   * the date of acquisition and the file of the certified course.
+   * After the user clicked on the save button, the new certified course will be sent to the backend and the page will be reloaded.
+   */
+  addCourse() {
+    const dialogRef &#x3D; this.dialog.open(EditUserDialogComponent, {
+      width: &#x27;550px&#x27;,
+      data: { editMode: &#x27;certifiedCourses&#x27;, courses: this.user.certifiedCourses },
+    });
+
+    dialogRef.afterClosed().subscribe((result) &#x3D;&gt; {
+      if (result !&#x3D; null &amp;&amp; result !&#x3D; &#x27;&#x27;) {
+        let fdCertifiedCourse &#x3D; new FormData();
+        fdCertifiedCourse.append(&#x27;name&#x27;, result.name);
+        fdCertifiedCourse.append(&#x27;acquiredAt&#x27;, result.acquiredAt);
+        fdCertifiedCourse.append(&#x27;file&#x27;, result.file, result.file.name);
+
+        this.httpClient
+          .post&lt;any&gt;(
+            environment.baseurl + &#x27;users/&#x27; + &#x27;addCertifiedCourse/&#x27; + this.appComponent.getCookie(&#x27;userId&#x27;),
+            fdCertifiedCourse
+          )
+          .subscribe({
+            next: (result) &#x3D;&gt; {
+              if (result !&#x3D; null) {
+                this.reloadWindow();
+              } else {
+                console.log(&#x27;certified course not added&#x27;);
+              }
+            },
+            error: (error) &#x3D;&gt; console.log(&#x27;Error on post certified course&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+          });
+      }
+    });
+  }
+
+  /**
+   * @param {any} course course related to the download which was clicked
+   * @description
+   * This function is called when the user clicks on the download icon of a certified course. It extracts the file url
+   * out of the file and opens a new tab with the file.
+   */
+  showPDF(course: any) {
+    let buffer &#x3D; Buffer.from(course.file);
+    let file &#x3D; new Blob([buffer], { type: &#x27;application/pdf&#x27; });
+    var fileURL &#x3D; URL.createObjectURL(file);
+    window.open(fileURL);
+  }
+
+  reloadWindow() {
+    window.location.reload();
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;container edit-user-page&quot;&gt;
+  &lt;div class&#x3D;&quot;row user-header&quot;&gt;
+    &lt;div class&#x3D;&quot;col&quot;&gt;
+      &lt;div class&#x3D;&quot;user-header-content&quot;&gt;
+        &lt;img src&#x3D;&quot;#&quot; alt&#x3D;&quot;profile picture&quot; id&#x3D;&quot;profile-picture&quot; /&gt;
+        &lt;div class&#x3D;&quot;name-position-information&quot;&gt;
+          &lt;div class&#x3D;&quot;name-edit padding-top-small&quot;&gt;
+            &lt;p&gt;{{ displayedUser.name }}&lt;/p&gt;
+            &lt;mat-icon class&#x3D;&quot;text-primary margin-left-small cursor-pointer&quot; (click)&#x3D;&quot;editName()&quot;&gt;edit&lt;/mat-icon&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;position-edit padding-top-small&quot;&gt;
+            &lt;p class&#x3D;&quot;text-black-50&quot;&gt;{{ displayedUser.position }}&lt;/p&gt;
+            &lt;mat-icon class&#x3D;&quot;text-primary margin-left-small cursor-pointer&quot; (click)&#x3D;&quot;editPosition()&quot;&gt;edit&lt;/mat-icon&gt;
+          &lt;/div&gt;
+          &lt;mat-icon class&#x3D;&quot;text-primary profile-picture-edit cursor-pointer&quot; (click)&#x3D;&quot;editProfilePicture()&quot;
+            &gt;edit&lt;/mat-icon
+          &gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;row row-cols-1 row-cols-lg-2 profile-details set-min-height&quot;&gt;
+    &lt;div class&#x3D;&quot;col&quot;&gt;
+      &lt;div class&#x3D;&quot;address-edit pretty-color-box&quot;&gt;
+        &lt;p class&#x3D;&quot;pretty-color-category&quot;&gt;Anschrift:&lt;/p&gt;
+        &lt;div class&#x3D;&quot;margin-left-small&quot; style&#x3D;&quot;display: flex&quot;&gt;
+          &lt;div class&#x3D;&quot;address-edit-content padding-top-small&quot;&gt;
+            &lt;p&gt;{{ displayedUser.streetAndNumber }}&lt;/p&gt;
+            &lt;p&gt;{{ displayedUser.postalCodeAndCity }}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;mat-icon class&#x3D;&quot;text-primary margin-left-small cursor-pointer&quot; (click)&#x3D;&quot;editAddress()&quot;&gt;edit&lt;/mat-icon&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col&quot;&gt;
+      &lt;div class&#x3D;&quot;phone-edit pretty-color-box set-min-height&quot;&gt;
+        &lt;p class&#x3D;&quot;pretty-color-category&quot;&gt;Telefon:&lt;/p&gt;
+        &lt;div style&#x3D;&quot;display: flex&quot;&gt;
+          &lt;p class&#x3D;&quot;margin-left-small padding-top-small&quot;&gt;{{ displayedUser.phone }}&lt;/p&gt;
+          &lt;mat-icon class&#x3D;&quot;text-primary margin-left-small cursor-pointer&quot; (click)&#x3D;&quot;editPhone()&quot;&gt;edit&lt;/mat-icon&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col&quot;&gt;
+      &lt;div class&#x3D;&quot;username-edit pretty-color-box set-min-height&quot;&gt;
+        &lt;p class&#x3D;&quot;pretty-color-category&quot;&gt;Benutzername:&lt;/p&gt;
+        &lt;div style&#x3D;&quot;display: flex&quot; class&#x3D;&quot;padding-top-small&quot;&gt;
+          &lt;p class&#x3D;&quot;margin-left-small&quot;&gt;{{ displayedUser.username }}&lt;/p&gt;
+          &lt;mat-icon class&#x3D;&quot;text-primary margin-left-small cursor-pointer&quot; (click)&#x3D;&quot;editUsername()&quot;&gt;edit&lt;/mat-icon&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col&quot;&gt;
+      &lt;div class&#x3D;&quot;password-edit pretty-color-box set-min-height&quot;&gt;
+        &lt;p class&#x3D;&quot;pretty-color-category&quot;&gt;Passwort:&lt;/p&gt;
+        &lt;div style&#x3D;&quot;display: flex&quot;&gt;
+          &lt;p class&#x3D;&quot;margin-left-small padding-top-small&quot;&gt;**********&lt;/p&gt;
+          &lt;mat-icon class&#x3D;&quot;text-primary margin-left-small cursor-pointer&quot; (click)&#x3D;&quot;editPassword()&quot;&gt;edit&lt;/mat-icon&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-10&quot;&gt;
+      &lt;div class&#x3D;&quot;courses-edit pretty-color-box set-min-height&quot;&gt;
+        &lt;p class&#x3D;&quot;pretty-color-category&quot;&gt;Absolvierte Lehrgänge&lt;/p&gt;
+        &lt;div class&#x3D;&quot;margin-left-small courses-edit-container&quot;&gt;
+          &lt;ul&gt;
+            &lt;li *ngFor&#x3D;&quot;let course of user.certifiedCourse&quot;&gt;
+              &lt;div class&#x3D;&quot;courses-edit-list-item&quot;&gt;
+                &lt;mat-icon class&#x3D;&quot;text-info cursor-pointer&quot; (click)&#x3D;&quot;showPDF(course)&quot;&gt;cloud_download&lt;/mat-icon&gt;
+                &lt;mat-icon class&#x3D;&quot;margin-left-small text-danger cursor-pointer&quot; (click)&#x3D;&quot;removeCourse(course)&quot;
+                  &gt;remove_circle&lt;/mat-icon
+                &gt;
+                &lt;span class&#x3D;&quot;margin-left-small&quot;&gt;{{ course.name }}&lt;/span&gt;
+              &lt;/div&gt;
+            &lt;/li&gt;
+          &lt;/ul&gt;
+          &lt;mat-icon (click)&#x3D;&quot;addCourse()&quot; id&#x3D;&quot;add-course-button&quot; class&#x3D;&quot;cursor-pointer&quot;&gt;add_circle&lt;/mat-icon&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./edit-user.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">#profile-picture {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  background-size: cover;
+  object-position: top;
+}
+
+.edit-user-page {
+  margin-top: 50px;
+  font-size: 1.5rem;
+  /* margin-left: 5rem; */
+  min-width: 90%;
+}
+
+.user-header {
+  padding-bottom: 3rem;
+  /* border-bottom: 1px solid black; */
+  width: fit-content;
+  background: rgb(176, 71, 89, 0.7);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 2rem;
+  margin-left: 4px;
+}
+
+.pretty-color-box {
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  background: rgb(249, 155, 125, 0.5);
+}
+
+.pretty-color-category {
+  height: fit-content;
+  padding: 0.5rem;
+  background: rgb(249, 155, 125);
+  border-radius: 10px;
+}
+
+.padding-top-small {
+  padding-top: 0.5rem;
+}
+
+.profile-details {
+  padding-top: 3rem;
+  border-top: 1px solid grey;
+}
+
+.user-header-content {
+  display: flex;
+  align-items: center;
+}
+
+.name-position-information {
+  display: flex;
+  flex-direction: column;
+  margin-left: 2rem;
+  padding-top: 4.5rem;
+}
+
+.name-edit {
+  display: flex;
+  flex-direction: row;
+}
+
+.position-edit {
+  display: flex;
+  flex-direction: row;
+}
+
+.margin-left-small {
+  margin-left: 1rem;
+}
+
+.margin-bottom-p {
+  margin-bottom: 12px;
+}
+
+.profile-picture-edit {
+  margin-left: -2rem;
+  margin-top: 3rem;
+}
+
+.address-edit {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+}
+
+.address-edit-icon {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.phone-edit {
+  display: flex;
+  flex-direction: row;
+  /* justify-content: center; */
+}
+
+.set-min-height {
+  min-height: 100px;
+}
+
+.password-edit {
+  display: flex;
+  flex-direction: row;
+  margin-top: 2rem;
+  /* justify-content: center; */
+}
+
+.username-edit {
+  display: flex;
+  flex-direction: row;
+  margin-top: 2rem;
+}
+
+.courses-edit {
+  display: flex;
+  flex-direction: row;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.col-10 {
+  min-width: 100%;
+}
+
+.courses-edit ul &gt; li {
+  margin-bottom: 12px;
+}
+
+.courses-edit-list-item {
+  display: flex;
+  align-items: center;
+  /* background: rgb(139, 172, 170, 0.5);
+  padding: 0.5rem;
+  border-radius: 10px; */
+}
+
+.courses-edit-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#add-course-button {
+  color: var(--secondary-color);
+  font-size: 2rem;
+  width: 2rem;
+  height: 2rem;
+}
+/*
+@media (max-width: 900px) {
+  .edit-user-page {
+    font-size: 1rem;
+  }
+} */
+
+@media (max-width: 992px) {
+  .edit-user-page {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-details {
+    width: 80%;
+  }
+
+  .phone-edit {
+    margin-top: 2rem;
+  }
+
+  .address-edit {
+    justify-content: space-between;
+  }
+
+  .address-edit-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .phone-edit {
+    justify-content: space-between;
+  }
+
+  .username-edit {
+    justify-content: space-between;
+  }
+
+  .password-edit {
+    justify-content: space-between;
+  }
+
+  .courses-edit {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .set-min-height {
+    min-height: fit-content;
+  }
+}
+
+@media (max-width: 665px) {
+  #profile-picture {
+    width: 100px;
+    height: 100px;
+  }
+
+  .edit-user-page {
+    font-size: 1.2rem;
+  }
+
+  .profile-details {
+    width: 100%;
+  }
+
+  .profile-picture-edit {
+    margin-top: 0;
+  }
+
+  .user-header {
+    padding-top: 0;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="container edit-user-page">  <div class="row user-header">    <div class="col">      <div class="user-header-content">        <img src="#" alt="profile picture" id="profile-picture" />        <div class="name-position-information">          <div class="name-edit padding-top-small">            <p>{{ displayedUser.name }}</p>            <mat-icon class="text-primary margin-left-small cursor-pointer" (click)="editName()">edit</mat-icon>          </div>          <div class="position-edit padding-top-small">            <p class="text-black-50">{{ displayedUser.position }}</p>            <mat-icon class="text-primary margin-left-small cursor-pointer" (click)="editPosition()">edit</mat-icon>          </div>          <mat-icon class="text-primary profile-picture-edit cursor-pointer" (click)="editProfilePicture()"            >edit</mat-icon          >        </div>      </div>    </div>  </div>  <div class="row row-cols-1 row-cols-lg-2 profile-details set-min-height">    <div class="col">      <div class="address-edit pretty-color-box">        <p class="pretty-color-category">Anschrift:</p>        <div class="margin-left-small" style="display: flex">          <div class="address-edit-content padding-top-small">            <p>{{ displayedUser.streetAndNumber }}</p>            <p>{{ displayedUser.postalCodeAndCity }}</p>          </div>          <div>            <mat-icon class="text-primary margin-left-small cursor-pointer" (click)="editAddress()">edit</mat-icon>          </div>        </div>      </div>    </div>    <div class="col">      <div class="phone-edit pretty-color-box set-min-height">        <p class="pretty-color-category">Telefon:</p>        <div style="display: flex">          <p class="margin-left-small padding-top-small">{{ displayedUser.phone }}</p>          <mat-icon class="text-primary margin-left-small cursor-pointer" (click)="editPhone()">edit</mat-icon>        </div>      </div>    </div>    <div class="col">      <div class="username-edit pretty-color-box set-min-height">        <p class="pretty-color-category">Benutzername:</p>        <div style="display: flex" class="padding-top-small">          <p class="margin-left-small">{{ displayedUser.username }}</p>          <mat-icon class="text-primary margin-left-small cursor-pointer" (click)="editUsername()">edit</mat-icon>        </div>      </div>    </div>    <div class="col">      <div class="password-edit pretty-color-box set-min-height">        <p class="pretty-color-category">Passwort:</p>        <div style="display: flex">          <p class="margin-left-small padding-top-small">**********</p>          <mat-icon class="text-primary margin-left-small cursor-pointer" (click)="editPassword()">edit</mat-icon>        </div>      </div>    </div>    <div class="col-10">      <div class="courses-edit pretty-color-box set-min-height">        <p class="pretty-color-category">Absolvierte Lehrgänge</p>        <div class="margin-left-small courses-edit-container">          <ul>            <li *ngFor="let course of user.certifiedCourse">              <div class="courses-edit-list-item">                <mat-icon class="text-info cursor-pointer" (click)="showPDF(course)">cloud_download</mat-icon>                <mat-icon class="margin-left-small text-danger cursor-pointer" (click)="removeCourse(course)"                  >remove_circle</mat-icon                >                <span class="margin-left-small">{{ course.name }}</span>              </div>            </li>          </ul>          <mat-icon (click)="addCourse()" id="add-course-button" class="cursor-pointer">add_circle</mat-icon>        </div>      </div>    </div>  </div></section></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'EditUserComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'EditUserComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

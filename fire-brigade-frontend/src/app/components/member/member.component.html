@@ -1,0 +1,82 @@
+<section class="container edit-user-page">
+  <div class="row user-header">
+    <div class="col">
+      <div class="user-header-content">
+        <img src="#" alt="profile picture" id="profile-picture" />
+        <div class="name-position-information">
+          <div class="name">
+            <p class="user-name">{{ displayedUser.name }}</p>
+          </div>
+          <div class="position">
+            <p class="text-black-50">{{ displayedUser.position }}</p>
+          </div>
+          <button
+            class="red-button custom-red-button"
+            (click)="onChatButtonClicked(user.userId)"
+            *ngIf="!isOwnId(user.userId)">
+            <mat-icon>chat</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row row-cols-1 row-cols-md-2 profile-details">
+    <div class="col">
+      <div class="phone-address">
+        <div class="address">
+          <p class="pretty-color-category">Anschrift:</p>
+          <div class="margin-left-small padding-t-05" style="display: flex">
+            <div class="address-content">
+              <p>{{ displayedUser.streetAndNumber }}</p>
+              <p>{{ displayedUser.postalCodeAndCity }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="phone">
+          <p class="pretty-color-category">Telefon:</p>
+          <div class="padding-t-05" style="display: flex">
+            <p class="margin-left-small">{{ displayedUser.phone }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="software-license">
+        <div class="flex-row">
+          <p class="pretty-color-category">Softwarelizenz:</p>
+          <div class="padding-t-05">
+            <p class="margin-left-small">{{ displayedUser.license }}</p>
+          </div>
+        </div>
+        <div class="flex-row">
+          <p class="pretty-color-category">Anzahl der Logins:</p>
+          <div class="padding-t-05">
+            <p class="margin-left-small">{{ displayedUser.amountOfLogins }}</p>
+          </div>
+        </div>
+        <div class="flex-row">
+          <p class="pretty-color-category">Zuletzt eingeloggt:</p>
+          <div class="padding-t-05">
+            <p class="margin-left-small no-margin-bottom">{{ displayedUser.lastLogin }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-10">
+    <div class="courses">
+      <p class="pretty-color-category">Absolvierte Lehrgänge</p>
+      <div class="margin-left-small courses-container">
+        <ul>
+          <li *ngFor="let course of user.certifiedCourse">
+            <div class="courses-edit-list-item">
+              <mat-icon class="text-info" (click)="showPDF(course)">cloud_download</mat-icon>
+              <span class="margin-left-small">{{ course.name }} bei {{ course.acquiredAt }}</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

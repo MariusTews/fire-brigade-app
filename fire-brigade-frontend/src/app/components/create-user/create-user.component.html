@@ -1,0 +1,155 @@
+<div id="create-container">
+  <div class="content-image">
+    <div>
+      <img src="../../../assets/img/logo.png" alt="Logo of the dashboard" id="app-logo" />
+      <h1>Feuerwehr<br />Dashboard</h1>
+    </div>
+    <div class="logo-container">
+      <!-- https://www.flaticon.com/de/kostenloses-icon/feuerwehr_980853?term=feuerwehr&page=1&position=2&origin=tag&related_id=980853 -->
+      <img
+        src="../../../assets/img/fire-brigade-station.png"
+        alt="Logo of the dashboard"
+        id="fire-brigade-station-logo" />
+    </div>
+  </div>
+  <div class="content-form overflow-auto">
+    <div class="content-form-container">
+      <div class="container-fluid">
+        <div class="row row-cols-1 justify-content-center">
+          <div class="col">
+            <h1 class="text-center header-banner">Willkommen</h1>
+            <p class="text-center">Erstelle hier einen neuen Account um Zugriff auf alle Inhalte zu erhalten</p>
+            <button class="grey-button back-button" [routerLink]="['/home']">Zurück</button>
+          </div>
+        </div>
+        <form [formGroup]="formGroup" (ngSubmit)="registerUser()">
+          <div class="row row-cols-1 row-cols-md-2 text-center">
+            <div class="col">
+              <input class="red-input" placeholder="Vorname" formControlName="firstName" />
+            </div>
+            <div class="col">
+              <input class="red-input" placeholder="Nachname" formControlName="lastName" />
+            </div>
+          </div>
+
+          <div class="row row-cols-1 row-cols-md-2 text-center">
+            <div class="col">
+              <input class="red-input" placeholder="Benutzername" formControlName="userName" />
+            </div>
+            <div class="col">
+              <input type="password" class="red-input" placeholder="Passwort" formControlName="userPassword" />
+            </div>
+          </div>
+
+          <div class="row row-cols-1 row-cols-md-2 text-center">
+            <div class="col">
+              <input class="red-input" placeholder="Straße" formControlName="userStreet" />
+            </div>
+            <div class="col">
+              <input class="red-input" placeholder="Hausnummer" formControlName="userHouseNumber" />
+            </div>
+          </div>
+
+          <div class="row row-cols-1 row-cols-md-2 text-center">
+            <div class="col">
+              <input class="red-input" placeholder="Postleitzahl" formControlName="userPostalCode" />
+            </div>
+            <div class="col">
+              <input class="red-input" placeholder="Ort" formControlName="userCity" />
+            </div>
+          </div>
+
+          <div class="row row-cols-1 row-cols-md-2 text-center">
+            <div class="col">
+              <input class="red-input" placeholder="Telefon" formControlName="userPhone" />
+            </div>
+            <div class="col">
+              <button type="button" mat-button [matMenuTriggerFor]="menu1" class="red-dropdown custom-dropdown">
+                <label class="dropdown-label text-black-50"
+                  >{{ displayedUserFireBrigade }}
+                  <span *ngIf="displayedUserFireBrigade == 'Feuerwehr'">(optional)</span></label
+                >
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+              <mat-menu #menu1="matMenu" class="mat-menu">
+                <button
+                  type="button"
+                  mat-menu-item
+                  *ngFor="let fireBrigade of fireBrigades"
+                  (click)="selectFireBrigade(fireBrigade)">
+                  {{ fireBrigade.name }}
+                </button>
+              </mat-menu>
+            </div>
+          </div>
+
+          <div class="row row-cols-1 text-center">
+            <div class="col">
+              <button
+                type="button"
+                mat-button
+                [matMenuTriggerFor]="menu3"
+                class="red-dropdown custom-dropdown long-dropdown">
+                <label class="dropdown-label text-black-50">{{ userPosition }}</label>
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+              <mat-menu #menu3="matMenu" class="mat-menu">
+                <button
+                  type="button"
+                  mat-menu-item
+                  *ngFor="let position of userPositions"
+                  (click)="selectPosition(position)">
+                  {{ position }}
+                </button>
+              </mat-menu>
+            </div>
+          </div>
+          <div class="row row-cols-1">
+            <div class="col header-courses-col">
+              <h2 class="header-courses">Abgeschlossene Lehrgänge:</h2>
+            </div>
+          </div>
+          <div class="row row-cols-1 text-center">
+            <div class="col" *ngFor="let course of userCertifiedCourses">
+              <div class="course-container">
+                <span class="course-name">{{ course.name }}</span>
+                <mat-icon (click)="removeCourse(course)" id="remove-course-button">remove_circle</mat-icon>
+              </div>
+            </div>
+          </div>
+          <div class="row row-cols-1" style="display: flex; justify-content: center">
+            <mat-icon (click)="addCourse()" id="add-course-button">add_circle</mat-icon>
+          </div>
+
+          <div class="row row-cols-1 row-cols-md-2">
+            <div class="col text-center">
+              <label for="files">Lade ein Profilbild hoch (optional)</label>
+              <input type="file" (change)="handleFileInputChange($event)" id="files" accept=".png, .jpg" />
+              <br />
+              <span id="file-upload-text">Keine Datei hochgeladen</span>
+            </div>
+            <div class="col"></div>
+          </div>
+          <div class="row row-cols-1">
+            <div class="col text-center mt-5">
+              <mat-checkbox
+                style="margin-right: 1rem"
+                color="accent"
+                (change)="checkBoxTermsOfRightsChange($event.checked)">
+                Ich akzeptiere die <a routerLink="/termsOfRights/createUser">AGB</a>
+              </mat-checkbox>
+              <button
+                class="grey-button submit-button"
+                [disabled]="formGroup.invalid"
+                type="submit"
+                [matTooltip]="getInvalidFields()"
+                [matTooltipDisabled]="formGroup.valid">
+                Registrieren
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

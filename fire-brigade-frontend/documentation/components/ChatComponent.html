@@ -1,0 +1,2725 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ChatComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/chat/chat.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>This component provides the ability to chat with other users.
+It contains a chat window, which displays messages of the selected chat. By using
+an input field a message can be written and then sent using the send button.
+It also contains a list of chats, from which the current chat can be selected.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-chat</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./chat.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./chat.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#displayedColumns" >displayedColumns</a>
+                            </li>
+                            <li>
+                                <a href="#formGroup" >formGroup</a>
+                            </li>
+                            <li>
+                                <a href="#listEntries" >listEntries</a>
+                            </li>
+                            <li>
+                                <a href="#listSize" >listSize</a>
+                            </li>
+                            <li>
+                                <a href="#messages" >messages</a>
+                            </li>
+                            <li>
+                                <a href="#selectedChatId" >selectedChatId</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addDaySeparators" >addDaySeparators</a>
+                            </li>
+                            <li>
+                                <a href="#addMessage" >addMessage</a>
+                            </li>
+                            <li>
+                                <a href="#addProfilePictures" >addProfilePictures</a>
+                            </li>
+                            <li>
+                                <a href="#colorIcon" >colorIcon</a>
+                            </li>
+                            <li>
+                                <a href="#computeListSize" >computeListSize</a>
+                            </li>
+                            <li>
+                                <a href="#fillList" >fillList</a>
+                            </li>
+                            <li>
+                                <a href="#getChats" >getChats</a>
+                            </li>
+                            <li>
+                                <a href="#getName" >getName</a>
+                            </li>
+                            <li>
+                                <a href="#getSeparatorName" >getSeparatorName</a>
+                            </li>
+                            <li>
+                                <a href="#getTime" >getTime</a>
+                            </li>
+                            <li>
+                                <a href="#isOwnMessage" >isOwnMessage</a>
+                            </li>
+                            <li>
+                                <a href="#isSeparator" >isSeparator</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#removeEmptyItems" >removeEmptyItems</a>
+                            </li>
+                            <li>
+                                <a href="#routeTo" >routeTo</a>
+                            </li>
+                            <li>
+                                <a href="#scrollDown" >scrollDown</a>
+                            </li>
+                            <li>
+                                <a href="#selectChat" >selectChat</a>
+                            </li>
+                            <li>
+                                <a href="#sendMessage" >sendMessage</a>
+                            </li>
+                            <li>
+                                <a href="#setColumns" >setColumns</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(appComponent: <a href="../components/AppComponent.html" target="_self">AppComponent</a>, http: HttpClient, chatService: <a href="../injectables/ChatService.html" target="_self">ChatService</a>, route: ActivatedRoute)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/chat/chat.component.ts:39</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>appComponent</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/AppComponent.html" target="_self" >AppComponent</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Instance of the AppComponent to get access to global functions.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>http</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Http client used to send requests to the backend.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>chatService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ChatService.html" target="_self" >ChatService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service which is used to establish a websocket connection to the backend for synchronized chatting.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>route</td>
+                                                  
+                                                        <td>
+                                                                    <code>ActivatedRoute</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>The current route, which is used to gain access to the chat id route parameter (to directly select a certain chat).</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addDaySeparators"></a>
+                    <span class="name">
+                        <span ><b>addDaySeparators</b></span>
+                        <a href="#addDaySeparators"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addDaySeparators(messages: <a href="../classes/Message.html" target="_self">Message[]</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="368"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:368</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Adds day separators between message blocks which were sent on different dates.
+They are treated as message objects with the message id being an empty string.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>messages</td>
+                                            <td>
+                                                            <code><a href="../classes/Message.html" target="_self" >Message[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The message array in which day separators should be added.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../classes/Message.html" target="_self" >Message[]</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>The same array, but with day separators inserted.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addMessage"></a>
+                    <span class="name">
+                        <span ><b>addMessage</b></span>
+                        <a href="#addMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addMessage(message: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="292"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:292</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Adds a given message to the chat it belongs to.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Message that should be added.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addProfilePictures"></a>
+                    <span class="name">
+                        <span ><b>addProfilePictures</b></span>
+                        <a href="#addProfilePictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addProfilePictures()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="457"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:457</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Adds profile pictures on all the messages sent by other users which have a profile picture.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="colorIcon"></a>
+                    <span class="name">
+                        <span ><b>colorIcon</b></span>
+                        <a href="#colorIcon"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>colorIcon(chatId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="206"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:206</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Colors the icon of the selected chat in the chat list.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>chatId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the chat which is selected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="computeListSize"></a>
+                    <span class="name">
+                        <span ><b>computeListSize</b></span>
+                        <a href="#computeListSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>computeListSize()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="177"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:177</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Computes the amount of items (listSize) that can fit inside the given space
+for the chat list.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fillList"></a>
+                    <span class="name">
+                        <span ><b>fillList</b></span>
+                        <a href="#fillList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>fillList(chats: ChatListItem[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="144"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:144</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Fills the chat list with all the given chat list items. If there are less items
+than would fit in the given space, the remaining space will be filled with empty
+items. If a chat should currently be selected (either because a chat id is given as
+route parameter, or a chat was selected before the screen orientation was changed,
+which will trigger this function too), it will be selected/reselected. Otherwise
+the first chat in the list will be selected.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>chats</td>
+                                            <td>
+                                                        <code>ChatListItem[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getChats"></a>
+                    <span class="name">
+                        <span ><b>getChats</b></span>
+                        <a href="#getChats"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getChats()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="125"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:125</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets all the chats from the backend, in which the user is a member.
+This will be the fire brigade chat and all the private chats. If the user is
+a fire brigade leader (Wehrleiter/in), then the district chat will also be returned.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getName"></a>
+                    <span class="name">
+                        <span ><b>getName</b></span>
+                        <a href="#getName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getName(nameString: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="274"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:274</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Takes a name string which is separated by a semicolon and replaces the semicolon with a space. Used
+to transform the name strings obtained from the backend into a normal readible layout.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">getName(&#39;Max;Mustermann&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>nameString</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>A string which contains the first and last name of a user separated by a semicolon.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>The given string, but the semicolon is replaced with a space.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getSeparatorName"></a>
+                    <span class="name">
+                        <span ><b>getSeparatorName</b></span>
+                        <a href="#getSeparatorName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getSeparatorName(messageDate: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, currentDate: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="445"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:445</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the name of a separator based on the date on which the current message was sent.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>messageDate</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Date on which the message, before which the separator should be added, was sent.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>currentDate</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The current date of today.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Either today (&#39;Heute&#39;), or the messageDate transformed from YYYY-MM-DD to DD.MM.YYYY.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getTime"></a>
+                    <span class="name">
+                        <span ><b>getTime</b></span>
+                        <a href="#getTime"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getTime(createdAt: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="355"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:355</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Transforms a date string as it is stored in the backend into a readible
+time string in the &#39;HH:MM&#39; format.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>createdAt</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Date string to be transformed.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A time string in the &#39;HH:MM&#39; format.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isOwnMessage"></a>
+                    <span class="name">
+                        <span ><b>isOwnMessage</b></span>
+                        <a href="#isOwnMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isOwnMessage(sender: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="249"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:249</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks whether the given user id of the sender is the same as the own user id,
+which is stored in the cookies and can be accessed from the app component. Is used
+to determine whether a message should be displayed as own message or message from
+another user.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>sender</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>User id of the sender of the message.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True if the sender id is the same as the own user id, otherwise False.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isSeparator"></a>
+                    <span class="name">
+                        <span ><b>isSeparator</b></span>
+                        <a href="#isSeparator"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isSeparator(messageId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="262"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:262</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks if the message identified by the given message id is a separator.
+The messages array contains separators, which are message objects, but
+are interpreted as separators between message blocks of different dates
+on which they were sent. They are added by the
+<a href="../components/ChatComponent.html#addDaySeparators">addDaySeparators</a> method.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>messageId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the message, which should be checked.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True if the message is a separator (message id is an empty string), otherwise False.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="61"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:61</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function is called whenever the chat component is loaded. It ensures,
+that the user is logged in and member of a fire brigade. Otherwise the chat function
+can not be used. Furthermore, it initializes everything that is necessary for the chat
+to work.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>If the user is not logged in, the app component will route to the home component (login page). If the user is logged in but not member of a fire brigade, it will route to the &quot;Search Fire Brigade&quot; page.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeEmptyItems"></a>
+                    <span class="name">
+                        <span ><b>removeEmptyItems</b></span>
+                        <a href="#removeEmptyItems"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeEmptyItems(list: ChatListItem[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="333"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:333</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Removes all empty items from a given list of chat list items. Empty items are added
+to fill up remaining space of the list, when there are less real items.
+The empty items need to be removed if the list needs to be reloaded, e.g. when
+the screen orientation is changed.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>list</td>
+                                            <td>
+                                                        <code>ChatListItem[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>List of chat list items, from which all empty items should be removed.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>ChatListItem[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>The given list, but all empty items are removed.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routeTo"></a>
+                    <span class="name">
+                        <span ><b>routeTo</b></span>
+                        <a href="#routeTo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>routeTo(route: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="345"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:345</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calls the routeTo function of the app component to route to the given route.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">routeTo(&#39;overview&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>route</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Route to which the user will be redirected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="scrollDown"></a>
+                    <span class="name">
+                        <span ><b>scrollDown</b></span>
+                        <a href="#scrollDown"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>scrollDown()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="281"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:281</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Scrolls the chat box to the bottom. Used to scroll down the chat whenever a new message is received.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectChat"></a>
+                    <span class="name">
+                        <span ><b>selectChat</b></span>
+                        <a href="#selectChat"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectChat(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, messages: <a href="../classes/Message.html" target="_self">Message[]</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="190"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:190</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Selects the chat which is identified by the given id. Loads the messages
+into the chat box.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The id of the chat to be selected.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>messages</td>
+                                            <td>
+                                                            <code><a href="../classes/Message.html" target="_self" >Message[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The messages corresponding to the selected chat.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sendMessage"></a>
+                    <span class="name">
+                        <span ><b>sendMessage</b></span>
+                        <a href="#sendMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>sendMessage()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="225"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:225</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends the message given in the input field to the backend. First does a post request, to store the message
+in the database. Then, by using the chat service, the message is sent over the websocket connection to
+notify other clients which are listening. Finally, as a own message is not sent back by the websocket,
+the message needs to be added in the chat box using the <a href="../components/ChatComponent.html#addMessage">addMessage</a> method.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setColumns"></a>
+                    <span class="name">
+                        <span ><b>setColumns</b></span>
+                        <a href="#setColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setColumns()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="110"
+                                    class="link-to-prism">src/app/components/chat/chat.component.ts:110</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sets the displayed columns for the chat list.
+If the screen size is too small (but still big enough for the layout
+not to change), the padding column will be removed.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedColumns"></a>
+                    <span class="name">
+                        <span ><b>displayedColumns</b></span>
+                        <a href="#displayedColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;pad&#x27;, &#x27;chat&#x27;, &#x27;icon&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/chat/chat.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formGroup"></a>
+                    <span class="name">
+                        <span ><b>formGroup</b></span>
+                        <a href="#formGroup"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup({
+    message: new FormControl(&#x27;&#x27;, [Validators.required, Validators.maxLength(1000)]), // backend allows max. 1000 characters
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/chat/chat.component.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listEntries"></a>
+                    <span class="name">
+                        <span ><b>listEntries</b></span>
+                        <a href="#listEntries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ChatListItem[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/chat/chat.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listSize"></a>
+                    <span class="name">
+                        <span ><b>listSize</b></span>
+                        <a href="#listSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/components/chat/chat.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="messages"></a>
+                    <span class="name">
+                        <span ><b>messages</b></span>
+                        <a href="#messages"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/Message.html" target="_self" >Message[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/chat/chat.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedChatId"></a>
+                    <span class="name">
+                        <span ><b>selectedChatId</b></span>
+                        <a href="#selectedChatId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/chat/chat.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { FormControl, FormGroup, Validators } from &#x27;@angular/forms&#x27;;
+import { ActivatedRoute } from &#x27;@angular/router&#x27;;
+import { AppComponent } from &#x27;src/app/app.component&#x27;;
+import PostMessageDto from &#x27;src/dto/PostMessageDto&#x27;;
+import { environment } from &#x27;src/environments/environment&#x27;;
+import Message from &#x27;src/model/message&#x27;;
+import { ChatService } from &#x27;src/util/chat.service&#x27;;
+import ChatListItem from &#x27;src/util/chatListItem&#x27;;
+import Constants from &#x27;src/util/constants&#x27;;
+import { Buffer } from &#x27;buffer&#x27;;
+
+/**
+ * @author Marius Tews
+ * This component provides the ability to chat with other users.
+ * It contains a chat window, which displays messages of the selected chat. By using
+ * an input field a message can be written and then sent using the send button.
+ * It also contains a list of chats, from which the current chat can be selected.
+ */
+
+@Component({
+  selector: &#x27;app-chat&#x27;,
+  templateUrl: &#x27;./chat.component.html&#x27;,
+  styleUrls: [&#x27;./chat.component.css&#x27;],
+})
+/**
+ * @module components/chat/ChatComponent
+ */
+export class ChatComponent implements OnInit {
+  listEntries: ChatListItem[] &#x3D; [];
+  displayedColumns: string[] &#x3D; [&#x27;pad&#x27;, &#x27;chat&#x27;, &#x27;icon&#x27;];
+  selectedChatId: string &#x3D; &#x27;&#x27;;
+  messages: Message[] &#x3D; [];
+  listSize: number &#x3D; 1;
+
+  formGroup &#x3D; new FormGroup({
+    message: new FormControl(&#x27;&#x27;, [Validators.required, Validators.maxLength(1000)]), // backend allows max. 1000 characters
+  });
+
+  /**
+   * @param appComponent Instance of the AppComponent to get access to global functions.
+   * @param http Http client used to send requests to the backend.
+   * @param chatService Service which is used to establish a websocket connection to the backend for synchronized chatting.
+   * @param route The current route, which is used to gain access to the chat id route parameter (to directly select a certain chat).
+   */
+  constructor(
+    private appComponent: AppComponent,
+    private http: HttpClient,
+    private chatService: ChatService,
+    private route: ActivatedRoute
+  ) {}
+
+  /**
+   * This function is called whenever the chat component is loaded. It ensures,
+   * that the user is logged in and member of a fire brigade. Otherwise the chat function
+   * can not be used. Furthermore, it initializes everything that is necessary for the chat
+   * to work.
+   * @returns If the user is not logged in, the app component will route to the home component (login page). If the user is logged in but not member of a fire brigade, it will route to the &quot;Search Fire Brigade&quot; page.
+   */
+  ngOnInit() {
+    if (!this.appComponent.authorize()) {
+      return;
+    }
+    if (!this.appComponent.checkFireBrigadeMembership()) {
+      return;
+    }
+
+    // add a dummy item to be able to get the list item height in computeListSize()
+    this.listEntries &#x3D; [new ChatListItem()];
+
+    /**
+     * This listener listens on orientation change of the device. It ensures that
+     * the content of the chat list is displayed without overlapping and that
+     * the list is filled up with a number of empty items, so that all the space is
+     * used, but no more (the list should not be scrollable if there are less real items).
+     * */
+    screen.orientation.addEventListener(&#x27;change&#x27;, (event) &#x3D;&gt; {
+      setTimeout(() &#x3D;&gt; {
+        this.fillList(this.removeEmptyItems(this.listEntries));
+        this.setColumns();
+      });
+    });
+
+    this.route.params.subscribe((params) &#x3D;&gt; {
+      if (params[&#x27;id&#x27;]) {
+        this.selectedChatId &#x3D; params[&#x27;id&#x27;];
+      }
+    });
+
+    this.setColumns();
+
+    this.getChats();
+
+    // websocket connection does not work with the deployed backend on cyclic, therefore only use it if in local environment
+    if (environment.baseurl.includes(&#x27;localhost&#x27;)) {
+      this.chatService.receiveChat().subscribe((message: any) &#x3D;&gt; {
+        this.addMessage(message);
+      });
+    } else {
+      this.chatService.disconnect();
+    }
+  }
+
+  /**
+   * Sets the displayed columns for the chat list.
+   * If the screen size is too small (but still big enough for the layout
+   * not to change), the padding column will be removed.
+   */
+  setColumns() {
+    if (window.innerWidth &lt;&#x3D; 800) {
+      this.displayedColumns &#x3D; [&#x27;pad&#x27;, &#x27;chat&#x27;, &#x27;icon&#x27;];
+    } else if (window.innerWidth &lt;&#x3D; 1000) {
+      this.displayedColumns &#x3D; [&#x27;chat&#x27;, &#x27;icon&#x27;];
+    } else {
+      this.displayedColumns &#x3D; [&#x27;pad&#x27;, &#x27;chat&#x27;, &#x27;icon&#x27;];
+    }
+  }
+
+  /**
+   * Gets all the chats from the backend, in which the user is a member.
+   * This will be the fire brigade chat and all the private chats. If the user is
+   * a fire brigade leader (Wehrleiter/in), then the district chat will also be returned.
+   */
+  getChats() {
+    this.http
+      .get&lt;ChatListItem[]&gt;(
+        environment.baseurl + &#x27;chat/&#x27; + this.appComponent.getFireBrigadeId() + &#x27;/&#x27; + this.appComponent.getUserId()
+      )
+      .subscribe({
+        next: (answer) &#x3D;&gt; this.fillList(answer),
+        error: (error) &#x3D;&gt; console.log(&#x27;Error in get chats&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+      });
+  }
+
+  /**
+   * Fills the chat list with all the given chat list items. If there are less items
+   * than would fit in the given space, the remaining space will be filled with empty
+   * items. If a chat should currently be selected (either because a chat id is given as
+   * route parameter, or a chat was selected before the screen orientation was changed,
+   * which will trigger this function too), it will be selected/reselected. Otherwise
+   * the first chat in the list will be selected.
+   */
+  fillList(chats: ChatListItem[]) {
+    const list: ChatListItem[] &#x3D; [];
+    for (let chat of chats) {
+      list.push(chat);
+    }
+    this.computeListSize();
+    const size: number &#x3D; list.length;
+    if (size &lt; this.listSize) {
+      for (let i &#x3D; 0; i &lt; this.listSize - size; i++) {
+        list.push(new ChatListItem());
+      }
+    }
+    this.listEntries &#x3D; list;
+    setTimeout(() &#x3D;&gt; {
+      if (this.selectedChatId !&#x3D; &#x27;&#x27;) {
+        if (this.messages.length &#x3D;&#x3D;&#x3D; 0) {
+          for (let chat of chats) {
+            if (chat.chatId &#x3D;&#x3D;&#x3D; this.selectedChatId) {
+              this.selectChat(this.selectedChatId, chat.messages);
+              break;
+            }
+          }
+        }
+      } else {
+        this.selectChat(this.listEntries[0].chatId, this.listEntries[0].messages);
+      }
+    });
+  }
+
+  /**
+   * Computes the amount of items (listSize) that can fit inside the given space
+   * for the chat list.
+   */
+  computeListSize() {
+    const height: number &#x3D; Math.floor(document.querySelector(&#x27;#list&#x27;)?.clientHeight!);
+    const headerHeight: number &#x3D; Math.floor(document.querySelector(&#x27;#list-header&#x27;)?.clientHeight!);
+    const itemHeight: number &#x3D; Math.floor(document.getElementsByClassName(&#x27;list-item&#x27;).item(0)?.clientHeight!);
+    this.listSize &#x3D; Math.floor((height - headerHeight) / itemHeight);
+  }
+
+  /**
+   * Selects the chat which is identified by the given id. Loads the messages
+   * into the chat box.
+   * @param id The id of the chat to be selected.
+   * @param messages The messages corresponding to the selected chat.
+   */
+  selectChat(id: string, messages: Message[]) {
+    if (id !&#x3D; undefined) {
+      this.selectedChatId &#x3D; id;
+      this.messages &#x3D; this.addDaySeparators(messages);
+      this.scrollDown();
+      this.colorIcon(id);
+      setTimeout(() &#x3D;&gt; {
+        this.addProfilePictures();
+      });
+    }
+  }
+
+  /**
+   * Colors the icon of the selected chat in the chat list.
+   * @param chatId Id of the chat which is selected.
+   */
+  colorIcon(chatId: string) {
+    for (let chat of this.listEntries) {
+      if (chat.chatId) {
+        const icon &#x3D; document.getElementById(&#x27;icon-&#x27; + chat.chatId)!;
+        if (chat.chatId &#x3D;&#x3D;&#x3D; chatId) {
+          icon.style.color &#x3D; getComputedStyle(document.body).getPropertyValue(&#x27;--primary-color&#x27;);
+        } else {
+          icon.style.color &#x3D; &#x27;black&#x27;;
+        }
+      }
+    }
+  }
+
+  /**
+   * Sends the message given in the input field to the backend. First does a post request, to store the message
+   * in the database. Then, by using the chat service, the message is sent over the websocket connection to
+   * notify other clients which are listening. Finally, as a own message is not sent back by the websocket,
+   * the message needs to be added in the chat box using the [addMessage]{@link ChatComponent#addMessage} method.
+   */
+  sendMessage() {
+    const dto: PostMessageDto &#x3D; {
+      chatId: this.selectedChatId,
+      message: this.formGroup.controls.message.value!,
+      sender: this.appComponent.getUserId(),
+    };
+    this.http.post&lt;any&gt;(environment.baseurl + &#x27;chat/&#x27; + this.selectedChatId + &#x27;/message&#x27;, dto).subscribe({
+      next: (answer) &#x3D;&gt; {
+        this.formGroup.controls.message.setValue(&#x27;&#x27;);
+        this.chatService.sendChat(answer);
+        this.addMessage(answer);
+      },
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in post message&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * Checks whether the given user id of the sender is the same as the own user id,
+   * which is stored in the cookies and can be accessed from the app component. Is used
+   * to determine whether a message should be displayed as own message or message from
+   * another user.
+   * @param sender User id of the sender of the message.
+   * @returns True if the sender id is the same as the own user id, otherwise False.
+   */
+  isOwnMessage(sender: string): boolean {
+    return sender &#x3D;&#x3D;&#x3D; this.appComponent.getUserId();
+  }
+
+  /**
+   * Checks if the message identified by the given message id is a separator.
+   * The messages array contains separators, which are message objects, but
+   * are interpreted as separators between message blocks of different dates
+   * on which they were sent. They are added by the
+   * [addDaySeparators]{@link ChatComponent#addDaySeparators} method.
+   * @param messageId Id of the message, which should be checked.
+   * @returns True if the message is a separator (message id is an empty string), otherwise False.
+   */
+  isSeparator(messageId: string): boolean {
+    return messageId &#x3D;&#x3D;&#x3D; &#x27;&#x27;;
+  }
+
+  /**
+   * Takes a name string which is separated by a semicolon and replaces the semicolon with a space. Used
+   * to transform the name strings obtained from the backend into a normal readible layout.
+   * @param nameString A string which contains the first and last name of a user separated by a semicolon.
+   * @returns The given string, but the semicolon is replaced with a space.
+   * @example
+   * getName(&#x27;Max;Mustermann&#x27;);
+   */
+  getName(nameString: string): string {
+    return nameString.replace(&#x27;;&#x27;, &#x27; &#x27;);
+  }
+
+  /**
+   * Scrolls the chat box to the bottom. Used to scroll down the chat whenever a new message is received.
+   */
+  scrollDown() {
+    setTimeout(() &#x3D;&gt; {
+      const chatWrapper &#x3D; document.getElementById(&#x27;chat-wrapper&#x27;)!;
+      chatWrapper.scrollTop &#x3D; chatWrapper.scrollHeight - chatWrapper.clientHeight;
+    }, 0);
+  }
+
+  /**
+   * Adds a given message to the chat it belongs to.
+   * @param message Message that should be added.
+   */
+  addMessage(message: any) {
+    let foundChat: boolean &#x3D; false;
+    for (let chat of this.listEntries) {
+      if (chat.chatId &#x3D;&#x3D;&#x3D; message.chat.chatId) {
+        chat.messages &#x3D; this.addDaySeparators(chat.messages.concat(message));
+        this.messages &#x3D; chat.messages;
+        if (chat.chatId &#x3D;&#x3D;&#x3D; this.selectedChatId) {
+          this.scrollDown();
+          setTimeout(() &#x3D;&gt; {
+            this.addProfilePictures();
+          });
+        }
+        foundChat &#x3D; true;
+        break;
+      }
+    }
+
+    // If the chat does not exist yet, it needs to be added.
+    // Fire brigade chats have no users field and district chats have users&#x3D;[],
+    // but anyway only private chats might need to be added if not found.
+    if (!foundChat &amp;&amp; message.chat.users) {
+      if (message.chat.users.includes(this.appComponent.getUserId())) {
+        const newChatListItem: ChatListItem &#x3D; {
+          chatId: message.chat.chatId,
+          name: this.getName(message.sender.name),
+          messages: [message],
+        };
+        this.listEntries.push(newChatListItem);
+        this.fillList(this.removeEmptyItems(this.listEntries));
+      }
+    }
+  }
+
+  /**
+   * Removes all empty items from a given list of chat list items. Empty items are added
+   * to fill up remaining space of the list, when there are less real items.
+   * The empty items need to be removed if the list needs to be reloaded, e.g. when
+   * the screen orientation is changed.
+   * @param list List of chat list items, from which all empty items should be removed.
+   * @returns The given list, but all empty items are removed.
+   */
+  removeEmptyItems(list: ChatListItem[]): ChatListItem[] {
+    return list.filter((item) &#x3D;&gt; {
+      return item.chatId ? true : false;
+    });
+  }
+
+  /**
+   * Calls the routeTo function of the app component to route to the given route.
+   * @param route Route to which the user will be redirected.
+   * @example
+   * routeTo(&#x27;overview&#x27;);
+   */
+  routeTo(route: string) {
+    this.appComponent.routeTo(route);
+  }
+
+  /**
+   * Transforms a date string as it is stored in the backend into a readible
+   * time string in the &#x27;HH:MM&#x27; format.
+   * @param createdAt Date string to be transformed.
+   * @returns A time string in the &#x27;HH:MM&#x27; format.
+   */
+  getTime(createdAt: string): string {
+    const date &#x3D; new Date(createdAt);
+    const hours &#x3D; date.getHours() &lt; 10 ? &#x27;0&#x27; + date.getHours() : date.getHours();
+    const minutes &#x3D; date.getMinutes() &lt; 10 ? &#x27;0&#x27; + date.getMinutes() : date.getMinutes();
+    return hours + &#x27;:&#x27; + minutes;
+  }
+
+  /**
+   * Adds day separators between message blocks which were sent on different dates.
+   * They are treated as message objects with the message id being an empty string.
+   * @param messages The message array in which day separators should be added.
+   * @returns The same array, but with day separators inserted.
+   */
+  addDaySeparators(messages: Message[]): Message[] {
+    // remove separators, if there are any
+    messages &#x3D; messages.filter((message) &#x3D;&gt; {
+      if (message.messageId &#x3D;&#x3D;&#x3D; &#x27;&#x27;) {
+        return false;
+      } else {
+        return true;
+      }
+    });
+
+    const currentDate: string &#x3D; this.appComponent.getCurrentDate();
+    let i &#x3D; 0;
+    while (i &lt; messages.length - 1) {
+      const date &#x3D; new Date(messages[i].createdAt);
+      const year &#x3D; date.getFullYear();
+      const month &#x3D; date.getMonth() + 1 &lt; 10 ? &#x27;0&#x27; + (date.getMonth() + 1) : date.getMonth() + 1;
+      const day &#x3D; date.getDate() &lt; 10 ? &#x27;0&#x27; + date.getDate() : date.getDate();
+      const messageDate &#x3D; year + &#x27;-&#x27; + month + &#x27;-&#x27; + day;
+
+      if (i &#x3D;&#x3D;&#x3D; 0) {
+        // add a separator at the beginning (day on which the first message was sent)
+        const separator: Message &#x3D; {
+          messageId: &#x27;&#x27;,
+          createdAt: &#x27;&#x27;,
+          content: this.getSeparatorName(messageDate, currentDate),
+        };
+        messages &#x3D; [separator].concat(messages);
+        i++;
+      } else {
+        const date &#x3D; new Date(messages[i + 1].createdAt);
+        const year &#x3D; date.getFullYear();
+        const month &#x3D; date.getMonth() + 1 &lt; 10 ? &#x27;0&#x27; + (date.getMonth() + 1) : date.getMonth() + 1;
+        const day &#x3D; date.getDate() &lt; 10 ? &#x27;0&#x27; + date.getDate() : date.getDate();
+        const nextMessageDate &#x3D; year + &#x27;-&#x27; + month + &#x27;-&#x27; + day;
+
+        if (messageDate &lt; nextMessageDate) {
+          // add a separator between two messages where the first one was sent on a different (earlier) day than the second one
+          const separator: Message &#x3D; {
+            messageId: &#x27;&#x27;,
+            createdAt: &#x27;&#x27;,
+            content: this.getSeparatorName(nextMessageDate, currentDate),
+          };
+          messages &#x3D; messages
+            .slice(0, i + 1)
+            .concat(separator)
+            .concat(messages.slice(i + 1));
+          i++;
+        }
+        i++;
+      }
+    }
+
+    // border case, as the while loop is not entered if there is only one message in the messages array
+    if (messages.length &#x3D;&#x3D;&#x3D; 1) {
+      const date &#x3D; new Date(messages[0].createdAt);
+      const year &#x3D; date.getFullYear();
+      const month &#x3D; date.getMonth() + 1 &lt; 10 ? &#x27;0&#x27; + (date.getMonth() + 1) : date.getMonth() + 1;
+      const day &#x3D; date.getDate() &lt; 10 ? &#x27;0&#x27; + date.getDate() : date.getDate();
+      const messageDate &#x3D; year + &#x27;-&#x27; + month + &#x27;-&#x27; + day;
+      // add a separator at the beginning (day on which the first message was sent)
+      const separator: Message &#x3D; {
+        messageId: &#x27;&#x27;,
+        createdAt: &#x27;&#x27;,
+        content: this.getSeparatorName(messageDate, currentDate),
+      };
+      messages &#x3D; [separator].concat(messages);
+    }
+
+    return messages;
+  }
+
+  /**
+   * Gets the name of a separator based on the date on which the current message was sent.
+   * @param messageDate Date on which the message, before which the separator should be added, was sent.
+   * @param currentDate The current date of today.
+   * @returns Either today (&#x27;Heute&#x27;), or the messageDate transformed from YYYY-MM-DD to DD.MM.YYYY.
+   */
+  getSeparatorName(messageDate: string, currentDate: string): string {
+    if (messageDate &#x3D;&#x3D;&#x3D; currentDate) {
+      return Constants.TODAY_STRING;
+    } else {
+      let parts &#x3D; messageDate.split(&#x27;-&#x27;);
+      return parts[2] + &#x27;.&#x27; + parts[1] + &#x27;.&#x27; + parts[0];
+    }
+  }
+
+  /**
+   * Adds profile pictures on all the messages sent by other users which have a profile picture.
+   */
+  addProfilePictures() {
+    for (let message of this.messages) {
+      if (!this.isSeparator(message.messageId)) {
+        if (!this.isOwnMessage(message.sender!.userId) &amp;&amp; message.sender!.profilePicture !&#x3D;&#x3D; null) {
+          const buffer &#x3D; Buffer.from(message.sender!.profilePicture);
+          const blob &#x3D; new Blob([buffer], {
+            type: &#x27;image&#x27;,
+          });
+          let url &#x3D; URL.createObjectURL(blob);
+          let img &#x3D; document.getElementById(&#x27;message-&#x27; + message.messageId) as HTMLImageElement;
+          img.src &#x3D; url;
+        }
+      }
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div id&#x3D;&quot;container&quot;&gt;
+  &lt;div id&#x3D;&quot;chat-box&quot;&gt;
+    &lt;div id&#x3D;&quot;chat-window&quot;&gt;
+      &lt;div id&#x3D;&quot;chat-wrapper&quot;&gt;
+        &lt;div class&#x3D;&quot;message&quot; *ngFor&#x3D;&quot;let message of messages&quot;&gt;
+          &lt;div class&#x3D;&quot;separator&quot; *ngIf&#x3D;&quot;isSeparator(message.messageId)&quot;&gt;
+            &lt;span class&#x3D;&quot;separator-content&quot;
+              &gt;&lt;b&gt;{{ message.content }}&lt;/b&gt;&lt;/span
+            &gt;
+          &lt;/div&gt;
+          &lt;div
+            *ngIf&#x3D;&quot;!isSeparator(message.messageId) &amp;&amp; isOwnMessage(message.sender!.userId)&quot;
+            class&#x3D;&quot;own-message-wrapper&quot;&gt;
+            &lt;span class&#x3D;&quot;own-message&quot;&gt;
+              &lt;span class&#x3D;&quot;time-label&quot;&gt; {{ getTime(message.createdAt) }}&lt;/span&gt;
+              &lt;span class&#x3D;&quot;message-content&quot;&gt;{{ message.content }}&lt;/span&gt;&lt;/span
+            &gt;
+          &lt;/div&gt;
+          &lt;div
+            *ngIf&#x3D;&quot;!isSeparator(message.messageId) &amp;&amp; !isOwnMessage(message.sender!.userId)&quot;
+            class&#x3D;&quot;other-message-wrapper&quot;&gt;
+            &lt;span class&#x3D;&quot;other-message&quot;
+              &gt;&lt;span class&#x3D;&quot;time-label&quot;&gt; {{ getTime(message.createdAt) }}&lt;/span&gt;
+              &lt;div class&#x3D;&quot;message-header&quot;&gt;
+                &lt;img
+                  class&#x3D;&quot;profile-picture&quot;
+                  [id]&#x3D;&quot;&#x27;message-&#x27; + message.messageId&quot;
+                  src&#x3D;&quot;../assets/img/profile-picture-placeholder.png&quot;
+                  (click)&#x3D;&quot;routeTo(&#x27;member/&#x27; + message.sender!.userId)&quot; /&gt;&lt;b&gt;{{ getName(message.sender!.name) }}&lt;/b&gt;
+              &lt;/div&gt;
+              &lt;span class&#x3D;&quot;message-content&quot;&gt;{{ message.content }}&lt;/span&gt;&lt;/span
+            &gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;form id&#x3D;&quot;send-area&quot; [formGroup]&#x3D;&quot;formGroup&quot; (ngSubmit)&#x3D;&quot;sendMessage()&quot;&gt;
+      &lt;input id&#x3D;&quot;message-input&quot; class&#x3D;&quot;white-input&quot; placeholder&#x3D;&quot;Nachricht&quot; formControlName&#x3D;&quot;message&quot; /&gt;
+      &lt;button id&#x3D;&quot;send-button&quot; class&#x3D;&quot;red-button&quot; [disabled]&#x3D;&quot;formGroup.invalid || this.selectedChatId &#x3D;&#x3D;&#x3D; &#x27;&#x27;&quot;&gt;
+        Senden
+      &lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+  &lt;div id&#x3D;&quot;list&quot;&gt;
+    &lt;div id&#x3D;&quot;table-wrapper&quot;&gt;
+      &lt;table mat-table [dataSource]&#x3D;&quot;listEntries&quot;&gt;
+        &lt;!-- Pad Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;pad&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;&lt;/th&gt;
+          &lt;td
+            mat-cell
+            *matCellDef&#x3D;&quot;let element&quot;
+            class&#x3D;&quot;pad-list-cell&quot;
+            (click)&#x3D;&quot;selectChat(element.chatId, element.messages)&quot;&gt;&lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Chat Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;chat&quot;&gt;
+          &lt;th
+            mat-header-cell
+            *matHeaderCellDef
+            style&#x3D;&quot;background-color: var(--primary-color); text-align: center; font-size: 1.125rem&quot;&gt;
+            Chats
+          &lt;/th&gt;
+          &lt;td
+            mat-cell
+            *matCellDef&#x3D;&quot;let element&quot;
+            class&#x3D;&quot;chat-list-cell&quot;
+            (click)&#x3D;&quot;selectChat(element.chatId, element.messages)&quot;&gt;
+            &lt;span *ngIf&#x3D;&quot;element.chatId&quot;&gt;{{ element.name }}&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Icon Column --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;icon&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;&lt;/th&gt;
+          &lt;td
+            mat-cell
+            *matCellDef&#x3D;&quot;let element&quot;
+            class&#x3D;&quot;pad-list-cell&quot;
+            (click)&#x3D;&quot;selectChat(element.chatId, element.messages)&quot;&gt;
+            &lt;mat-icon *ngIf&#x3D;&quot;element.chatId&quot; [id]&#x3D;&quot;&#x27;icon-&#x27; + element.chatId&quot;&gt;chat&lt;/mat-icon&gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;tr id&#x3D;&quot;list-header&quot; mat-header-row *matHeaderRowDef&#x3D;&quot;displayedColumns; sticky: true&quot;&gt;&lt;/tr&gt;
+        &lt;tr class&#x3D;&quot;list-item&quot; mat-row *matRowDef&#x3D;&quot;let row; columns: displayedColumns&quot;&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./chat.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">#container {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  grid-template-rows: 80vh;
+  grid-template-areas: &quot;chat list&quot;;
+  gap: 2rem;
+  margin-top: 4rem;
+  margin-inline: 3rem;
+}
+
+#chat-window {
+  grid-area: chat;
+  width: 100%;
+  height: 63.5vh;
+  position: relative;
+  border: 1px solid black;
+  border-radius: 1.3em;
+}
+
+#chat-wrapper {
+  position: absolute;
+  overflow-y: auto;
+  bottom: 0;
+  height: 100%;
+  right: 2rem;
+  left: 2rem;
+  padding-right: 0.5rem;
+}
+
+.own-message-wrapper,
+.other-message-wrapper {
+  width: 100%;
+  display: flex;
+  margin-block: 1rem;
+}
+
+.own-message-wrapper {
+  justify-content: end;
+}
+
+.other-message-wrapper {
+  justify-content: flex-start;
+}
+
+.own-message,
+.other-message {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.5em;
+  min-width: 15%;
+  max-width: 55%;
+  padding: 0.7rem;
+  font-size: 1.125rem;
+  position: relative;
+}
+
+.own-message {
+  background-color: var(--primary-color);
+}
+
+.other-message {
+  background-color: var(--secondary-color);
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  padding-bottom: 0.25rem;
+}
+
+.profile-picture {
+  margin-right: 0.25rem;
+  border-radius: 50%;
+  background-size: cover;
+  object-fit: cover;
+  object-position: top;
+  min-width: 20px;
+  max-width: 20px;
+  min-height: 20px;
+  max-height: 20px;
+  cursor: pointer;
+}
+
+.message-content {
+  word-break: break-word;
+  margin-left: 0.3em;
+  padding-bottom: 0.45rem;
+}
+
+.time-label {
+  position: absolute;
+  right: 0.45em;
+  bottom: 0.05em;
+  font-size: 0.75rem;
+}
+
+.separator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.25em;
+}
+
+.separator-content {
+  background-color: lightgrey;
+  border-radius: 0.5em;
+  padding-inline: 0.5em;
+  padding-block: 0.125em;
+}
+
+#send-area {
+  display: flex;
+  gap: 2rem;
+  height: 10vh;
+}
+
+#message-input {
+  width: 100%;
+  margin-top: 2rem;
+  font-size: 1.125rem;
+  padding: 0.5em;
+}
+
+#send-button {
+  margin-top: 2rem;
+  width: 8rem;
+  font-size: 1.125rem;
+}
+
+#list {
+  grid-area: list;
+  width: 100%;
+  height: 90%;
+  position: relative;
+  border: 1px solid grey;
+}
+
+#table-wrapper {
+  overflow-y: auto;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-color: white;
+}
+
+.chat-list-cell {
+  width: 40%;
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.pad-list-cell {
+  width: 30%;
+}
+
+@media (max-width: 800px) {
+  #container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 35vh 45vh;
+    grid-template-areas:
+      &quot;list&quot;
+      &quot;chat&quot;;
+    gap: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  #chat-window {
+    height: auto;
+    min-height: 35vh;
+  }
+
+  .own-message,
+  .other-message {
+    max-width: 90%;
+  }
+
+  #send-button,
+  #message-input {
+    margin-top: 1rem;
+  }
+
+  #list {
+    height: 100%;
+  }
+}
+
+@media (max-height: 700px) {
+  #container {
+    margin-top: 1rem;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div id="container">  <div id="chat-box">    <div id="chat-window">      <div id="chat-wrapper">        <div class="message" *ngFor="let message of messages">          <div class="separator" *ngIf="isSeparator(message.messageId)">            <span class="separator-content"              ><b>{{ message.content }}</b></span            >          </div>          <div            *ngIf="!isSeparator(message.messageId) && isOwnMessage(message.sender!.userId)"            class="own-message-wrapper">            <span class="own-message">              <span class="time-label"> {{ getTime(message.createdAt) }}</span>              <span class="message-content">{{ message.content }}</span></span            >          </div>          <div            *ngIf="!isSeparator(message.messageId) && !isOwnMessage(message.sender!.userId)"            class="other-message-wrapper">            <span class="other-message"              ><span class="time-label"> {{ getTime(message.createdAt) }}</span>              <div class="message-header">                <img                  class="profile-picture"                  [id]="\'message-\' + message.messageId"                  src="../assets/img/profile-picture-placeholder.png"                  (click)="routeTo(\'member/\' + message.sender!.userId)" /><b>{{ getName(message.sender!.name) }}</b>              </div>              <span class="message-content">{{ message.content }}</span></span            >          </div>        </div>      </div>    </div>    <form id="send-area" [formGroup]="formGroup" (ngSubmit)="sendMessage()">      <input id="message-input" class="white-input" placeholder="Nachricht" formControlName="message" />      <button id="send-button" class="red-button" [disabled]="formGroup.invalid || this.selectedChatId === \'\'">        Senden      </button>    </form>  </div>  <div id="list">    <div id="table-wrapper">      <table mat-table [dataSource]="listEntries">        <!-- Pad Column -->        <ng-container matColumnDef="pad">          <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)"></th>          <td            mat-cell            *matCellDef="let element"            class="pad-list-cell"            (click)="selectChat(element.chatId, element.messages)"></td>        </ng-container>        <!-- Chat Column -->        <ng-container matColumnDef="chat">          <th            mat-header-cell            *matHeaderCellDef            style="background-color: var(--primary-color); text-align: center; font-size: 1.125rem">            Chats          </th>          <td            mat-cell            *matCellDef="let element"            class="chat-list-cell"            (click)="selectChat(element.chatId, element.messages)">            <span *ngIf="element.chatId">{{ element.name }}</span>          </td>        </ng-container>        <!-- Icon Column -->        <ng-container matColumnDef="icon">          <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)"></th>          <td            mat-cell            *matCellDef="let element"            class="pad-list-cell"            (click)="selectChat(element.chatId, element.messages)">            <mat-icon *ngIf="element.chatId" [id]="\'icon-\' + element.chatId">chat</mat-icon>          </td>        </ng-container>        <tr id="list-header" mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>        <tr class="list-item" mat-row *matRowDef="let row; columns: displayedColumns"></tr>      </table>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ChatComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ChatComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

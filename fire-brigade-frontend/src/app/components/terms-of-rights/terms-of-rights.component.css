@@ -1,0 +1,13 @@
+.agb-container {
+  margin: 2rem;
+}
+
+.data-protection-declaration {
+  margin-top: 2rem;
+}
+
+.back-button {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}

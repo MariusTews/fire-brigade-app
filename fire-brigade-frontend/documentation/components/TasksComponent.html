@@ -1,0 +1,1575 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  TasksComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/tasks/tasks.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Displays the tasks of the user in the overview page.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-tasks</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./tasks.component.scss</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./tasks.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#blackBoardListEntries" >blackBoardListEntries</a>
+                            </li>
+                            <li>
+                                <a href="#calendarListEntries" >calendarListEntries</a>
+                            </li>
+                            <li>
+                                <a href="#displayedBlackBoardColumns" >displayedBlackBoardColumns</a>
+                            </li>
+                            <li>
+                                <a href="#entries" >entries</a>
+                            </li>
+                            <li>
+                                <a href="#formGroup2" >formGroup2</a>
+                            </li>
+                            <li>
+                                <a href="#listSize" >listSize</a>
+                            </li>
+                            <li>
+                                <a href="#users" >users</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#computeListSize" >computeListSize</a>
+                            </li>
+                            <li>
+                                <a href="#fillEntryList" >fillEntryList</a>
+                            </li>
+                            <li>
+                                <a href="#getEntries" >getEntries</a>
+                            </li>
+                            <li>
+                                <a href="#getName" >getName</a>
+                            </li>
+                            <li>
+                                <a href="#getUsers" >getUsers</a>
+                            </li>
+                            <li>
+                                <a href="#isAssigned" >isAssigned</a>
+                            </li>
+                            <li>
+                                <a href="#isAssignedToUser" >isAssignedToUser</a>
+                            </li>
+                            <li>
+                                <a href="#isLeader" >isLeader</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#postFinishEntry" >postFinishEntry</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(appComponent: <a href="../components/AppComponent.html" target="_self">AppComponent</a>, httpClient: HttpClient)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/tasks/tasks.component.ts:25</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>appComponent</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/AppComponent.html" target="_self" >AppComponent</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>instance of the AppComponent to get access to global functions</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>httpClient</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>HttpClient to send requests to the backend</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="computeListSize"></a>
+                    <span class="name">
+                        <span ><b>computeListSize</b></span>
+                        <a href="#computeListSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>computeListSize()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="176"
+                                    class="link-to-prism">src/app/components/tasks/tasks.component.ts:176</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function computes the right list size for the black board entries list, to ensure that the list always fills the screen.
+Datails //TODO @Marius</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fillEntryList"></a>
+                    <span class="name">
+                        <span ><b>fillEntryList</b></span>
+                        <a href="#fillEntryList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>fillEntryList(answer: BlackBoardEntry[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="154"
+                                    class="link-to-prism">src/app/components/tasks/tasks.component.ts:154</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function fills the list blackBoardListEntries with the elementes of the answer. It also computes the list size to ensure
+that there are enough empty items in the list to alawys fill the screen. After the filling logic, the blackBoardListEntries contains
+all black board entries of the current fire brigade, which are assigned to the current user.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>answer</td>
+                                            <td>
+                                                        <code>BlackBoardEntry[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>list of black board entries to fill the list with (result of getEntries())</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getEntries"></a>
+                    <span class="name">
+                        <span ><b>getEntries</b></span>
+                        <a href="#getEntries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getEntries()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">src/app/components/tasks/tasks.component.ts:137</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function makes a http get request to the backend and loads all black board entries of the
+current fire brigade. The result will be passed to the fillEntryList function.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getName"></a>
+                    <span class="name">
+                        <span ><b>getName</b></span>
+                        <a href="#getName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getName(nameString: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="128"
+                                    class="link-to-prism">src/app/components/tasks/tasks.component.ts:128</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><b>Example :</b><div><pre class="line-numbers"><code class="language-html"></code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>nameString</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>name to replace the &#39;;&#39; with a space</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>the name of the user without the &#39;;&#39;</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getUsers"></a>
+                    <span class="name">
+                        <span ><b>getUsers</b></span>
+                        <a href="#getUsers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getUsers()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="79"
+                                    class="link-to-prism">src/app/components/tasks/tasks.component.ts:79</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function makes an http get request to the backend and loads all users which are
+in the same fire brigade as the user.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isAssigned"></a>
+                    <span class="name">
+                        <span ><b>isAssigned</b></span>
+                        <a href="#isAssigned"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isAssigned(entry: <a href="../classes/BlackBoardEntry.html" target="_self">BlackBoardEntry</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="97"
+                                    class="link-to-prism">src/app/components/tasks/tasks.component.ts:97</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>entry</td>
+                                            <td>
+                                                            <code><a href="../classes/BlackBoardEntry.html" target="_self" >BlackBoardEntry</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>entry to check if assigned to a user or not</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>true if the entry is assigned to a user, false otherwise</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isAssignedToUser"></a>
+                    <span class="name">
+                        <span ><b>isAssignedToUser</b></span>
+                        <a href="#isAssignedToUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isAssignedToUser(entry: <a href="../classes/BlackBoardEntry.html" target="_self">BlackBoardEntry</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="106"
+                                    class="link-to-prism">src/app/components/tasks/tasks.component.ts:106</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>entry</td>
+                                            <td>
+                                                            <code><a href="../classes/BlackBoardEntry.html" target="_self" >BlackBoardEntry</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>entry to check if assigned to the current user or not</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>true if the entry is assigned to the current user, false otherwise</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLeader"></a>
+                    <span class="name">
+                        <span ><b>isLeader</b></span>
+                        <a href="#isLeader"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isLeader()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/components/tasks/tasks.component.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>true if the current user is a leader, false otherwise</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="57"
+                                    class="link-to-prism">src/app/components/tasks/tasks.component.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function will be called when the component is initialized.
+It set a screen orientation listener to update the list size if the screen orientation changes.
+This ensures that the list always contains the right amount of empty items. It also loads
+all black board entries and loads all users if the user is a leader.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="postFinishEntry"></a>
+                    <span class="name">
+                        <span ><b>postFinishEntry</b></span>
+                        <a href="#postFinishEntry"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>postFinishEntry(entryId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="191"
+                                    class="link-to-prism">src/app/components/tasks/tasks.component.ts:191</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function will be called when the user clicks on the finish button of an entry. It makes a http post request to the backend
+to set the entry as finished. After the request is complete, the getEntries function will be called to update the list.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>entryId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>id of the entry which the current user completed</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="blackBoardListEntries"></a>
+                    <span class="name">
+                        <span ><b>blackBoardListEntries</b></span>
+                        <a href="#blackBoardListEntries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>BlackBoardEntry[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/tasks/tasks.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="calendarListEntries"></a>
+                    <span class="name">
+                        <span ><b>calendarListEntries</b></span>
+                        <a href="#calendarListEntries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/Appointment.html" target="_self" >Appointment[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/tasks/tasks.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedBlackBoardColumns"></a>
+                    <span class="name">
+                        <span ><b>displayedBlackBoardColumns</b></span>
+                        <a href="#displayedBlackBoardColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;assignment&#x27;, &#x27;title&#x27;, &#x27;finish&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/components/tasks/tasks.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="entries"></a>
+                    <span class="name">
+                        <span ><b>entries</b></span>
+                        <a href="#entries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>BlackBoardEntry[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/tasks/tasks.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formGroup2"></a>
+                    <span class="name">
+                        <span ><b>formGroup2</b></span>
+                        <a href="#formGroup2"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup({
+    description: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    date: new FormControl(&#x27;&#x27;, [Validators.required]),
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/tasks/tasks.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listSize"></a>
+                    <span class="name">
+                        <span ><b>listSize</b></span>
+                        <a href="#listSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/tasks/tasks.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="users"></a>
+                    <span class="name">
+                        <span ><b>users</b></span>
+                        <a href="#users"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/User.html" target="_self" >User[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/tasks/tasks.component.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { AppComponent } from &#x27;src/app/app.component&#x27;;
+import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import BlackBoardEntry from &#x27;src/model/blackBoardEntry&#x27;;
+import User from &#x27;src/model/user&#x27;;
+import Constants from &#x27;src/util/constants&#x27;;
+import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { environment } from &#x27;src/environments/environment&#x27;;
+import Appointment from &#x27;src/model/appointment&#x27;;
+import { FormControl, FormGroup, Validators } from &#x27;@angular/forms&#x27;;
+
+/**
+ * @author Jannis Umbach (logic mainly taken out of BlackBoardAndCalendarComponent (Marius Tews))
+ * @description
+ * Displays the tasks of the user in the overview page.
+ */
+
+@Component({
+  selector: &#x27;app-tasks&#x27;,
+  templateUrl: &#x27;./tasks.component.html&#x27;,
+  styleUrls: [&#x27;./tasks.component.scss&#x27;],
+})
+/**
+ * @module components/tasks/TasksComponent
+ */
+export class TasksComponent implements OnInit {
+  /**
+   *
+   * @param appComponent instance of the AppComponent to get access to global functions
+   * @param httpClient HttpClient to send requests to the backend
+   */
+  constructor(private appComponent: AppComponent, private httpClient: HttpClient) {}
+
+  blackBoardListEntries: BlackBoardEntry[] &#x3D; [];
+  entries: BlackBoardEntry[] &#x3D; [];
+  displayedBlackBoardColumns: string[] &#x3D; [&#x27;assignment&#x27;, &#x27;title&#x27;, &#x27;finish&#x27;];
+  listSize: number &#x3D; 1;
+  users: User[] &#x3D; [];
+
+  calendarListEntries: Appointment[] &#x3D; [];
+
+  formGroup2 &#x3D; new FormGroup({
+    description: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9 äöüÄÖÜß-]*&#x27;),
+    ]),
+    date: new FormControl(&#x27;&#x27;, [Validators.required]),
+  });
+
+  /**
+   * @description
+   * This function will be called when the component is initialized.
+   * It set a screen orientation listener to update the list size if the screen orientation changes.
+   * This ensures that the list always contains the right amount of empty items. It also loads
+   * all black board entries and loads all users if the user is a leader.
+   */
+  ngOnInit(): void {
+    this.blackBoardListEntries.push(new BlackBoardEntry());
+    screen.orientation.addEventListener(&#x27;change&#x27;, (event) &#x3D;&gt; {
+      setTimeout(() &#x3D;&gt; {
+        this.fillEntryList(this.entries);
+      });
+    });
+
+    this.getEntries();
+
+    setTimeout(() &#x3D;&gt; {
+      if (this.isLeader()) {
+        this.getUsers();
+      }
+    }, 500);
+  }
+
+  /**
+   * @description
+   * This function makes an http get request to the backend and loads all users which are
+   * in the same fire brigade as the user.
+   */
+  getUsers() {
+    this.httpClient
+      .get&lt;User[]&gt;(environment.baseurl + &#x27;fire-brigade/&#x27; + this.appComponent.getFireBrigadeId() + &#x27;/members&#x27;)
+      .subscribe({
+        next: (answer) &#x3D;&gt; {
+          this.users &#x3D; answer;
+        },
+        error: (error) &#x3D;&gt; {
+          console.log(&#x27;Error in get users&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;);
+        },
+      });
+  }
+
+  /**
+   *
+   * @param {BlackBoardEntry} entry entry to check if assigned to a user or not
+   * @returns true if the entry is assigned to a user, false otherwise
+   */
+  isAssigned(entry: BlackBoardEntry): boolean {
+    return entry.assignedTo !&#x3D; null;
+  }
+
+  /**
+   *
+   * @param {BlackBoardEntry} entry entry to check if assigned to the current user or not
+   * @returns true if the entry is assigned to the current user, false otherwise
+   */
+  isAssignedToUser(entry: BlackBoardEntry): boolean {
+    if (this.isAssigned(entry)) {
+      return entry.assignedTo.userId &#x3D;&#x3D;&#x3D; this.appComponent.getUserId();
+    } else {
+      return false;
+    }
+  }
+
+  /**
+   *
+   * @returns true if the current user is a leader, false otherwise
+   */
+  isLeader(): boolean {
+    return this.appComponent.getUserPosition() &#x3D;&#x3D;&#x3D; Constants.LEADER_RANK;
+  }
+
+  /**
+   *
+   * @param nameString name to replace the &#x27;;&#x27; with a space
+   * @returns the name of the user without the &#x27;;&#x27;
+   * @example &#x27;Max;Mustermann&#x27; -&gt; &#x27;Max Mustermann&#x27;
+   */
+  getName(nameString: string): string {
+    return nameString.replace(&#x27;;&#x27;, &#x27; &#x27;);
+  }
+
+  /**
+   * @description
+   * This function makes a http get request to the backend and loads all black board entries of the
+   * current fire brigade. The result will be passed to the fillEntryList function.
+   */
+  getEntries() {
+    this.httpClient
+      .get&lt;BlackBoardEntry[]&gt;(environment.baseurl + &#x27;black-board/&#x27; + this.appComponent.getFireBrigadeId())
+      .subscribe({
+        next: (answer) &#x3D;&gt; this.fillEntryList(answer),
+        error: (error) &#x3D;&gt; console.log(&#x27;Error in get entries&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+      });
+  }
+
+  /**
+   *
+   * @param {BlackBoardEntry} answer list of black board entries to fill the list with (result of getEntries())
+   * @description
+   * This function fills the list blackBoardListEntries with the elementes of the answer. It also computes the list size to ensure
+   * that there are enough empty items in the list to alawys fill the screen. After the filling logic, the blackBoardListEntries contains
+   * all black board entries of the current fire brigade, which are assigned to the current user.
+   */
+  fillEntryList(answer: BlackBoardEntry[]) {
+    this.entries &#x3D; answer;
+
+    const list: BlackBoardEntry[] &#x3D; [];
+    for (let entry of answer) {
+      entry.assignedTo?.userId &#x3D;&#x3D;&#x3D; this.appComponent.getUserId() &amp;&amp; list.push(entry);
+    }
+    this.computeListSize();
+    const size: number &#x3D; list.length;
+    if (size &lt; this.listSize) {
+      for (let i &#x3D; 0; i &lt; this.listSize - size; i++) {
+        list.push(new BlackBoardEntry());
+      }
+    }
+    this.blackBoardListEntries &#x3D; list;
+  }
+
+  /**
+   * @description
+   * This function computes the right list size for the black board entries list, to ensure that the list always fills the screen.
+   * Datails //TODO @Marius
+   */
+  computeListSize() {
+    const height: number &#x3D; Math.floor(document.getElementsByClassName(&#x27;table-wrapper-task&#x27;).item(0)?.clientHeight!);
+    const headerHeight: number &#x3D; Math.floor(document.getElementsByClassName(&#x27;list-header-task&#x27;).item(0)?.clientHeight!);
+    let itemHeight: number &#x3D; Math.floor(document.getElementsByClassName(&#x27;list-item-task&#x27;).item(0)?.clientHeight!);
+    // itemHeight &#x3D; 52;
+    this.listSize &#x3D; Math.floor((height - headerHeight) / itemHeight);
+  }
+
+  /**
+   *
+   * @param entryId id of the entry which the current user completed
+   * @description
+   * This function will be called when the user clicks on the finish button of an entry. It makes a http post request to the backend
+   * to set the entry as finished. After the request is complete, the getEntries function will be called to update the list.
+   */
+  postFinishEntry(entryId: string) {
+    this.httpClient.post(environment.baseurl + &#x27;black-board/finish/&#x27; + entryId, {}).subscribe({
+      complete: () &#x3D;&gt; this.getEntries(),
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in post finish entry&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div id&#x3D;&quot;black-board&quot;&gt;
+  &lt;div class&#x3D;&quot;header&quot;&gt;
+    &lt;h2&gt;Meine Tasks&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;table-wrapper-task&quot;&gt;
+    &lt;table mat-table [dataSource]&#x3D;&quot;blackBoardListEntries&quot;&gt;
+      &lt;!-- Assignment Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;assignment&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef class&#x3D;&quot;header-list-cell&quot; style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;
+          Zuweisung
+        &lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;pad-list-cell&quot;&gt;
+          &lt;div *ngIf&#x3D;&quot;element.entryId&quot;&gt;
+            &lt;span *ngIf&#x3D;&quot;isAssigned(element)&quot;&gt;{{ getName(element.assignedTo.name) }}&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;!-- Title Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;title&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef class&#x3D;&quot;header-list-cell&quot; style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;
+          Zu erledigen
+        &lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;title-list-cell&quot;&gt;
+          &lt;span *ngIf&#x3D;&quot;element.entryId&quot;
+            &gt;&lt;span *ngIf&#x3D;&quot;element.finished&quot; style&#x3D;&quot;text-decoration: line-through&quot;&gt;{{ element.title }}&lt;/span
+            &gt;&lt;span *ngIf&#x3D;&quot;!element.finished&quot;&gt;{{ element.title }}&lt;/span&gt;&lt;/span
+          &gt;
+        &lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;!-- Finish Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;finish&quot;&gt;
+        &lt;th
+          mat-header-cell
+          *matHeaderCellDef
+          class&#x3D;&quot;header-list-cell&quot;
+          style&#x3D;&quot;background-color: var(--primary-color)&quot;&gt;&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot; class&#x3D;&quot;pad-list-cell&quot;&gt;
+          &lt;mat-icon
+            *ngIf&#x3D;&quot;element.entryId &amp;&amp; !element.finished &amp;&amp; isAssignedToUser(element)&quot;
+            (click)&#x3D;&quot;postFinishEntry(element.entryId)&quot;
+            &gt;done&lt;/mat-icon
+          &gt;
+        &lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;tr mat-header-row class&#x3D;&quot;list-header-task&quot; *matHeaderRowDef&#x3D;&quot;displayedBlackBoardColumns; sticky: true&quot;&gt;&lt;/tr&gt;
+      &lt;tr mat-row class&#x3D;&quot;list-item-task&quot; *matRowDef&#x3D;&quot;let row; columns: displayedBlackBoardColumns&quot;&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./tasks.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.header {
+  background-color: var(--tertiary-color);
+  margin: 0.7rem 0;
+  border-radius: 9px;
+  padding: 0.3rem 0;
+  height: 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h2 {
+  margin: 0;
+}
+
+.custom-grey-button {
+  width: fit-content;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  margin-left: 1rem;
+}
+
+#black-board {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+.table-wrapper-task {
+  overflow-y: auto;
+  height: 85%;
+  width: 100%;
+  border: 2px solid grey;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div id="black-board">  <div class="header">    <h2>Meine Tasks</h2>  </div>  <div class="table-wrapper-task">    <table mat-table [dataSource]="blackBoardListEntries">      <!-- Assignment Column -->      <ng-container matColumnDef="assignment">        <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">          Zuweisung        </th>        <td mat-cell *matCellDef="let element" class="pad-list-cell">          <div *ngIf="element.entryId">            <span *ngIf="isAssigned(element)">{{ getName(element.assignedTo.name) }}</span>          </div>        </td>      </ng-container>      <!-- Title Column -->      <ng-container matColumnDef="title">        <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">          Zu erledigen        </th>        <td mat-cell *matCellDef="let element" class="title-list-cell">          <span *ngIf="element.entryId"            ><span *ngIf="element.finished" style="text-decoration: line-through">{{ element.title }}</span            ><span *ngIf="!element.finished">{{ element.title }}</span></span          >        </td>      </ng-container>      <!-- Finish Column -->      <ng-container matColumnDef="finish">        <th          mat-header-cell          *matHeaderCellDef          class="header-list-cell"          style="background-color: var(--primary-color)"></th>        <td mat-cell *matCellDef="let element" class="pad-list-cell">          <mat-icon            *ngIf="element.entryId && !element.finished && isAssignedToUser(element)"            (click)="postFinishEntry(element.entryId)"            >done</mat-icon          >        </td>      </ng-container>      <tr mat-header-row class="list-header-task" *matHeaderRowDef="displayedBlackBoardColumns; sticky: true"></tr>      <tr mat-row class="list-item-task" *matRowDef="let row; columns: displayedBlackBoardColumns"></tr>    </table>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'TasksComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'TasksComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

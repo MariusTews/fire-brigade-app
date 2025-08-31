@@ -1,0 +1,123 @@
+<div class="navbar-container" [class.is-mobile]="mobileQuery.matches">
+  <mat-toolbar class="nav-toolbar" *ngIf="showNavBar">
+    <button mat-icon-button (click)="snav.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <img src="../../../assets/img/logo.png" alt="Logo of the dashboard" width="35.34" height="35.34" />
+    <h1>Feuerwehr<br />Dashboard</h1>
+    <div class="nav-toolbar-content">
+      <div>
+        <span>Willkommen zurück {{ username }}</span>
+      </div>
+      <div>
+        <span class="lh-sm">
+          {{ fireBrigadeName }}<br />
+          <span class="text-black-50">{{ currentDate }}</span>
+        </span>
+
+        <div style="display: flex; flex-direction: row; align-items: center">
+          <img
+            id="profilePicture"
+            src="../assets/img/profile-picture-placeholder.png"
+            alt="profile picture"
+            width="40"
+            height="40" />
+          <span class="lh-sm">
+            {{ username }}<br />
+            <span class="text-black-50">{{ userPosition }}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </mat-toolbar>
+
+  <mat-sidenav-container class="sidenav-container" [style.marginTop.px]="mobileQuery.matches && showNavBar ? 56 : 0">
+    <mat-sidenav
+      #snav
+      [mode]="mobileQuery.matches ? 'over' : 'side'"
+      [fixedInViewport]="mobileQuery.matches"
+      fixedTopGap="56"
+      class="sidenav">
+      <mat-nav-list class="navbar-items">
+        <div class="navbar-items-flexbox">
+          <div>
+            <a mat-list-item (click)="routeTo('/overview')">
+              <div class="navbar-item">
+                <mat-icon class="color-white" id="overview-icon">home</mat-icon>
+                <span class="color-white" id="overview-text">Overview</span>
+              </div>
+            </a>
+
+            <a mat-list-item (click)="routeTo('/memberOverview')">
+              <div class="navbar-item">
+                <mat-icon class="color-white" id="memberOverview-icon">group_work</mat-icon>
+                <span class="color-white" id="memberOverview-text">Mitglieder</span>
+              </div>
+            </a>
+
+            <a mat-list-item (click)="routeTo('/vehicles')">
+              <div class="navbar-item">
+                <mat-icon class="color-white" id="vehicles-icon">rocket_launch</mat-icon>
+                <span class="color-white" id="vehicles-text">Fahrzeuge</span>
+              </div>
+            </a>
+
+            <a mat-list-item (click)="routeTo('/chat')">
+              <div class="navbar-item">
+                <mat-icon class="color-white" id="chat-icon">chat</mat-icon>
+                <span class="color-white" id="chat-text">Chat</span>
+              </div>
+            </a>
+
+            <a mat-list-item (click)="routeTo('/gallery')">
+              <div class="navbar-item">
+                <mat-icon class="color-white" id="gallery-icon">insert_photo</mat-icon>
+                <span class="color-white" id="gallery-text">Galerie</span>
+              </div>
+            </a>
+
+            <a mat-list-item (click)="routeTo('/blackBoardAndCalendar')">
+              <div class="navbar-item">
+                <mat-icon class="color-white" id="blackBoardAndCalendar-icon">event</mat-icon>
+                <span class="color-white" id="blackBoardAndCalendar-text">Schwarzes Brett/Termine</span>
+              </div>
+            </a>
+
+            <a mat-list-item (click)="routeTo('/searchFireBrigade')">
+              <div class="navbar-item">
+                <mat-icon class="color-white" id="searchFireBrigade-icon">search</mat-icon>
+                <span class="color-white" id="searchFireBrigade-text">Feuerwehrsuche</span>
+              </div>
+            </a>
+
+            <a mat-list-item (click)="routeTo('/workTime')">
+              <div class="navbar-item">
+                <mat-icon class="color-white" id="workTime-icon">access_time</mat-icon>
+                <span class="color-white" id="workTime-text">Arbeitszeit</span>
+              </div>
+            </a>
+          </div>
+          <div>
+            <a mat-list-item (click)="routeTo('/editUser')">
+              <div class="navbar-item">
+                <mat-icon class="color-white" id="editUser-icon">settings</mat-icon>
+                <span class="color-white" id="editUser-text">Einstellungen</span>
+              </div>
+            </a>
+
+            <a mat-list-item (click)="logout()" (click)="removeNavBar(); snav.close()">
+              <div class="navbar-item">
+                <mat-icon class="color-white">logout</mat-icon>
+                <span class="color-white">Logout</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content (click)="snav.close()">
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

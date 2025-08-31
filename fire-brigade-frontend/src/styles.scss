@@ -1,0 +1,336 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Importing Bootstrap SCSS file. */
+@import "bootstrap/scss/bootstrap";
+
+/* Importing Angular Material theme */
+@import "../node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css";
+
+/* Custom styles */
+
+/*========= GENERAL =========*/
+
+:root {
+  --primary-fontstyle: Roboto;
+  --secondary-fontstyle: "Helvetica Neue";
+  --tertiary-fontstyle: Arial;
+  --fallback-fontstyle: sans-serif;
+  --primary-color: #f99b7d;
+  --secondary-color: #8bacaa;
+  --tertiary-color: #b04759;
+  --border-radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  font-family: var(
+    --secondary-fontstyle,
+    --tertiary-fontstyle,
+    --fallback-fontstyle
+  );
+}
+
+.color-white {
+  color: #fff;
+}
+
+.background-red {
+  background-color: var(--primary-color);
+}
+
+.background-grey {
+  background-color: grey;
+}
+
+.color-dark-red {
+  color: var(--tertiary-color);
+}
+
+/* =========== NAVBAR ========== */
+
+.navbar-container {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.mat-toolbar {
+  background-color: white;
+}
+
+.sidenav {
+  background-color: var(--secondary-color);
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 3rem;
+  border-radius: 0 20px 20px 0;
+}
+
+.is-mobile .nav-toolbar {
+  position: fixed;
+  /* Make sure the toolbar will stay on top of the content as it scrolls past. */
+  z-index: 2;
+  background-color: #fff;
+}
+
+.nav-toolbar {
+  font-size: 1rem;
+}
+
+.nav-toolbar > img {
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+}
+
+.nav-toolbar h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  line-height: 85%;
+}
+
+.nav-toolbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.nav-toolbar-content > div:first-of-type {
+  margin-left: 5.5rem;
+}
+
+.nav-toolbar-content > div:last-of-type {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.nav-toolbar-content > div:last-of-type > span {
+  margin-right: 7rem;
+}
+
+#nav-toolbar-usericon {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+  margin-right: 0.5rem;
+}
+
+.navbar-items {
+  height: 100%;
+}
+
+.navbar-item {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-item > span {
+  padding-left: 0.5rem;
+}
+
+.navbar-items a {
+  font-size: 1.2rem;
+  color: white;
+}
+
+.navbar-items > a:nth-of-type(7) {
+  margin-bottom: 17rem;
+}
+
+.navbar-items-flexbox {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.navbar-items-flexbox > div:first-child {
+  margin-bottom: 5rem;
+}
+
+.sidenav-container {
+  /* When the sidenav is not fixed, stretch the sidenav container to fill the available space. This
+     causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
+  flex: 1;
+}
+
+.is-mobile .sidenav-container {
+  /* When the sidenav is fixed, don't constrain the height of the sidenav container. This allows the
+     `<body>` to be our scrolling element for mobile layouts. */
+  flex: 1;
+}
+
+.userInformation {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.mobileUserInformation {
+  display: none;
+}
+
+.active-page {
+  color: var(--tertiary-color);
+}
+
+#profilePicture {
+  margin-right: 1rem;
+  border-radius: 50%;
+  background-size: cover;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media only screen and (max-width: 1000px) {
+  .sidenav {
+    padding-top: 1rem;
+  }
+
+  .mobileUserInformation {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 2rem;
+    color: #fff;
+    padding: 0 1rem 12px 1rem;
+    border-bottom: 1px solid #fff;
+  }
+
+  .nav-toolbar-content {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 1100px) {
+  .nav-toolbar-content > div:last-of-type > span {
+    margin-right: 3.5rem;
+  }
+}
+
+/* ========== Inputs ===========*/
+
+.red-input {
+  background-color: var(--primary-color);
+  border-radius: 0.8em;
+  height: 2.7em;
+  width: 17em;
+  border: 0;
+  padding-left: 0.5rem;
+}
+
+.white-input {
+  background-color: white;
+  border-radius: 0.8em;
+  height: 2.7em;
+  border: 1px solid black;
+}
+
+.grey-button {
+  background-color: var(--secondary-color);
+  border-radius: var(--border-radius);
+  border: 0;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 15em;
+}
+
+.grey-button:hover:enabled {
+  border: 1px solid black;
+}
+
+.red-button {
+  background-color: var(--primary-color);
+  border: 0;
+  border-radius: var(--border-radius);
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 15em;
+  height: 2.5em;
+}
+
+.red-button:hover:enabled {
+  border: 1px solid black;
+}
+
+.round-button {
+  width: 3em;
+  height: 3em;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  background-color: var(--secondary-color);
+}
+
+.round-button:hover:enabled {
+  border: 1px solid black;
+}
+
+.red-dropdown {
+  background: linear-gradient(
+    to right,
+    var(--primary-color),
+    var(--primary-color) 84%,
+    var(--secondary-color) 84%,
+    var(--secondary-color) 100%
+  );
+  border-radius: 0.8em;
+  border-color: black;
+  border-width: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.7em;
+  width: 17em;
+}
+
+.white-dropdown {
+  background: linear-gradient(
+    to right,
+    white,
+    white 80%,
+    var(--secondary-color) 80%,
+    var(--secondary-color) 100%
+  );
+  border-radius: 0.8em;
+  border-color: black;
+  border-width: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dropdown-label {
+  max-width: 75%;
+  text-align: start;
+  overflow: hidden;
+}
+
+.mat-menu {
+  background-color: var(--primary-color);
+}
+
+.cursor-pointer:hover {
+  cursor: pointer;
+}

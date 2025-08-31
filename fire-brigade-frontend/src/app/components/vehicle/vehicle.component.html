@@ -1,0 +1,217 @@
+<div id="container">
+  <div id="table">
+    <div id="table-wrapper">
+      <table mat-table [dataSource]="listEntries" class="black-border">
+        <!-- Name Column -->
+        <ng-container matColumnDef="name">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            style="background-color: var(--primary-color)"
+            class="list-cell black-border">
+            <span class="header-content">Fahrzeug</span>
+          </th>
+          <td mat-cell *matCellDef="let element" class="list-cell black-border">
+            <div class="cell-content">
+              <span *ngIf="element.vehicleId">{{ element.name }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Power Column -->
+        <ng-container matColumnDef="power">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            style="background-color: var(--primary-color)"
+            class="list-cell black-border">
+            <span class="header-content">Leistung</span>
+          </th>
+          <td mat-cell *matCellDef="let element" class="list-cell black-border">
+            <div class="cell-content">
+              <span *ngIf="element.vehicleId">{{ element.power }} PS / {{ getPowerInKW(element.power) }} kW</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Next Service Column -->
+        <ng-container matColumnDef="nextService">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            style="background-color: var(--primary-color)"
+            class="list-cell black-border">
+            <span class="header-content">Nächste Wartung</span>
+          </th>
+          <td mat-cell *matCellDef="let element" class="list-cell black-border">
+            <div class="cell-content">
+              <span *ngIf="element.vehicleId">{{ getDateString(element.nextService) }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Equipment Column -->
+        <ng-container matColumnDef="equipment">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            style="background-color: var(--primary-color)"
+            class="list-cell black-border">
+            <span class="header-content">Beladung</span>
+          </th>
+          <td mat-cell *matCellDef="let element" class="list-cell black-border">
+            <div class="cell-content">
+              <a *ngIf="element.vehicleId" (click)="getEquipment(element)">Beladung anzeigen</a>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr id="list-header" mat-header-row *matHeaderRowDef="displayedVehicleColumns; sticky: true"></tr>
+        <tr class="list-item" mat-row *matRowDef="let row; columns: displayedVehicleColumns"></tr>
+      </table>
+    </div>
+  </div>
+  <div id="footer">
+    <div class="footer" *ngIf="showButtons">
+      <button
+        class="round-button mx-1"
+        [disabled]="vehicles.length === 0"
+        (click)="editVehicle = true; showButtons = false">
+        <mat-icon>create</mat-icon>
+      </button>
+      <button class="round-button mx-1" (click)="addVehicle = true; showButtons = false">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+    <form [formGroup]="formGroup1" (ngSubmit)="postVehicle()" *ngIf="addVehicle" class="footer">
+      <mat-icon class="undo-icon" (click)="addVehicle = false; showButtons = true">undo</mat-icon>
+      <div id="add-vehicle-inputs">
+        <input class="red-input mx-2" placeholder="Bezeichnung" formControlName="name" />
+        <input class="red-input mx-2" placeholder="Leistung (in PS)" formControlName="power" />
+        <input
+          type="date"
+          class="red-dropdown date-input mx-2"
+          placeholder="Nächste Wartung"
+          formControlName="nextService" />
+      </div>
+      <button
+        type="submit"
+        class="round-button mx-2"
+        [disabled]="formGroup1.invalid"
+        [matTooltip]="getInvalidFields(formGroup1)"
+        [matTooltipDisabled]="formGroup1.valid">
+        <mat-icon>add</mat-icon>
+      </button>
+    </form>
+    <form [formGroup]="formGroup2" (ngSubmit)="postEditVehicle()" *ngIf="editVehicle" class="footer">
+      <mat-icon class="undo-icon" (click)="editVehicle = false; showButtons = true; unselectVehicle()">undo</mat-icon>
+      <div id="edit-vehicle-inputs">
+        <button
+          type="button"
+          mat-button
+          [matMenuTriggerFor]="menu"
+          class="red-dropdown mx-2"
+          [disabled]="vehicles.length === 0">
+          <label class="dropdown-label">{{ selectedVehicleName }}</label>
+          <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu" class="mat-menu">
+          <button type="button" mat-menu-item *ngFor="let vehicle of vehicles" (click)="selectVehicle(vehicle)">
+            {{ vehicle.name }}
+          </button>
+        </mat-menu>
+        <input class="red-input mx-2" placeholder="Bezeichnung" formControlName="name" />
+        <input class="red-input mx-2" placeholder="Leistung (in PS)" formControlName="power" />
+        <input
+          type="date"
+          class="red-dropdown date-input mx-2"
+          placeholder="Nächste Wartung"
+          formControlName="nextService" />
+      </div>
+      <button
+        type="submit"
+        class="round-button mx-2"
+        [disabled]="formGroup2.invalid"
+        [matTooltip]="getInvalidFields(formGroup2)"
+        [matTooltipDisabled]="formGroup2.valid">
+        <mat-icon>create</mat-icon>
+      </button>
+    </form>
+    <div id="equipment-wrapper" *ngIf="showEquipment">
+      <div id="equipment">
+        <div id="equipment-header">
+          <h3>Beladung für {{ selectedVehicleName }}:</h3>
+        </div>
+        <div id="equipment-list">
+          <span>{{ getEquipmentList() }}</span>
+        </div>
+      </div>
+      <div id="equipment-controls">
+        <div class="footer" *ngIf="showEquipmentButtons">
+          <button
+            class="round-button mx-1"
+            [disabled]="equipment.length === 0"
+            (click)="editEquipment = true; showEquipmentButtons = false">
+            <mat-icon>create</mat-icon>
+          </button>
+          <button class="round-button mx-1" (click)="addEquipment = true; showEquipmentButtons = false">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+        <form [formGroup]="formGroup3" (ngSubmit)="postEquipment()" *ngIf="addEquipment" class="footer">
+          <mat-icon class="undo-icon" (click)="addEquipment = false; showEquipmentButtons = true">undo</mat-icon>
+          <div id="add-equipment-inputs">
+            <input class="red-input equipment-input mx-2" placeholder="Beladung" formControlName="name" />
+            <input class="red-input equipment-input mx-2" placeholder="Anzahl" formControlName="amount" />
+          </div>
+          <button
+            type="submit"
+            class="round-button mx-2"
+            [disabled]="formGroup3.invalid"
+            [matTooltip]="getInvalidFields(formGroup3)"
+            [matTooltipDisabled]="formGroup3.valid">
+            <mat-icon>add</mat-icon>
+          </button>
+        </form>
+        <form [formGroup]="formGroup4" (ngSubmit)="postEditEquipment()" *ngIf="editEquipment" class="footer">
+          <mat-icon class="undo-icon" (click)="editEquipment = false; showEquipmentButtons = true; unselectEquipment()"
+            >undo</mat-icon
+          >
+          <div id="edit-equipment-inputs">
+            <button
+              type="button"
+              mat-button
+              [matMenuTriggerFor]="menu2"
+              class="red-dropdown equipment-input mx-2"
+              [disabled]="equipment.length === 0">
+              <label class="dropdown-label">{{ selectedEquipmentName }}</label>
+              <mat-icon>arrow_drop_down</mat-icon>
+            </button>
+            <mat-menu #menu2="matMenu" class="mat-menu">
+              <button
+                type="button"
+                mat-menu-item
+                *ngFor="let equipment of equipment"
+                (click)="selectEquipment(equipment)">
+                {{ equipment.name }}
+              </button>
+            </mat-menu>
+            <div id="edit-equipment-inputs-2">
+              <input class="red-input equipment-input mx-2" placeholder="Beladung" formControlName="name" />
+              <input class="red-input equipment-input mx-2" placeholder="Anzahl" formControlName="amount" />
+            </div>
+          </div>
+          <button
+            type="submit"
+            class="round-button mx-2"
+            [disabled]="formGroup4.invalid"
+            [matTooltip]="getInvalidFields(formGroup4)"
+            [matTooltipDisabled]="formGroup4.valid">
+            <mat-icon>create</mat-icon>
+          </button>
+        </form>
+      </div>
+      <mat-icon id="close-icon" (click)="closeEquipment()">close</mat-icon>
+    </div>
+  </div>
+</div>

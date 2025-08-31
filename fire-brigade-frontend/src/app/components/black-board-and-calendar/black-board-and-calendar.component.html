@@ -1,0 +1,152 @@
+<div id="container">
+  <div id="black-board">
+    <h1>Schwarzes Brett</h1>
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="blackBoardListEntries">
+        <!-- Assignment Column -->
+        <ng-container matColumnDef="assignment">
+          <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">
+            Zuweisung
+          </th>
+          <td mat-cell *matCellDef="let element" class="pad-list-cell">
+            <div
+              *ngIf="element.entryId"
+              class="assignment-list-cell"
+              (click)="routeTo('member/' + element.assignedTo.userId)">
+              <img
+                *ngIf="isAssigned(element)"
+                [id]="'picture-' + element.entryId"
+                class="profile-picture"
+                src="../assets/img/profile-picture-placeholder.png" />
+              <span *ngIf="isAssigned(element)">{{ getName(element.assignedTo.name) }}</span>
+              <button
+                class="red-button"
+                *ngIf="!isLeader() && !isAssigned(element) && !element.finished"
+                (click)="assignToUser(element, '')">
+                Übernehmen
+              </button>
+              <div *ngIf="isLeader() && !isAssigned(element) && !element.finished">
+                <button type="button" mat-button [matMenuTriggerFor]="menu1" class="red-dropdown">
+                  <label class="dropdown-label">Zuweisen</label>
+                  <mat-icon>arrow_drop_down</mat-icon>
+                </button>
+                <mat-menu #menu1="matMenu" class="mat-menu">
+                  <button
+                    type="button"
+                    mat-menu-item
+                    *ngFor="let user of users"
+                    (click)="assignToUser(element, user.userId)">
+                    {{ getName(user.name) }}
+                  </button>
+                </mat-menu>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Title Column -->
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">
+            Zu erledigen
+          </th>
+          <td mat-cell *matCellDef="let element" class="title-list-cell">
+            <span *ngIf="element.entryId"
+              ><span *ngIf="element.finished" style="text-decoration: line-through">{{ element.title }}</span
+              ><span *ngIf="!element.finished">{{ element.title }}</span></span
+            >
+          </td>
+        </ng-container>
+
+        <!-- Finish Column -->
+        <ng-container matColumnDef="finish">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            class="header-list-cell"
+            style="background-color: var(--primary-color)"></th>
+          <td mat-cell *matCellDef="let element" class="pad-list-cell">
+            <mat-icon
+              *ngIf="element.entryId && !element.finished && isAssignedToUser(element)"
+              (click)="postFinishEntry(element.entryId)"
+              class="finish-icon"
+              >done</mat-icon
+            >
+          </td>
+        </ng-container>
+
+        <tr mat-header-row class="list-header" *matHeaderRowDef="displayedBlackBoardColumns; sticky: true"></tr>
+        <tr mat-row class="list-item" *matRowDef="let row; columns: displayedBlackBoardColumns"></tr>
+      </table>
+    </div>
+  </div>
+  <div id="calendar">
+    <h1>Veranstaltungen</h1>
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="calendarListEntries">
+        <!-- Date Column -->
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">
+            Datum
+          </th>
+          <td mat-cell *matCellDef="let element" class="date-list-cell">
+            <span *ngIf="element.appointmentId">{{ getDateString(element.date) }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Description Column -->
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">
+            Termin
+          </th>
+          <td mat-cell *matCellDef="let element" class="description-list-cell">
+            <span *ngIf="element.appointmentId && !isOldDate(element)">{{ element.description }}</span>
+            <span *ngIf="element.appointmentId && isOldDate(element)" style="text-decoration: line-through">{{
+              element.description
+            }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Pad Column -->
+        <ng-container matColumnDef="pad">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            class="header-list-cell"
+            style="background-color: var(--primary-color)"></th>
+          <td mat-cell *matCellDef="let element" class="pad-list-cell"></td>
+        </ng-container>
+
+        <tr mat-header-row class="list-header" *matHeaderRowDef="displayedCalendarColumns; sticky: true"></tr>
+        <tr mat-row class="list-item" *matRowDef="let row; columns: displayedCalendarColumns"></tr>
+      </table>
+    </div>
+  </div>
+  <form id="black-board-footer" [formGroup]="formGroup1" (ngSubmit)="postEntry()">
+    <input id="entry-input" class="white-input" placeholder="Aufgabe" formControlName="title" />
+    <div class="lower-row">
+      <button id="add-entry-button" class="grey-button" type="submit" [disabled]="formGroup1.invalid">
+        Hinzufügen
+      </button>
+      <mat-checkbox color="white" formControlName="entryCheckBox">Auf Landkreisebene veröffentlichen</mat-checkbox>
+    </div>
+  </form>
+  <form id="calendar-footer" [formGroup]="formGroup2" (ngSubmit)="postAppointment()">
+    <div id="calendar-inputs">
+      <input id="appointment-input" class="white-input" placeholder="Termin" formControlName="description" />
+      <input
+        type="datetime-local"
+        placeholder="Datum, Uhrzeit"
+        id="date-input"
+        class="white-dropdown"
+        formControlName="date" />
+    </div>
+    <div class="lower-row">
+      <button id="add-appointment-button" class="grey-button" type="submit" [disabled]="formGroup2.invalid">
+        Hinzufügen
+      </button>
+      <mat-checkbox color="white" formControlName="appointmentCheckBox"
+        >Auf Landkreisebene veröffentlichen</mat-checkbox
+      >
+    </div>
+  </form>
+</div>

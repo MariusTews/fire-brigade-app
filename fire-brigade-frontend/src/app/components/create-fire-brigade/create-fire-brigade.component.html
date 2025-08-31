@@ -1,0 +1,78 @@
+<div id="content">
+  <h1>Neue Feuerwehr erstellen</h1>
+  <form [formGroup]="formGroup" (ngSubmit)="postFireBrigade(false)" id="form">
+    <div id="container">
+      <div class="grid-item">
+        <input class="red-input" placeholder="Name" formControlName="name" />
+      </div>
+      <div class="grid-item">
+        <button type="button" mat-button [matMenuTriggerFor]="menu3" class="red-dropdown">
+          <label class="dropdown-label">{{ fireBrigadeType }}</label>
+          <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+        <mat-menu #menu3="matMenu" class="mat-menu">
+          <button type="button" mat-menu-item *ngFor="let type of types" (click)="selectType(type)">{{ type }}</button>
+        </mat-menu>
+      </div>
+      <div class="grid-item">
+        <input class="red-input" placeholder="Straße" formControlName="street" />
+      </div>
+      <div class="grid-item">
+        <input class="red-input" placeholder="Hausnummer" formControlName="houseNumber" />
+      </div>
+      <div class="grid-item">
+        <input class="red-input" placeholder="Postleitzahl" formControlName="postalCode" />
+      </div>
+      <div class="grid-item">
+        <input class="red-input" placeholder="Ort" formControlName="place" />
+      </div>
+      <div class="grid-item">
+        <button type="button" mat-button [matMenuTriggerFor]="menu1" class="red-dropdown">
+          <label class="dropdown-label">{{ selectedState }}</label>
+          <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+        <mat-menu #menu1="matMenu" class="mat-menu">
+          <button type="button" mat-menu-item *ngFor="let state of states" (click)="selectState(state)">
+            {{ state }}
+          </button>
+        </mat-menu>
+      </div>
+      <div class="grid-item">
+        <button type="button" mat-button [disabled]="disableDistricts" [matMenuTriggerFor]="menu2" class="red-dropdown">
+          <label class="dropdown-label">{{ selectedDistrict }}</label>
+          <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+        <mat-menu #menu2="matMenu" class="mat-menu">
+          <button
+            type="button"
+            mat-menu-item
+            *ngFor="let district of getDistricts(selectedState)"
+            (click)="selectDistrict(district)">
+            {{ district }}
+          </button>
+        </mat-menu>
+      </div>
+      <div class="grid-item" *ngIf="!confirm">
+        <button
+          [disabled]="formGroup.invalid"
+          class="grey-button"
+          id="create-button"
+          type="submit"
+          [matTooltip]="getInvalidFields()"
+          [matTooltipDisabled]="formGroup.valid">
+          <mat-icon>add_circle</mat-icon> Neue Feuerwehr erstellen
+        </button>
+      </div>
+    </div>
+    <div id="confirm-section" *ngIf="confirm">
+      <span
+        >Es existiert bereits eine Feuerwehr oder Feuerwehranfrage an derselben Adresse bzw. in der Nähe der angegebenen
+        Adresse. Trotzdem neue Anfrage erstellen?</span
+      >
+      <div id="confirm-buttons">
+        <button class="grey-button mx-1" id="decline-button" type="button" (click)="confirm = false">Nein</button>
+        <button class="red-button mx-1" id="accept-button" type="button" (click)="postFireBrigade(true)">Ja</button>
+      </div>
+    </div>
+  </form>
+</div>

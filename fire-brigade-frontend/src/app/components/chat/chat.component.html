@@ -1,0 +1,91 @@
+<div id="container">
+  <div id="chat-box">
+    <div id="chat-window">
+      <div id="chat-wrapper">
+        <div class="message" *ngFor="let message of messages">
+          <div class="separator" *ngIf="isSeparator(message.messageId)">
+            <span class="separator-content"
+              ><b>{{ message.content }}</b></span
+            >
+          </div>
+          <div
+            *ngIf="!isSeparator(message.messageId) && isOwnMessage(message.sender!.userId)"
+            class="own-message-wrapper">
+            <span class="own-message">
+              <span class="time-label"> {{ getTime(message.createdAt) }}</span>
+              <span class="message-content">{{ message.content }}</span></span
+            >
+          </div>
+          <div
+            *ngIf="!isSeparator(message.messageId) && !isOwnMessage(message.sender!.userId)"
+            class="other-message-wrapper">
+            <span class="other-message"
+              ><span class="time-label"> {{ getTime(message.createdAt) }}</span>
+              <div class="message-header">
+                <img
+                  class="profile-picture"
+                  [id]="'message-' + message.messageId"
+                  src="../assets/img/profile-picture-placeholder.png"
+                  (click)="routeTo('member/' + message.sender!.userId)" /><b>{{ getName(message.sender!.name) }}</b>
+              </div>
+              <span class="message-content">{{ message.content }}</span></span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+    <form id="send-area" [formGroup]="formGroup" (ngSubmit)="sendMessage()">
+      <input id="message-input" class="white-input" placeholder="Nachricht" formControlName="message" />
+      <button id="send-button" class="red-button" [disabled]="formGroup.invalid || this.selectedChatId === ''">
+        Senden
+      </button>
+    </form>
+  </div>
+  <div id="list">
+    <div id="table-wrapper">
+      <table mat-table [dataSource]="listEntries">
+        <!-- Pad Column -->
+        <ng-container matColumnDef="pad">
+          <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)"></th>
+          <td
+            mat-cell
+            *matCellDef="let element"
+            class="pad-list-cell"
+            (click)="selectChat(element.chatId, element.messages)"></td>
+        </ng-container>
+
+        <!-- Chat Column -->
+        <ng-container matColumnDef="chat">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            style="background-color: var(--primary-color); text-align: center; font-size: 1.125rem">
+            Chats
+          </th>
+          <td
+            mat-cell
+            *matCellDef="let element"
+            class="chat-list-cell"
+            (click)="selectChat(element.chatId, element.messages)">
+            <span *ngIf="element.chatId">{{ element.name }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Icon Column -->
+        <ng-container matColumnDef="icon">
+          <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)"></th>
+          <td
+            mat-cell
+            *matCellDef="let element"
+            class="pad-list-cell"
+            (click)="selectChat(element.chatId, element.messages)">
+            <mat-icon *ngIf="element.chatId" [id]="'icon-' + element.chatId">chat</mat-icon>
+          </td>
+        </ng-container>
+
+        <tr id="list-header" mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr class="list-item" mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </div>
+</div>

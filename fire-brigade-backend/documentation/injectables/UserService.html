@@ -1,0 +1,1498 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-backend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-backend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >UserService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/user/user.service.ts</code>
+        </p>
+
+
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#addCertifiedCourse" >addCertifiedCourse</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#createCredentials" >createCredentials</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#createOne" >createOne</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#editOne" >editOne</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findAll" >findAll</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findOne" >findOne</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#loginUser" >loginUser</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#refreshTermsOfRights" >refreshTermsOfRights</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#setFireBrigade" >setFireBrigade</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#updateUser" >updateUser</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(dataSource: DataSource, userRepository: <a href="../entitys/User.html" target="_self">Repository&lt;User&gt;</a>, userCredentialsRepository: Repository<UserCredentials>, certfiedCourseRepository: <a href="../entitys/CertifiedCourse.html" target="_self">Repository&lt;CertifiedCourse&gt;</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/user/user.service.ts:22</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>dataSource</td>
+                                                  
+                                                        <td>
+                                                                    <code>DataSource</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Datasource to connect to the database</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>userRepository</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/User.html" target="_self" >Repository&lt;User&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Repository to handle user database operations</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>userCredentialsRepository</td>
+                                                  
+                                                        <td>
+                                                                    <code>Repository&lt;UserCredentials&gt;</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Repository to handle user credentials database operations</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>certfiedCourseRepository</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/CertifiedCourse.html" target="_self" >Repository&lt;CertifiedCourse&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Repository to handle certified course database operations</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addCertifiedCourse"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>addCertifiedCourse</b></span>
+                        <a href="#addCertifiedCourse"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>addCertifiedCourse(file: Express.Multer.File, certifiedCurse: <a href="../classes/CertifiedCourseDto.html" target="_self">CertifiedCourseDto</a>, userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="189"
+                                    class="link-to-prism">src/user/user.service.ts:189</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Creates a new certified course with the given information and the given PDF file for a specific user.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>file</td>
+                                            <td>
+                                                        <code>Express.Multer.File</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>PDF file of the certified course</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>certifiedCurse</td>
+                                            <td>
+                                                            <code><a href="../classes/CertifiedCourseDto.html" target="_self" >CertifiedCourseDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>CertifiedCourseDto with all required information to create the certified course</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>id of the user who owns the certified course</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>the new created certified course</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createCredentials"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>createCredentials</b></span>
+                        <a href="#createCredentials"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>createCredentials(user: <a href="../classes/CreateUserDto.html" target="_self">CreateUserDto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="120"
+                                    class="link-to-prism">src/user/user.service.ts:120</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Hashes the password of the given user and creates the credentials for the user.
+To hash the password bcrypt is used. This makes it safe to store the password in the database.
+Documentation: <a href="https://docs.nestjs.com/security/encryption-and-hashing">https://docs.nestjs.com/security/encryption-and-hashing</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="../classes/CreateUserDto.html" target="_self" >CreateUserDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>CreateUserDto with all required information to create the credentials</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createOne"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>createOne</b></span>
+                        <a href="#createOne"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>createOne(file: Express.Multer.File, user: <a href="../classes/CreateUserDto.html" target="_self">CreateUserDto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="139"
+                                    class="link-to-prism">src/user/user.service.ts:139</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Creates a new user with the given information and the given profile picture.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>file</td>
+                                            <td>
+                                                        <code>Express.Multer.File</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>profile picture of the user</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="../classes/CreateUserDto.html" target="_self" >CreateUserDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>CreateUserDto with all required information to create the user</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>the new created user</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editOne"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>editOne</b></span>
+                        <a href="#editOne"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>editOne(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, file: Express.Multer.File, user: <a href="../classes/EditUserDto.html" target="_self">EditUserDto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="231"
+                                    class="link-to-prism">src/user/user.service.ts:231</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Changes specific attributes of the user with the given id based on the editMode.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>id of the user which should be edited</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>file</td>
+                                            <td>
+                                                        <code>Express.Multer.File</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="../classes/EditUserDto.html" target="_self" >EditUserDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;any&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findAll"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findAll</b></span>
+                        <a href="#findAll"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findAll()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="95"
+                                    class="link-to-prism">src/user/user.service.ts:95</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../entitys/User.html" target="_self" >Promise&lt;User[]&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>all users of the database</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findOne"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findOne</b></span>
+                        <a href="#findOne"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findOne(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="104"
+                                    class="link-to-prism">src/user/user.service.ts:104</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the user to find</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;literal type&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>the user with the given id and a boolean which indicates if its terms of rights version is actual</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loginUser"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>loginUser</b></span>
+                        <a href="#loginUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loginUser(user: <a href="../classes/LoginUserDto.html" target="_self">LoginUserDto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="49"
+                                    class="link-to-prism">src/user/user.service.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Try to login a user with the given credentials. If the user is found and the password matches, the user and a boolean which indicates if its terms
+of rights version is actual will be returned.
+To compare the passwords bcrypt is used.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="../classes/LoginUserDto.html" target="_self" >LoginUserDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>LoginUserDto with all required information to login</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;literal type&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>new created user</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="refreshTermsOfRights"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>refreshTermsOfRights</b></span>
+                        <a href="#refreshTermsOfRights"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>refreshTermsOfRights(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="289"
+                                    class="link-to-prism">src/user/user.service.ts:289</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Updates the terms of rights version to the latest of the user with the given id.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>id of the user which should get an updated terms of rights version</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;UpdateResult&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>an update result which indicates if the update was successful</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setFireBrigade"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>setFireBrigade</b></span>
+                        <a href="#setFireBrigade"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>setFireBrigade(dto: <a href="../classes/setUserFireBrigadeDto.html" target="_self">setUserFireBrigadeDto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="205"
+                                    class="link-to-prism">src/user/user.service.ts:205</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sets the fire brigade of the user with the given information. After that the user is a member of the given fire brigade.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>dto</td>
+                                            <td>
+                                                            <code><a href="../classes/setUserFireBrigadeDto.html" target="_self" >setUserFireBrigadeDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>setUserFireBrigadeDto with all required information to set the fire brigade of the user</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateUser"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>updateUser</b></span>
+                        <a href="#updateUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>updateUser(user: <a href="../entitys/User.html" target="_self">User</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="82"
+                                    class="link-to-prism">src/user/user.service.ts:82</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Updates the last login date and the amount of logins of the given user.
+This method is called when a user logs in.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="../entitys/User.html" target="_self" >User</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>User to update</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>the updated user</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@nestjs/common&#x27;;
+import { InjectRepository } from &#x27;@nestjs/typeorm&#x27;;
+import { DataSource, Repository, UpdateResult } from &#x27;typeorm&#x27;;
+import User from &#x27;./user.entity&#x27;;
+import License from &#x27;src/license/license.entity&#x27;;
+import LoginUserDto from &#x27;./loginUserDto&#x27;;
+import CreateUserDto from &#x27;./createUserDto&#x27;;
+import EditUserDto from &#x27;./editUserDto&#x27;;
+import setUserFireBrigadeDto from &#x27;./setUserFireBrigadeDto&#x27;;
+import FireBrigade from &#x27;src/fire-brigade/fireBrigade.entity&#x27;;
+import * as bcrypt from &#x27;bcrypt&#x27;;
+import UserCredentials from &#x27;./userCredentials.entity&#x27;;
+import Constants from &#x27;src/util/constants&#x27;;
+import CertifiedCourseDto from &#x27;./certifiedCourseDto&#x27;;
+import CertifiedCourse from &#x27;./certifiedCourse.entity&#x27;;
+
+/**
+ * @author Jannis Umbach
+ * @description Service class for the user entity to handle all database operations.
+ */
+@Injectable()
+export class UserService {
+  /**
+   *
+   * @param dataSource Datasource to connect to the database
+   * @param userRepository Repository to handle user database operations
+   * @param userCredentialsRepository Repository to handle user credentials database operations
+   * @param certfiedCourseRepository Repository to handle certified course database operations
+   */
+  constructor(
+    private dataSource: DataSource,
+    @InjectRepository(User)
+    private userRepository: Repository&lt;User&gt;,
+    @InjectRepository(UserCredentials)
+    private userCredentialsRepository: Repository&lt;UserCredentials&gt;,
+    @InjectRepository(CertifiedCourse)
+    private certfiedCourseRepository: Repository&lt;CertifiedCourse&gt;,
+  ) {}
+
+  /**
+   *
+   * @param user LoginUserDto with all required information to login
+   * @returns new created user
+   * @description
+   * Try to login a user with the given credentials. If the user is found and the password matches, the user and a boolean which indicates if its terms
+   * of rights version is actual will be returned.
+   * To compare the passwords bcrypt is used.
+   */
+  async loginUser(user: LoginUserDto): Promise&lt;{ foundUser: User; termsOfRightsActual: boolean }&gt; {
+    const foundUser: User &#x3D; await this.updateUser(
+      await this.userRepository.findOne({ where: { username: user.userName }, relations: [&#x27;fireBrigade&#x27;] }),
+    );
+
+    if (foundUser !&#x3D; null) {
+      const foundCredentials: UserCredentials &#x3D; await this.userCredentialsRepository.findOne({
+        where: { username: user.userName },
+      });
+      if (foundCredentials !&#x3D; null) {
+        const match &#x3D; await bcrypt.compare(user.userPassword, foundCredentials.hashedPassword);
+        if (match) {
+          const termsOfRightsActual &#x3D; foundUser.termsOfRightsVersion &#x3D;&#x3D; Constants.TERMS_OF_RIGHTS_VERSION;
+          return { foundUser, termsOfRightsActual };
+        } else {
+          return null;
+        }
+      } else {
+        return null;
+      }
+    } else {
+      return null;
+    }
+  }
+
+  /**
+   *
+   * @param user User to update
+   * @returns the updated user
+   * @description
+   * Updates the last login date and the amount of logins of the given user.
+   * This method is called when a user logs in.
+   */
+  async updateUser(user: User) {
+    if (user !&#x3D; null) {
+      user.lastLogin &#x3D; new Date().toISOString();
+      user.amountOfLogins++;
+      await this.userRepository.save(user);
+    }
+    return user;
+  }
+
+  /**
+   *
+   * @returns all users of the database
+   */
+  async findAll(): Promise&lt;User[]&gt; {
+    return await this.userRepository.find({ loadRelationIds: true });
+  }
+
+  /**
+   *
+   * @param userId Id of the user to find
+   * @returns the user with the given id and a boolean which indicates if its terms of rights version is actual
+   */
+  async findOne(userId: string): Promise&lt;{ user: User; termsOfRightsActual: boolean }&gt; {
+    const user: User &#x3D; await this.userRepository.findOne({
+      where: { userId: userId },
+      relations: [&#x27;certifiedCourse&#x27;, &#x27;fireBrigade&#x27;, &#x27;license&#x27;],
+    });
+    return { user: user, termsOfRightsActual: user.termsOfRightsVersion &#x3D;&#x3D; Constants.TERMS_OF_RIGHTS_VERSION };
+  }
+
+  /**
+   *
+   * @param user CreateUserDto with all required information to create the credentials
+   * @description
+   * Hashes the password of the given user and creates the credentials for the user.
+   * To hash the password bcrypt is used. This makes it safe to store the password in the database.
+   * Documentation: https://docs.nestjs.com/security/encryption-and-hashing
+   */
+  async createCredentials(user: CreateUserDto) {
+    await bcrypt.genSalt(10, (err: any, salt: any) &#x3D;&gt; {
+      bcrypt.hash(user.userPassword, salt, (err: any, hash: any) &#x3D;&gt; {
+        const userCredentials: UserCredentials &#x3D; new UserCredentials();
+        userCredentials.username &#x3D; user.username;
+        userCredentials.hashedPassword &#x3D; hash;
+        this.userCredentialsRepository.save(userCredentials);
+      });
+    });
+  }
+
+  /**
+   *
+   * @param file profile picture of the user
+   * @param user CreateUserDto with all required information to create the user
+   * @returns the new created user
+   * @description
+   * Creates a new user with the given information and the given profile picture.
+   */
+  async createOne(file: Express.Multer.File, user: CreateUserDto) {
+    const queryRunner &#x3D; this.dataSource.createQueryRunner();
+
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
+    try {
+      const license: License &#x3D; new License();
+      const date &#x3D; new Date();
+      date.setMonth(date.getMonth() + 6);
+      license.validUntil &#x3D; date.toISOString();
+      await queryRunner.manager.save(license);
+
+      const newUser: User &#x3D; new User();
+      newUser.username &#x3D; user.username;
+      newUser.name &#x3D; user.name;
+      newUser.address &#x3D; user.address;
+      newUser.telephoneNumber &#x3D; user.telephoneNumber;
+      newUser.rank &#x3D; user.rank;
+      newUser.position &#x3D; user.position;
+      if (file !&#x3D;&#x3D; undefined &amp;&amp; file !&#x3D;&#x3D; null &amp;&amp; file.mimetype !&#x3D;&#x3D; undefined) {
+        if (file.mimetype &#x3D;&#x3D;&#x3D; &#x27;image/jpeg&#x27; || file.mimetype &#x3D;&#x3D;&#x3D; &#x27;image/png&#x27;) {
+          newUser.profilePicture &#x3D; file !&#x3D;&#x3D; undefined ? file.buffer : null;
+        }
+      }
+      // newUser.certifiedCourses &#x3D; user.certifiedCourses;
+      newUser.lastLogin &#x3D; &#x27;&#x27;;
+      newUser.amountOfLogins &#x3D; 0;
+      newUser.license &#x3D; license;
+      newUser.termsOfRightsVersion &#x3D; Constants.TERMS_OF_RIGHTS_VERSION;
+
+      await queryRunner.manager.save(newUser);
+      await queryRunner.commitTransaction();
+      return newUser;
+    } catch (err) {
+      console.log(err);
+      await queryRunner.rollbackTransaction();
+    } finally {
+      await queryRunner.release();
+    }
+  }
+
+  /**
+   *
+   * @param file PDF file of the certified course
+   * @param certifiedCurse CertifiedCourseDto with all required information to create the certified course
+   * @param userId id of the user who owns the certified course
+   * @returns the new created certified course
+   * @description
+   * Creates a new certified course with the given information and the given PDF file for a specific user.
+   */
+  async addCertifiedCourse(file: Express.Multer.File, certifiedCurse: CertifiedCourseDto, userId: string) {
+    const newCertifiedCourse &#x3D; new CertifiedCourse();
+    newCertifiedCourse.name &#x3D; certifiedCurse.name;
+    newCertifiedCourse.acquiredAt &#x3D; certifiedCurse.acquiredAt;
+    newCertifiedCourse.file &#x3D; file.buffer;
+    newCertifiedCourse.owner &#x3D; await this.userRepository.findOne({ where: { userId: userId } });
+    await this.certfiedCourseRepository.save(newCertifiedCourse);
+    return newCertifiedCourse;
+  }
+
+  /**
+   *
+   * @param dto setUserFireBrigadeDto with all required information to set the fire brigade of the user
+   * @description
+   * Sets the fire brigade of the user with the given information. After that the user is a member of the given fire brigade.
+   */
+  async setFireBrigade(dto: setUserFireBrigadeDto) {
+    const queryRunner &#x3D; this.dataSource.createQueryRunner();
+
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
+    try {
+      const userId: string &#x3D; dto.userId;
+
+      const fireBrigade &#x3D; new FireBrigade();
+      fireBrigade.fireBrigadeId &#x3D; dto.fireBrigadeId;
+      await queryRunner.manager.update(User, { userId }, { fireBrigade: fireBrigade });
+      await queryRunner.commitTransaction();
+    } catch (err) {
+      console.log(err);
+      await queryRunner.rollbackTransaction();
+    } finally {
+      await queryRunner.release();
+    }
+  }
+
+  /**
+   *
+   * @param id id of the user which should be edited
+   * @description
+   * Changes specific attributes of the user with the given id based on the editMode.
+   */
+  async editOne(id: string, file: Express.Multer.File, user: EditUserDto): Promise&lt;any&gt; {
+    switch (user.editMode) {
+      case &#x27;name&#x27;:
+        return await this.userRepository.update({ userId: id }, { name: user.payload.name });
+      case &#x27;password&#x27;:
+        const foundCredentials: UserCredentials &#x3D; await this.userCredentialsRepository.findOne({
+          where: { username: user.payload.username },
+        });
+        await bcrypt.genSalt(10, (err: any, salt: any) &#x3D;&gt; {
+          bcrypt.hash(user.payload.password, salt, async (err: any, hash: any) &#x3D;&gt; {
+            if (foundCredentials !&#x3D; null) {
+              await this.userCredentialsRepository.update(
+                { username: user.payload.username },
+                { hashedPassword: hash },
+              );
+            } else {
+              return null;
+            }
+          });
+        });
+        break;
+      case &#x27;position&#x27;:
+        return await this.userRepository.update({ userId: id }, { position: user.payload.position });
+      case &#x27;username&#x27;:
+        const foundUser: User &#x3D; await this.userRepository.findOne({ where: { username: user.payload.username } });
+        if (foundUser !&#x3D; null) {
+          return null;
+        } else {
+          return await this.userRepository.update({ userId: id }, { username: user.payload.username });
+        }
+      case &#x27;profilePicture&#x27;:
+        if (file !&#x3D; undefined &amp;&amp; (file.mimetype &#x3D;&#x3D;&#x3D; &#x27;image/jpeg&#x27; || file.mimetype &#x3D;&#x3D;&#x3D; &#x27;image/png&#x27;)) {
+          return await this.userRepository.update(
+            { userId: id },
+            { profilePicture: file !&#x3D; undefined ? file.buffer : null },
+          );
+        } else if (file &#x3D;&#x3D; undefined) {
+          return await this.userRepository.update({ userId: id }, { profilePicture: null });
+        }
+        return;
+      case &#x27;phone&#x27;:
+        return await this.userRepository.update({ userId: id }, { telephoneNumber: user.payload.phone });
+      case &#x27;address&#x27;:
+        return await this.userRepository.update({ userId: id }, { address: user.payload.address });
+      case &#x27;certifiedCourses&#x27;:
+        return await this.certfiedCourseRepository.delete({ courseId: user.payload.certifiedCourseId });
+      default:
+        throw new Error(&#x60;Invalid edit mode: ${user.editMode}&#x60;);
+    }
+  }
+
+  /**
+   *
+   * @param id id of the user which should get an updated terms of rights version
+   * @returns an update result which indicates if the update was successful
+   * @description
+   * Updates the terms of rights version to the latest of the user with the given id.
+   */
+  async refreshTermsOfRights(id: string): Promise&lt;UpdateResult&gt; {
+    const updateResult: UpdateResult &#x3D; await this.userRepository.update(
+      { userId: id },
+      { termsOfRightsVersion: Constants.TERMS_OF_RIGHTS_VERSION },
+    );
+    return updateResult;
+  }
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'UserService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,59 @@
+@import "~vis-timeline/dist/vis-timeline-graph2d.min.css";
+
+.work-time-container {
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+}
+
+#timeline {
+  width: 100%;
+  height: 60%;
+  min-height: 500px;
+}
+
+.new-work-time {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  height: 40%;
+  background-color: rgb(176, 71, 89, 0.6);
+  justify-content: center;
+  min-height: 330px;
+}
+
+.new-work-form {
+  display: flex;
+  // justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.work-start-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-end-container {
+  display: flex;
+  flex-direction: column;
+}
+
+#work-start,
+#work-end {
+  border: 0;
+  width: 25em;
+  padding-left: 1rem;
+  padding-right: 1.2rem;
+}
+
+.submit-button {
+  margin-top: 1rem;
+  width: 150px;
+  height: 40px;
+}
+
+#color-picker {
+  width: 36px;
+  margin-right: 4px;
+}

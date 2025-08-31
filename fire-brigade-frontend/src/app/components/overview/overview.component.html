@@ -1,0 +1,109 @@
+<div class="content-container">
+  <div id="deployment">
+    <div style="height: 100%">
+      <!-- <canvas id="MyChart"></canvas> -->
+      <!-- <ngx-charts-bar-vertical [view]="view" [results]="single"> </ngx-charts-bar-vertical> -->
+      <!-- <div *ngIf="loadStatistics" style="height: 100%">
+        <plotly-plot
+          [data]="graph.data"
+          [layout]="graph.layout"
+          [useResizeHandler]="true"
+          [style]="{ width: '100%', height: '100%' }"></plotly-plot>
+      </div> -->
+      <p style="margin-top: 0.5rem">Einsätze der letzten 2 Wochen:</p>
+      <div *ngIf="loadStatistics" #containerRef id="statistics-containter">
+        <ngx-charts-bar-vertical
+          [view]="[containerRef.clientWidth, containerRef.clientHeight]"
+          [scheme]="colorScheme"
+          [results]="statisticsData"
+          [xAxis]="showXAxis"
+          [yAxis]="showYAxis"
+          [title]="'Einsätze der letzten 2 Wochen'"
+          [showXAxisLabel]="showXAxisLabel"
+          [showYAxisLabel]="showYAxisLabel"
+          [xAxisLabel]="xAxisLabel"
+          [yAxisLabel]="yAxisLabel">
+        </ngx-charts-bar-vertical>
+      </div>
+    </div>
+  </div>
+  <div id="newDeployment">
+    <div>
+      <h1>Einsatz hinzufügen</h1>
+      <a routerLink="/addDeployment" routerLinkActive="active" id="add-deployment-button"
+        ><button class="red-button custom-red-button">Hinzufügen</button></a
+      >
+    </div>
+  </div>
+  <div id="map">
+    <google-map height="100%" width="100%" [center]="center" [zoom]="mapZoom"
+      ><map-marker
+        *ngFor="let marker of markers"
+        #marker1="mapMarker"
+        [position]="marker.position"
+        [label]="marker.label"
+        [title]="marker.title"
+        [options]="marker.options"
+        (mapClick)="openInfoWindow(marker1, infoWindow)">
+      </map-marker
+      ><map-info-window #infoWindow="mapInfoWindow">
+        <h3>Standort deiner Feuerwehr</h3>
+        <p>
+          <u><b>Adresse:</b></u>
+        </p>
+        <p>{{ fireBrigadeAddress[0] }}</p>
+        <p>{{ fireBrigadeAddress[1] }}</p></map-info-window
+      ></google-map
+    >
+  </div>
+  <div id="deployments-list">
+    <table mat-table [dataSource]="deploymentsData">
+      <!-- Position Column -->
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)">Datum</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.date }}
+        </td>
+      </ng-container>
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)">Titel</th>
+        <td mat-cell *matCellDef="let element">
+          <div style="display: flex; justify-content: space-between" *ngIf="element.id">
+            <span>{{ element.title }}</span>
+            <mat-icon (click)="showDeployment(element.id)" style="color: var(--secondary-color)">info</mat-icon>
+          </div>
+        </td>
+      </ng-container>
+      <tr id="list-header" mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+      <tr class="list-item" mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+  <div id="member">
+    <div>
+      <h1>Aktuelle Mitgliedszahlen</h1>
+      <div class="member-amount-container">
+        <div class="d-flex flex-row align-items-center amount-of-users-container">
+          <mat-icon id="mat-icon-group">group</mat-icon>
+          <p>{{ amountOfUsers }}</p>
+        </div>
+        <a routerLink="/memberOverview" routerLinkActive="active" id="show-member"
+          ><button class="red-button">Mitglieder anzeigen</button></a
+        >
+      </div>
+    </div>
+  </div>
+  <!-- <div id="chat" style="display: flex; justify-content: center; align-items: center"><b>CHAT</b></div> -->
+  <div id="calendar" style="width: 100%; height: 100%">
+    <app-calendar></app-calendar>
+  </div>
+  <div id="notes" style="width: 100%; height: 100%">
+    <app-tasks style="display: flex; justify-content: center; height: 100%"></app-tasks>
+    <!-- <img src="../../../assets/img/demo.png" alt="" height="300px" width="400px" />
+    <div style="display: flex; justify-content: center">
+      <input type="text" class="red-input" placeholder="new Task" />
+      <button class="grey-button" style="width: fit-content">Add</button>
+    </div> -->
+  </div>
+</div>

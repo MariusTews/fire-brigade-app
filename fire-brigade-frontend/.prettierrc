@@ -1,0 +1,19 @@
+{
+  "overrides": [
+    {
+      "files": "src/**/*.html",
+      "options": {
+        "printWidth": 120,
+        "singleAttributePerLine": false,
+        "bracketSameLine": true
+      }
+    },
+    {
+      "files": "src/**/*.ts",
+      "options": {
+        "printWidth": 120,
+        "semi": true
+      }
+    }
+  ]
+}

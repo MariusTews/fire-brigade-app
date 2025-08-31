@@ -1,0 +1,84 @@
+h1 {
+  text-decoration: underline;
+  margin: 1%;
+}
+
+#form {
+  width: min-content;
+}
+
+#container {
+  display: grid;
+  grid-template-columns: 18em 18em;
+  margin: 0%;
+}
+
+.grid-item {
+  padding: 0.7em;
+}
+
+#create-button {
+  margin-top: 1em;
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+  padding-top: 0.2em;
+  padding-bottom: 0.2em;
+}
+
+#confirm-section {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5em;
+}
+
+#confirm-buttons {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 550px) {
+  #container {
+    grid-template-columns: 14em 14em;
+  }
+
+  #form {
+    margin-inline: auto;
+  }
+
+  .red-input,
+  .red-dropdown {
+    width: 13em;
+  }
+
+  #accept-button,
+  #decline-button {
+    width: 12em;
+  }
+}
+
+@media (max-width: 400px) {
+  h1 {
+    margin-inline: auto;
+    width: fit-content;
+  }
+
+  #container {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-item {
+    margin-inline: auto;
+  }
+
+  .red-input,
+  .red-dropdown {
+    width: 17em;
+  }
+
+  #accept-button,
+  #decline-button {
+    width: 7em;
+  }
+}

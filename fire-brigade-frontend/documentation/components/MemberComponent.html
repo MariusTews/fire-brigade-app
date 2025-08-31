@@ -1,0 +1,1549 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  MemberComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/member/member.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>This component is used to display the profile of a member. It contains several informations of the member like
+name, address, phone number, position, license, last login and amount of logins.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-member</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./member.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./member.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#displayedUser" >displayedUser</a>
+                            </li>
+                            <li>
+                                <a href="#user" >user</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#isOwnId" >isOwnId</a>
+                            </li>
+                            <li>
+                                <a href="#loadUser" >loadUser</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onChatButtonClicked" >onChatButtonClicked</a>
+                            </li>
+                            <li>
+                                <a href="#separateStrings" >separateStrings</a>
+                            </li>
+                            <li>
+                                <a href="#setlicenseAndLoginInfo" >setlicenseAndLoginInfo</a>
+                            </li>
+                            <li>
+                                <a href="#setProfilePicture" >setProfilePicture</a>
+                            </li>
+                            <li>
+                                <a href="#showPDF" >showPDF</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(appComponent: <a href="../components/AppComponent.html" target="_self">AppComponent</a>, router: Router, httpClient: HttpClient)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/member/member.component.ts:27</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>appComponent</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/AppComponent.html" target="_self" >AppComponent</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>instance of the AppComponent to get access to global functions</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                    <code>Router</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Router to to get information about the current route</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>httpClient</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>HttpClient to send requests to the backend</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isOwnId"></a>
+                    <span class="name">
+                        <span ><b>isOwnId</b></span>
+                        <a href="#isOwnId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isOwnId(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="161"
+                                    class="link-to-prism">src/app/components/member/member.component.ts:161</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks if the given id is the own id of the user.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the user to check if it is the own id</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>true if the id is the own id of the user, false if not</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadUser"></a>
+                    <span class="name">
+                        <span ><b>loadUser</b></span>
+                        <a href="#loadUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadUser()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="58"
+                                    class="link-to-prism">src/app/components/member/member.component.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a request to the backend to get the user with the id from the url.
+If the request was successful, the user is saved in the user variable and 3 functions process the data.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="43"
+                                    class="link-to-prism">src/app/components/member/member.component.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Is called when the component is initialized.Checks if the user is authorized and if he is a member of a fire brigade.
+If the user is authorized and a member of a fire brigade, the user is loaded from the backend</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>if the user is not authorized or not a member of a fire brigade</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onChatButtonClicked"></a>
+                    <span class="name">
+                        <span ><b>onChatButtonClicked</b></span>
+                        <a href="#onChatButtonClicked"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onChatButtonClicked(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="144"
+                                    class="link-to-prism">src/app/components/member/member.component.ts:144</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a request to the backend to create a new chat with the user with the given id.
+If the request was successful, the user is redirected to the chat.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the user to start a chat with</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="separateStrings"></a>
+                    <span class="name">
+                        <span ><b>separateStrings</b></span>
+                        <a href="#separateStrings"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>separateStrings(user: <a href="../classes/User.html" target="_self">User</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="123"
+                                    class="link-to-prism">src/app/components/member/member.component.ts:123</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Splits the name and address of the user and saves it in the displayedUser variable.
+Creates a new object for the displayedUser variable</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="../classes/User.html" target="_self" >User</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>User Object from the backend</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setlicenseAndLoginInfo"></a>
+                    <span class="name">
+                        <span ><b>setlicenseAndLoginInfo</b></span>
+                        <a href="#setlicenseAndLoginInfo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setlicenseAndLoginInfo()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="80"
+                                    class="link-to-prism">src/app/components/member/member.component.ts:80</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a request to the backend to get the license of the user.
+If the request was successful, the license is saved in the displayedUser variable.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setProfilePicture"></a>
+                    <span class="name">
+                        <span ><b>setProfilePicture</b></span>
+                        <a href="#setProfilePicture"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setProfilePicture()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="101"
+                                    class="link-to-prism">src/app/components/member/member.component.ts:101</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sets the profile picture of the user. If the user has no profile picture, a placeholder is set.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showPDF"></a>
+                    <span class="name">
+                        <span ><b>showPDF</b></span>
+                        <a href="#showPDF"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>showPDF(course: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="171"
+                                    class="link-to-prism">src/app/components/member/member.component.ts:171</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Opens a new tab with the pdf of the given course</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>course</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>course to show the pdf of (user clicked on &#39;view&#39; icon)</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedUser"></a>
+                    <span class="name">
+                        <span ><b>displayedUser</b></span>
+                        <a href="#displayedUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/member/member.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="user"></a>
+                    <span class="name">
+                        <span ><b>user</b></span>
+                        <a href="#user"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/components/member/member.component.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { AppComponent } from &#x27;src/app/app.component&#x27;;
+import { environment } from &#x27;src/environments/environment&#x27;;
+import { Buffer } from &#x27;buffer&#x27;;
+import PostChatRequestDto from &#x27;src/dto/postChatRequestDto&#x27;;
+import User from &#x27;src/model/user&#x27;;
+
+/**
+ * @author Jannis Umbach
+ * @description
+ * This component is used to display the profile of a member. It contains several informations of the member like
+ * name, address, phone number, position, license, last login and amount of logins.
+ */
+
+@Component({
+  selector: &#x27;app-member&#x27;,
+  templateUrl: &#x27;./member.component.html&#x27;,
+  styleUrls: [&#x27;./member.component.css&#x27;],
+})
+/**
+ * @module components/member/MemberComponent
+ */
+export class MemberComponent implements OnInit {
+  user: any &#x3D; {};
+  displayedUser: any &#x3D; {};
+
+  /**
+   *
+   * @param appComponent instance of the AppComponent to get access to global functions
+   * @param router Router to to get information about the current route
+   * @param httpClient HttpClient to send requests to the backend
+   */
+  constructor(private appComponent: AppComponent, private router: Router, private httpClient: HttpClient) {}
+
+  /**
+   * @returns if the user is not authorized or not a member of a fire brigade
+   * @description
+   * Is called when the component is initialized.Checks if the user is authorized and if he is a member of a fire brigade.
+   * If the user is authorized and a member of a fire brigade, the user is loaded from the backend
+   */
+  ngOnInit() {
+    if (!this.appComponent.authorize()) {
+      return;
+    }
+    if (!this.appComponent.checkFireBrigadeMembership()) {
+      return;
+    }
+    this.loadUser();
+  }
+
+  /**
+   * @description
+   * Sends a request to the backend to get the user with the id from the url.
+   * If the request was successful, the user is saved in the user variable and 3 functions process the data.
+   */
+  loadUser() {
+    let url &#x3D; this.router.url.split(&#x27;/&#x27;);
+    let userId &#x3D; url[url.length - 1];
+
+    this.httpClient.get(environment.baseurl + &#x27;users/&#x27; + userId).subscribe({
+      next: (result: any) &#x3D;&gt; {
+        this.user &#x3D; result.user;
+        this.separateStrings(result.user);
+        this.setProfilePicture();
+        this.setlicenseAndLoginInfo();
+      },
+      error: (error) &#x3D;&gt; {
+        console.log(error);
+      },
+    });
+  }
+
+  /**
+   * @description
+   * Sends a request to the backend to get the license of the user.
+   * If the request was successful, the license is saved in the displayedUser variable.
+   */
+  setlicenseAndLoginInfo() {
+    console.log(this.user);
+    this.httpClient.get(environment.baseurl + &#x27;license/&#x27; + this.user.license.licenseId).subscribe({
+      next: (result: any) &#x3D;&gt; {
+        console.log(result);
+        if (new Date(result.validUntil) &lt; new Date()) {
+          this.displayedUser.license &#x3D; &#x27;abgelaufen&#x27;;
+        } else {
+          this.displayedUser.license &#x3D; &#x27;Ja (bis &#x27; + new Date(result.validUntil).toLocaleDateString() + &#x27;)&#x27;;
+        }
+      },
+      error: (error) &#x3D;&gt; {
+        console.log(error);
+      },
+    });
+  }
+
+  /**
+   * @description
+   * Sets the profile picture of the user. If the user has no profile picture, a placeholder is set.
+   */
+  setProfilePicture() {
+    if (this.user.profilePicture !&#x3D; null) {
+      const buffer &#x3D; Buffer.from(this.user.profilePicture);
+      const blob &#x3D; new Blob([buffer], {
+        type: &#x27;image/jpeg&#x27;,
+      });
+      let url &#x3D; URL.createObjectURL(blob);
+      let img &#x3D; document.getElementById(&#x27;profile-picture&#x27;) as HTMLImageElement;
+      img.src &#x3D; url;
+    } else {
+      let img &#x3D; document.getElementById(&#x27;profile-picture&#x27;) as HTMLImageElement;
+      img.src &#x3D; &#x27;../assets/img/profile-picture-placeholder.png&#x27;;
+    }
+  }
+
+  /**
+   *
+   * @param user User Object from the backend
+   * @description
+   * Splits the name and address of the user and saves it in the displayedUser variable.
+   * Creates a new object for the displayedUser variable
+   */
+  separateStrings(user: User) {
+    this.displayedUser &#x3D; {
+      name: user.name.split(&#x27;;&#x27;)[0] + &#x27; &#x27; + user.name.split(&#x27;;&#x27;)[1],
+      streetAndNumber: user.address.split(&#x27;;&#x27;)[0] + &#x27; &#x27; + user.address.split(&#x27;;&#x27;)[1],
+      postalCodeAndCity: user.address.split(&#x27;;&#x27;)[2] + &#x27; &#x27; + user.address.split(&#x27;;&#x27;)[3],
+      username: user.username,
+      position: user.position,
+      phone: user.telephoneNumber,
+      license: &#x27;&#x27;,
+      lastLogin: user.lastLogin !&#x3D; &#x27;&#x27; ? new Date(user.lastLogin).toLocaleDateString() : &#x27;Nie eingeloggt&#x27;,
+      amountOfLogins: user.amountOfLogins,
+    };
+  }
+
+  /**
+   *
+   * @param userId Id of the user to start a chat with
+   * @description
+   * Sends a request to the backend to create a new chat with the user with the given id.
+   * If the request was successful, the user is redirected to the chat.
+   */
+  onChatButtonClicked(userId: string) {
+    const dto: PostChatRequestDto &#x3D; {
+      members: [this.appComponent.getUserId(), userId],
+    };
+    this.httpClient.post&lt;any&gt;(environment.baseurl + &#x27;chat&#x27;, dto).subscribe({
+      next: (answer) &#x3D;&gt; this.appComponent.routeTo(&#x27;/chat/&#x27; + answer.id),
+      error: (error) &#x3D;&gt; console.log(&#x27;Error in post chat&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   *
+   * @param id Id of the user to check if it is the own id
+   * @returns true if the id is the own id of the user, false if not
+   * @description
+   * Checks if the given id is the own id of the user.
+   */
+  isOwnId(id: string): boolean {
+    return id &#x3D;&#x3D;&#x3D; this.appComponent.getUserId();
+  }
+
+  /**
+   *
+   * @param course course to show the pdf of (user clicked on &#x27;view&#x27; icon)
+   * @description
+   * Opens a new tab with the pdf of the given course
+   */
+  showPDF(course: any) {
+    const buffer &#x3D; Buffer.from(course.file);
+    const blob &#x3D; new Blob([buffer], {
+      type: &#x27;application/pdf&#x27;,
+    });
+    let url &#x3D; URL.createObjectURL(blob);
+    window.open(url);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;container edit-user-page&quot;&gt;
+  &lt;div class&#x3D;&quot;row user-header&quot;&gt;
+    &lt;div class&#x3D;&quot;col&quot;&gt;
+      &lt;div class&#x3D;&quot;user-header-content&quot;&gt;
+        &lt;img src&#x3D;&quot;#&quot; alt&#x3D;&quot;profile picture&quot; id&#x3D;&quot;profile-picture&quot; /&gt;
+        &lt;div class&#x3D;&quot;name-position-information&quot;&gt;
+          &lt;div class&#x3D;&quot;name&quot;&gt;
+            &lt;p class&#x3D;&quot;user-name&quot;&gt;{{ displayedUser.name }}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;position&quot;&gt;
+            &lt;p class&#x3D;&quot;text-black-50&quot;&gt;{{ displayedUser.position }}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;button
+            class&#x3D;&quot;red-button custom-red-button&quot;
+            (click)&#x3D;&quot;onChatButtonClicked(user.userId)&quot;
+            *ngIf&#x3D;&quot;!isOwnId(user.userId)&quot;&gt;
+            &lt;mat-icon&gt;chat&lt;/mat-icon&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;row row-cols-1 row-cols-md-2 profile-details&quot;&gt;
+    &lt;div class&#x3D;&quot;col&quot;&gt;
+      &lt;div class&#x3D;&quot;phone-address&quot;&gt;
+        &lt;div class&#x3D;&quot;address&quot;&gt;
+          &lt;p class&#x3D;&quot;pretty-color-category&quot;&gt;Anschrift:&lt;/p&gt;
+          &lt;div class&#x3D;&quot;margin-left-small padding-t-05&quot; style&#x3D;&quot;display: flex&quot;&gt;
+            &lt;div class&#x3D;&quot;address-content&quot;&gt;
+              &lt;p&gt;{{ displayedUser.streetAndNumber }}&lt;/p&gt;
+              &lt;p&gt;{{ displayedUser.postalCodeAndCity }}&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;phone&quot;&gt;
+          &lt;p class&#x3D;&quot;pretty-color-category&quot;&gt;Telefon:&lt;/p&gt;
+          &lt;div class&#x3D;&quot;padding-t-05&quot; style&#x3D;&quot;display: flex&quot;&gt;
+            &lt;p class&#x3D;&quot;margin-left-small&quot;&gt;{{ displayedUser.phone }}&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;col&quot;&gt;
+      &lt;div class&#x3D;&quot;software-license&quot;&gt;
+        &lt;div class&#x3D;&quot;flex-row&quot;&gt;
+          &lt;p class&#x3D;&quot;pretty-color-category&quot;&gt;Softwarelizenz:&lt;/p&gt;
+          &lt;div class&#x3D;&quot;padding-t-05&quot;&gt;
+            &lt;p class&#x3D;&quot;margin-left-small&quot;&gt;{{ displayedUser.license }}&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;flex-row&quot;&gt;
+          &lt;p class&#x3D;&quot;pretty-color-category&quot;&gt;Anzahl der Logins:&lt;/p&gt;
+          &lt;div class&#x3D;&quot;padding-t-05&quot;&gt;
+            &lt;p class&#x3D;&quot;margin-left-small&quot;&gt;{{ displayedUser.amountOfLogins }}&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;flex-row&quot;&gt;
+          &lt;p class&#x3D;&quot;pretty-color-category&quot;&gt;Zuletzt eingeloggt:&lt;/p&gt;
+          &lt;div class&#x3D;&quot;padding-t-05&quot;&gt;
+            &lt;p class&#x3D;&quot;margin-left-small no-margin-bottom&quot;&gt;{{ displayedUser.lastLogin }}&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;col-10&quot;&gt;
+    &lt;div class&#x3D;&quot;courses&quot;&gt;
+      &lt;p class&#x3D;&quot;pretty-color-category&quot;&gt;Absolvierte Lehrgänge&lt;/p&gt;
+      &lt;div class&#x3D;&quot;margin-left-small courses-container&quot;&gt;
+        &lt;ul&gt;
+          &lt;li *ngFor&#x3D;&quot;let course of user.certifiedCourse&quot;&gt;
+            &lt;div class&#x3D;&quot;courses-edit-list-item&quot;&gt;
+              &lt;mat-icon class&#x3D;&quot;text-info&quot; (click)&#x3D;&quot;showPDF(course)&quot;&gt;cloud_download&lt;/mat-icon&gt;
+              &lt;span class&#x3D;&quot;margin-left-small&quot;&gt;{{ course.name }} bei {{ course.acquiredAt }}&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./member.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">#profile-picture {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  background-size: cover;
+  object-position: top;
+}
+
+.edit-user-page {
+  margin-top: 50px;
+  font-size: 1.5rem;
+  /* margin-left: 5rem; */
+  min-width: 90%;
+}
+
+.user-header {
+  padding-bottom: 3rem;
+  /* border-bottom: 1px solid black; */
+  width: fit-content;
+  background: rgb(176, 71, 89, 0.7);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 2rem;
+  margin-left: 4px;
+}
+
+.user-name {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.profile-details {
+  padding-top: 3rem;
+  border-top: 1px solid grey;
+}
+
+.user-header-content {
+  display: flex;
+  align-items: center;
+}
+
+.name-position-information {
+  display: flex;
+  flex-direction: column;
+  margin-left: 2rem;
+}
+
+.custom-red-button {
+  margin-top: 2rem;
+  width: 120px;
+  height: 50px;
+}
+
+.name {
+  display: flex;
+  flex-direction: row;
+}
+
+.position {
+  display: flex;
+  flex-direction: row;
+}
+
+.margin-left-small {
+  margin-left: 1rem;
+}
+
+.margin-bottom-p {
+  margin-bottom: 12px;
+}
+
+.profile-picture-edit {
+  margin-left: -2rem;
+  margin-top: 3rem;
+}
+
+.address {
+  display: flex;
+  flex-direction: row;
+}
+
+.software-license {
+  background-color: rgba(249, 155, 125, 0.4);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+}
+
+.padding-t-05 {
+  padding-top: 0.5rem;
+}
+
+.address-edit-icon {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.pretty-color-category {
+  height: fit-content;
+  padding: 0.5rem;
+  background: rgb(249, 155, 125);
+  border-radius: 10px;
+}
+
+.phone {
+  display: flex;
+  flex-direction: row;
+  margin-top: 2rem;
+}
+
+.phone-address {
+  background-color: rgba(249, 155, 125, 0.4);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  height: 100%;
+}
+
+.software-license &gt; .flex-row:first-of-type,
+.software-license &gt; .flex-row:nth-of-type(2) {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 1.5rem;
+}
+
+.software-license &gt; .flex-row:nth-of-type(3) {
+  display: flex;
+  flex-direction: row;
+}
+
+.courses {
+  display: flex;
+  flex-direction: row;
+  margin-top: 2rem;
+  background-color: rgba(249, 155, 125, 0.4);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+}
+
+.col-10 {
+  min-width: 100%;
+}
+
+.courses ul &gt; li {
+  margin-bottom: 12px;
+}
+
+.courses-list-item {
+  display: flex;
+  align-items: center;
+}
+
+.courses-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.no-margin-botttom {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1000px) {
+  .edit-user-page {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .edit-user-page {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .user-name {
+    font-size: 1.5rem;
+  }
+
+  .custom-red-button {
+    width: 80px;
+    height: 40px;
+    margin-top: 0.5rem;
+  }
+
+  .profile-details {
+    width: 100%;
+  }
+
+  .profile-details &gt; .col:first-of-type {
+    margin-bottom: 1rem;
+  }
+
+  .phone {
+    margin-top: 0;
+  }
+
+  .address {
+    justify-content: space-between;
+  }
+
+  .address-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .phone {
+    justify-content: space-between;
+  }
+
+  .courses {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1rem;
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .flex-row {
+    justify-content: space-between;
+  }
+
+  .courses-container {
+    margin: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  #profile-picture {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile-details {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .edit-user-page {
+    font-size: 0.8rem;
+  }
+
+  .user-name {
+    font-size: 1rem;
+  }
+
+  .custom-red-button {
+    width: 60px;
+    height: 30px;
+    margin-top: 0.5rem;
+  }
+
+  .name-position-information {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+  }
+
+  .user-header-content {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="container edit-user-page">  <div class="row user-header">    <div class="col">      <div class="user-header-content">        <img src="#" alt="profile picture" id="profile-picture" />        <div class="name-position-information">          <div class="name">            <p class="user-name">{{ displayedUser.name }}</p>          </div>          <div class="position">            <p class="text-black-50">{{ displayedUser.position }}</p>          </div>          <button            class="red-button custom-red-button"            (click)="onChatButtonClicked(user.userId)"            *ngIf="!isOwnId(user.userId)">            <mat-icon>chat</mat-icon>          </button>        </div>      </div>    </div>  </div>  <div class="row row-cols-1 row-cols-md-2 profile-details">    <div class="col">      <div class="phone-address">        <div class="address">          <p class="pretty-color-category">Anschrift:</p>          <div class="margin-left-small padding-t-05" style="display: flex">            <div class="address-content">              <p>{{ displayedUser.streetAndNumber }}</p>              <p>{{ displayedUser.postalCodeAndCity }}</p>            </div>          </div>        </div>        <div class="phone">          <p class="pretty-color-category">Telefon:</p>          <div class="padding-t-05" style="display: flex">            <p class="margin-left-small">{{ displayedUser.phone }}</p>          </div>        </div>      </div>    </div>    <div class="col">      <div class="software-license">        <div class="flex-row">          <p class="pretty-color-category">Softwarelizenz:</p>          <div class="padding-t-05">            <p class="margin-left-small">{{ displayedUser.license }}</p>          </div>        </div>        <div class="flex-row">          <p class="pretty-color-category">Anzahl der Logins:</p>          <div class="padding-t-05">            <p class="margin-left-small">{{ displayedUser.amountOfLogins }}</p>          </div>        </div>        <div class="flex-row">          <p class="pretty-color-category">Zuletzt eingeloggt:</p>          <div class="padding-t-05">            <p class="margin-left-small no-margin-bottom">{{ displayedUser.lastLogin }}</p>          </div>        </div>      </div>    </div>  </div>  <div class="col-10">    <div class="courses">      <p class="pretty-color-category">Absolvierte Lehrgänge</p>      <div class="margin-left-small courses-container">        <ul>          <li *ngFor="let course of user.certifiedCourse">            <div class="courses-edit-list-item">              <mat-icon class="text-info" (click)="showPDF(course)">cloud_download</mat-icon>              <span class="margin-left-small">{{ course.name }} bei {{ course.acquiredAt }}</span>            </div>          </li>        </ul>      </div>    </div>  </div></section></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'MemberComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'MemberComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

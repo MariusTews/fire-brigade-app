@@ -1,0 +1,29 @@
+<div id="home-container">
+  <div class="content-image">
+    <div>
+      <img src="../../../assets/img/logo.png" alt="Logo of the dashboard" id="app-logo" />
+      <h1>Feuerwehr<br />Dashboard</h1>
+    </div>
+    <div>
+      <!-- https://www.flaticon.com/de/kostenloses-icon/feuerwehr_980853?term=feuerwehr&page=1&position=2&origin=tag&related_id=980853 -->
+      <img
+        src="../../../assets/img/fire-brigade-station.png"
+        alt="Logo of the dashboard"
+        id="fire-brigade-station-logo" />
+    </div>
+  </div>
+  <div class="content-form overflow-auto">
+    <div class="content-form-container">
+      <h1 class="header-banner">Willkommen</h1>
+      <p>Um unser Dashboard zu benutzen, loggen Sie sich bitte ein oder erstellen einen neuen Account.</p>
+      <form [formGroup]="formGroup" (ngSubmit)="loginUser()">
+        <input class="red-input" placeholder="Benutzername" formControlName="userName" />
+        <input type="password" class="red-input" placeholder="Passwort" formControlName="userPassword" />
+        <button class="grey-button submit-button" [disabled]="formGroup.invalid" type="submit">Einloggen</button>
+        <div *ngIf="loginFailed" class="text-danger"><p>Benutzername oder Passwort falsch</p></div>
+        <div *ngIf="loginError" class="text-danger"><p>Es ist ein Fehler aufgetreten, versuche es noch einmal</p></div>
+        <a (click)="createUser()" id="create-new-account">neuen Account erstellen</a>
+      </form>
+    </div>
+  </div>
+</div>

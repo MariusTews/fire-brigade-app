@@ -1,0 +1,12 @@
+<div class="modal-container">
+  <h1>Datenschutzerklärung und Nutzungsbedingungen</h1>
+  <p>
+    Hallo Nutzer, <br />Wir haben unsere Datenschutzerklärung und Nutzungsbedingungen aktualisiert. Wenn du unser
+    Dashboard weiter benutzen willst, musst du diese akzeptieren. <br />
+    Hier kannst du unsere
+    <a routerLink="/termsOfRights/{{ data.sourceRoute }}" (click)="viewTermsOfRights()">AGB</a> nochmal nachlesen.
+  </p>
+
+  <button mat-button cdkFocusInitial (click)="onDeclineTermsOfRights()">Ablehnen und ausloggen</button>
+  <button mat-button (click)="onAcceptTermsOfRights()">Akzeptieren</button>
+</div>

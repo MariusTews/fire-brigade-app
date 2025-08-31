@@ -1,0 +1,268 @@
+#profile-picture {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  background-size: cover;
+  object-position: top;
+}
+
+.edit-user-page {
+  margin-top: 50px;
+  font-size: 1.5rem;
+  /* margin-left: 5rem; */
+  min-width: 90%;
+}
+
+.user-header {
+  padding-bottom: 3rem;
+  /* border-bottom: 1px solid black; */
+  width: fit-content;
+  background: rgb(176, 71, 89, 0.7);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 2rem;
+  margin-left: 4px;
+}
+
+.user-name {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.profile-details {
+  padding-top: 3rem;
+  border-top: 1px solid grey;
+}
+
+.user-header-content {
+  display: flex;
+  align-items: center;
+}
+
+.name-position-information {
+  display: flex;
+  flex-direction: column;
+  margin-left: 2rem;
+}
+
+.custom-red-button {
+  margin-top: 2rem;
+  width: 120px;
+  height: 50px;
+}
+
+.name {
+  display: flex;
+  flex-direction: row;
+}
+
+.position {
+  display: flex;
+  flex-direction: row;
+}
+
+.margin-left-small {
+  margin-left: 1rem;
+}
+
+.margin-bottom-p {
+  margin-bottom: 12px;
+}
+
+.profile-picture-edit {
+  margin-left: -2rem;
+  margin-top: 3rem;
+}
+
+.address {
+  display: flex;
+  flex-direction: row;
+}
+
+.software-license {
+  background-color: rgba(249, 155, 125, 0.4);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+}
+
+.padding-t-05 {
+  padding-top: 0.5rem;
+}
+
+.address-edit-icon {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.pretty-color-category {
+  height: fit-content;
+  padding: 0.5rem;
+  background: rgb(249, 155, 125);
+  border-radius: 10px;
+}
+
+.phone {
+  display: flex;
+  flex-direction: row;
+  margin-top: 2rem;
+}
+
+.phone-address {
+  background-color: rgba(249, 155, 125, 0.4);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  height: 100%;
+}
+
+.software-license > .flex-row:first-of-type,
+.software-license > .flex-row:nth-of-type(2) {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 1.5rem;
+}
+
+.software-license > .flex-row:nth-of-type(3) {
+  display: flex;
+  flex-direction: row;
+}
+
+.courses {
+  display: flex;
+  flex-direction: row;
+  margin-top: 2rem;
+  background-color: rgba(249, 155, 125, 0.4);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+}
+
+.col-10 {
+  min-width: 100%;
+}
+
+.courses ul > li {
+  margin-bottom: 12px;
+}
+
+.courses-list-item {
+  display: flex;
+  align-items: center;
+}
+
+.courses-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.no-margin-botttom {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1000px) {
+  .edit-user-page {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .edit-user-page {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .user-name {
+    font-size: 1.5rem;
+  }
+
+  .custom-red-button {
+    width: 80px;
+    height: 40px;
+    margin-top: 0.5rem;
+  }
+
+  .profile-details {
+    width: 100%;
+  }
+
+  .profile-details > .col:first-of-type {
+    margin-bottom: 1rem;
+  }
+
+  .phone {
+    margin-top: 0;
+  }
+
+  .address {
+    justify-content: space-between;
+  }
+
+  .address-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .phone {
+    justify-content: space-between;
+  }
+
+  .courses {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1rem;
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .flex-row {
+    justify-content: space-between;
+  }
+
+  .courses-container {
+    margin: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  #profile-picture {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile-details {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .edit-user-page {
+    font-size: 0.8rem;
+  }
+
+  .user-name {
+    font-size: 1rem;
+  }
+
+  .custom-red-button {
+    width: 60px;
+    height: 30px;
+    margin-top: 0.5rem;
+  }
+
+  .name-position-information {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+  }
+
+  .user-header-content {
+    flex-direction: column;
+    align-items: center;
+  }
+}

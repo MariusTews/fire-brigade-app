@@ -1,0 +1,1204 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  HomeComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/home/home.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>This component is in the most cases the start of the web application.
+It contains the login form with input fields for a username and a password.
+With the click on the login button the credentials will be checked in the backend and the the user will be logged in
+after a successful verification.
+With a click on the register button, the user will be redirected to the register page to create a new account.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-home</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./home.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./home.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#dialog" >dialog</a>
+                            </li>
+                            <li>
+                                <a href="#formGroup" >formGroup</a>
+                            </li>
+                            <li>
+                                <a href="#loginError" >loginError</a>
+                            </li>
+                            <li>
+                                <a href="#loginFailed" >loginFailed</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#createUser" >createUser</a>
+                            </li>
+                            <li>
+                                <a href="#loginUser" >loginUser</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#routeTo" >routeTo</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(httpClient: HttpClient, appComponent: <a href="../components/AppComponent.html" target="_self">AppComponent</a>, dialog: MatDialog)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/home/home.component.ts:34</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>httpClient</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>HttpClient to send requests to the backend</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>appComponent</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/AppComponent.html" target="_self" >AppComponent</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>instance of the AppComponent to get access to global functions</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>dialog</td>
+                                                  
+                                                        <td>
+                                                                    <code>MatDialog</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>MatDialog, used to ensure that the user has accepted the terms of rights</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createUser"></a>
+                    <span class="name">
+                        <span ><b>createUser</b></span>
+                        <a href="#createUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createUser()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="139"
+                                    class="link-to-prism">src/app/components/home/home.component.ts:139</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Will be called if the user clicks on the register button.
+The user will be redirected to the register page.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loginUser"></a>
+                    <span class="name">
+                        <span ><b>loginUser</b></span>
+                        <a href="#loginUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loginUser()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="68"
+                                    class="link-to-prism">src/app/components/home/home.component.ts:68</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Will be called if the user clicks on the login button.
+It will check if the username and the password are not null.</p>
+<p>After successful response from the backend, the user will be informed about the terms of rights
+if the user has not accepted the (maybe updated) terms of rights yet.
+If the user not accepts the terms of rights, the user will be logged out.</p>
+<p>If the credentials are correct and the terms of rights are already accepted, the user will be logged in.
+If the credentials are not correct, the user will be informed about the wrong credentials.</p>
+<p>After a successful login, the user will be redirected to the overview page and the userId / fireBrigadeId
+will be set in the appComponent.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="47"
+                                    class="link-to-prism">src/app/components/home/home.component.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>if the user is logged in ==&gt; app component will route to overview</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routeTo"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>routeTo</b></span>
+                        <a href="#routeTo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>routeTo(route: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="152"
+                                    class="link-to-prism">src/app/components/home/home.component.ts:152</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calls the routeTo function of the appComponent to route to the given route.
+<a href="../components/AppComponent.html#routeTo">test</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">routeTo(&#39;overview&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>route</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>route to which the user will be redirected</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dialog"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>dialog</b></span>
+                        <a href="#dialog"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MatDialog</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/components/home/home.component.ts:42</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description">MatDialog, used to ensure that the user has accepted the terms of rights</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formGroup"></a>
+                    <span class="name">
+                        <span ><b>formGroup</b></span>
+                        <a href="#formGroup"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup({
+    userName: new FormControl(&#x27;&#x27;, [Validators.required]),
+    userPassword: new FormControl(&#x27;&#x27;, [Validators.required]),
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/home/home.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loginError"></a>
+                    <span class="name">
+                        <span ><b>loginError</b></span>
+                        <a href="#loginError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/home/home.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loginFailed"></a>
+                    <span class="name">
+                        <span ><b>loginFailed</b></span>
+                        <a href="#loginFailed"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/home/home.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { FormGroup, FormControl, Validators } from &#x27;@angular/forms&#x27;;
+import { MatDialog } from &#x27;@angular/material/dialog&#x27;;
+import { AppComponent } from &#x27;src/app/app.component&#x27;;
+import LoginUserDto from &#x27;src/dto/loginUserDto&#x27;;
+import { environment } from &#x27;src/environments/environment&#x27;;
+import { TermsOfRightsModalComponent } from &#x27;./modals/terms-of-rights-modal/terms-of-rights-modal.component&#x27;;
+
+/**
+ * @author Jannis Umbach
+ * @description
+ * This component is in the most cases the start of the web application.
+ * It contains the login form with input fields for a username and a password.
+ * With the click on the login button the credentials will be checked in the backend and the the user will be logged in
+ * after a successful verification.
+ * With a click on the register button, the user will be redirected to the register page to create a new account.
+ */
+
+@Component({
+  selector: &#x27;app-home&#x27;,
+  templateUrl: &#x27;./home.component.html&#x27;,
+  styleUrls: [&#x27;./home.component.css&#x27;],
+})
+/**
+ * @module components/home/HomeComponent
+ */
+export class HomeComponent implements OnInit {
+  formGroup &#x3D; new FormGroup({
+    userName: new FormControl(&#x27;&#x27;, [Validators.required]),
+    userPassword: new FormControl(&#x27;&#x27;, [Validators.required]),
+  });
+  loginFailed: boolean &#x3D; false;
+  loginError: boolean &#x3D; false;
+
+  /**
+   *
+   * @param {HttpClient} httpClient HttpClient to send requests to the backend
+   * @param {AppComponent} appComponent instance of the AppComponent to get access to global functions
+   * @param {MatDialog} dialog MatDialog, used to ensure that the user has accepted the terms of rights
+   */
+  constructor(private httpClient: HttpClient, private appComponent: AppComponent, public dialog: MatDialog) {}
+
+  /**
+   * @returns if the user is logged in &#x3D;&#x3D;&gt; app component will route to overview
+   */
+  ngOnInit() {
+    if (!this.appComponent.checkUserLoggedIn()) {
+      return;
+    }
+  }
+
+  /**
+   * @description
+   * Will be called if the user clicks on the login button.
+   * It will check if the username and the password are not null.
+   *
+   * After successful response from the backend, the user will be informed about the terms of rights
+   * if the user has not accepted the (maybe updated) terms of rights yet.
+   * If the user not accepts the terms of rights, the user will be logged out.
+   *
+   * If the credentials are correct and the terms of rights are already accepted, the user will be logged in.
+   * If the credentials are not correct, the user will be informed about the wrong credentials.
+   *
+   * After a successful login, the user will be redirected to the overview page and the userId / fireBrigadeId
+   * will be set in the appComponent.
+   */
+  loginUser() {
+    if (this.formGroup.controls.userName.value !&#x3D; null &amp;&amp; this.formGroup.controls.userPassword.value !&#x3D; null) {
+      const dto: LoginUserDto &#x3D; {
+        userName: this.formGroup.controls.userName.value,
+        userPassword: this.formGroup.controls.userPassword.value,
+      };
+      this.httpClient.post&lt;any&gt;(environment.baseurl + &#x27;users/login&#x27;, dto).subscribe({
+        next: (answer) &#x3D;&gt; {
+          if (answer !&#x3D; null) {
+            if (answer.termsOfRightsActual &#x3D;&#x3D; false) {
+              const dialogRef &#x3D; this.dialog.open(TermsOfRightsModalComponent, {
+                width: &#x27;550px&#x27;,
+                data: { sourceRoute: &#x27;home&#x27; },
+              });
+              dialogRef.afterClosed().subscribe((result) &#x3D;&gt; {
+                if (result.accepted &#x3D;&#x3D; null) {
+                } else if (result.accepted) {
+                  this.httpClient
+                    .post&lt;any&gt;(environment.baseurl + &#x27;users/refreshTermsOfRights/&#x27; + answer.foundUser.userId, {})
+                    .subscribe({
+                      next: (updateResult) &#x3D;&gt; {
+                        if (updateResult.affected &#x3D;&#x3D; 1) {
+                          this.loginFailed &#x3D; false;
+                          this.loginError &#x3D; false;
+                          this.appComponent.setUserId(answer.foundUser.userId);
+                          if (answer.foundUser.fireBrigade !&#x3D; null) {
+                            this.appComponent.setFireBrigadeId(answer.foundUser.fireBrigade.fireBrigadeId);
+                            this.routeTo(&#x27;overview&#x27;);
+                          } else {
+                            this.routeTo(&#x27;searchFireBrigade&#x27;);
+                          }
+                        } else {
+                          console.log(&#x27;Error on refresh terms of rights&#x27;);
+                        }
+                      },
+                      error: (error) &#x3D;&gt; {
+                        console.log(error);
+                      },
+                    });
+                } else {
+                  this.appComponent.routeTo(&#x27;home&#x27;);
+                }
+              });
+            } else {
+              this.loginFailed &#x3D; false;
+              this.loginError &#x3D; false;
+              this.appComponent.setUserId(answer.foundUser.userId);
+              if (answer.foundUser.fireBrigade !&#x3D; null) {
+                this.appComponent.setFireBrigadeId(answer.foundUser.fireBrigade.fireBrigadeId);
+                this.appComponent.routeTo(&#x27;overview&#x27;);
+              } else {
+                this.appComponent.routeTo(&#x27;searchFireBrigade&#x27;);
+              }
+            }
+          } else {
+            this.loginFailed &#x3D; true;
+          }
+        },
+        error: (error) &#x3D;&gt; {
+          console.log(&#x27;Error on login user&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;);
+          this.loginError &#x3D; true;
+        },
+      });
+    }
+  }
+
+  /**
+   * @description
+   * Will be called if the user clicks on the register button.
+   * The user will be redirected to the register page.
+   */
+  createUser() {
+    this.routeTo(&#x27;createUser&#x27;);
+  }
+
+  /**
+   *
+   * @description
+   * Calls the routeTo function of the appComponent to route to the given route.
+   * [test]{@link AppComponent#routeTo}
+   * @param {string} route route to which the user will be redirected
+   * @example
+   * routeTo(&#x27;overview&#x27;);
+   */
+  public routeTo(route: string) {
+    this.appComponent.routeTo(route);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div id&#x3D;&quot;home-container&quot;&gt;
+  &lt;div class&#x3D;&quot;content-image&quot;&gt;
+    &lt;div&gt;
+      &lt;img src&#x3D;&quot;../../../assets/img/logo.png&quot; alt&#x3D;&quot;Logo of the dashboard&quot; id&#x3D;&quot;app-logo&quot; /&gt;
+      &lt;h1&gt;Feuerwehr&lt;br /&gt;Dashboard&lt;/h1&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;!-- https://www.flaticon.com/de/kostenloses-icon/feuerwehr_980853?term&#x3D;feuerwehr&amp;page&#x3D;1&amp;position&#x3D;2&amp;origin&#x3D;tag&amp;related_id&#x3D;980853 --&gt;
+      &lt;img
+        src&#x3D;&quot;../../../assets/img/fire-brigade-station.png&quot;
+        alt&#x3D;&quot;Logo of the dashboard&quot;
+        id&#x3D;&quot;fire-brigade-station-logo&quot; /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;content-form overflow-auto&quot;&gt;
+    &lt;div class&#x3D;&quot;content-form-container&quot;&gt;
+      &lt;h1 class&#x3D;&quot;header-banner&quot;&gt;Willkommen&lt;/h1&gt;
+      &lt;p&gt;Um unser Dashboard zu benutzen, loggen Sie sich bitte ein oder erstellen einen neuen Account.&lt;/p&gt;
+      &lt;form [formGroup]&#x3D;&quot;formGroup&quot; (ngSubmit)&#x3D;&quot;loginUser()&quot;&gt;
+        &lt;input class&#x3D;&quot;red-input&quot; placeholder&#x3D;&quot;Benutzername&quot; formControlName&#x3D;&quot;userName&quot; /&gt;
+        &lt;input type&#x3D;&quot;password&quot; class&#x3D;&quot;red-input&quot; placeholder&#x3D;&quot;Passwort&quot; formControlName&#x3D;&quot;userPassword&quot; /&gt;
+        &lt;button class&#x3D;&quot;grey-button submit-button&quot; [disabled]&#x3D;&quot;formGroup.invalid&quot; type&#x3D;&quot;submit&quot;&gt;Einloggen&lt;/button&gt;
+        &lt;div *ngIf&#x3D;&quot;loginFailed&quot; class&#x3D;&quot;text-danger&quot;&gt;&lt;p&gt;Benutzername oder Passwort falsch&lt;/p&gt;&lt;/div&gt;
+        &lt;div *ngIf&#x3D;&quot;loginError&quot; class&#x3D;&quot;text-danger&quot;&gt;&lt;p&gt;Es ist ein Fehler aufgetreten, versuche es noch einmal&lt;/p&gt;&lt;/div&gt;
+        &lt;a (click)&#x3D;&quot;createUser()&quot; id&#x3D;&quot;create-new-account&quot;&gt;neuen Account erstellen&lt;/a&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./home.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">#home-container {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+}
+
+.content-image {
+  background-color: var(--tertiary-color);
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.content-image &gt; div:first-of-type {
+  display: flex;
+  align-items: center;
+  padding-top: 2rem;
+  padding-left: 2rem;
+}
+
+.content-image &gt; div:first-of-type h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 85%;
+  margin-left: 1.2rem;
+}
+
+.content-image &gt; div:last-of-type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#app-logo {
+  height: 60px;
+  width: 60px;
+}
+
+#fire-brigade-station-logo {
+  height: 500px;
+  width: 500px;
+}
+
+.content-form {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content-form-container {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.2rem;
+}
+
+.content-form-container &gt; h1 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+
+.content-form-container &gt; p {
+  margin-bottom: 2rem;
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.content-form-container &gt; form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.content-form-container &gt; form &gt; input:first-of-type {
+  margin-bottom: 1rem;
+}
+
+.content-form-container &gt; form &gt; input:last-of-type {
+  margin-bottom: 1.5rem;
+}
+
+#create-new-account {
+  text-decoration: underline;
+  color: blue;
+}
+
+#create-new-account:hover {
+  cursor: pointer;
+}
+
+.submit-button {
+  height: 3rem;
+  width: 8rem;
+  border: 0;
+  margin-bottom: 2rem;
+  cursor: pointer;
+}
+
+@media only screen and (max-width: 1268px) {
+  #home-container {
+    flex-direction: column;
+  }
+
+  #fire-brigade-station-logo {
+    height: 300px;
+    width: 300px;
+  }
+
+  .content-form {
+    height: 100%;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}
+
+@media only screen and (max-height: 750px) and (max-width: 750px) {
+  .content-image &gt; div:last-of-type {
+    top: 60%;
+  }
+}
+
+@media only screen and (max-height: 650px) {
+  .content-image {
+    height: initial;
+  }
+
+  .content-image &gt; div:last-of-type {
+    display: none;
+  }
+
+  .content-image &gt; div:first-of-type {
+    padding-bottom: 2rem;
+  }
+}
+
+@media only screen and (max-width: 750px) {
+  #fire-brigade-station-logo {
+    height: 150px;
+    width: 150px;
+  }
+
+  #app-logo {
+    height: 40px;
+    width: 40px;
+  }
+
+  .content-form-container &gt; p {
+    font-size: 1rem;
+  }
+
+  .content-form-container {
+    font-size: 1rem;
+  }
+
+  .content-form-container &gt; h1 {
+    font-size: 2rem;
+  }
+
+  .content-image &gt; div:first-of-type h1 {
+    font-size: 1.2rem;
+    margin-left: 0.8rem;
+  }
+}
+
+@media (max-height: 445px) {
+  .content-form {
+    align-items: unset;
+  }
+
+  .header-banner {
+    margin-top: 1.5rem;
+  }
+
+  #create-new-account {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-height: 780px) and (max-width: 1268px) {
+  .content-form {
+    align-items: unset;
+  }
+
+  .header-banner {
+    margin-top: 1.5rem;
+  }
+
+  #create-new-account {
+    margin-bottom: 1.5rem;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div id="home-container">  <div class="content-image">    <div>      <img src="../../../assets/img/logo.png" alt="Logo of the dashboard" id="app-logo" />      <h1>Feuerwehr<br />Dashboard</h1>    </div>    <div>      <!-- https://www.flaticon.com/de/kostenloses-icon/feuerwehr_980853?term=feuerwehr&page=1&position=2&origin=tag&related_id=980853 -->      <img        src="../../../assets/img/fire-brigade-station.png"        alt="Logo of the dashboard"        id="fire-brigade-station-logo" />    </div>  </div>  <div class="content-form overflow-auto">    <div class="content-form-container">      <h1 class="header-banner">Willkommen</h1>      <p>Um unser Dashboard zu benutzen, loggen Sie sich bitte ein oder erstellen einen neuen Account.</p>      <form [formGroup]="formGroup" (ngSubmit)="loginUser()">        <input class="red-input" placeholder="Benutzername" formControlName="userName" />        <input type="password" class="red-input" placeholder="Passwort" formControlName="userPassword" />        <button class="grey-button submit-button" [disabled]="formGroup.invalid" type="submit">Einloggen</button>        <div *ngIf="loginFailed" class="text-danger"><p>Benutzername oder Passwort falsch</p></div>        <div *ngIf="loginError" class="text-danger"><p>Es ist ein Fehler aufgetreten, versuche es noch einmal</p></div>        <a (click)="createUser()" id="create-new-account">neuen Account erstellen</a>      </form>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'HomeComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'HomeComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

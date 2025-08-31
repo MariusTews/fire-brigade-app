@@ -1,0 +1,2709 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  CreateUserComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/create-user/create-user.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>This component is used to create a new user account. The user has to put in his personal information
+like name, username, password, address etc. and has to accept the terms of rights. With an upload button
+the user also can upload a profile picture for his account. After clicking on &#39;register&#39; the user will be
+redirected to the home page if the user does not exist already. Otherwise the user is informed and no account
+will be created.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-create-user</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./create-user.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./create-user.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#dialog" >dialog</a>
+                            </li>
+                            <li>
+                                <a href="#displayedUserFireBrigade" >displayedUserFireBrigade</a>
+                            </li>
+                            <li>
+                                <a href="#fireBrigades" >fireBrigades</a>
+                            </li>
+                            <li>
+                                <a href="#formGroup" >formGroup</a>
+                            </li>
+                            <li>
+                                <a href="#profilePicture" >profilePicture</a>
+                            </li>
+                            <li>
+                                <a href="#userAlreadyExists" >userAlreadyExists</a>
+                            </li>
+                            <li>
+                                <a href="#userCertifiedCourses" >userCertifiedCourses</a>
+                            </li>
+                            <li>
+                                <a href="#userCheckedCertifiedCourses" >userCheckedCertifiedCourses</a>
+                            </li>
+                            <li>
+                                <a href="#userFireBrigade" >userFireBrigade</a>
+                            </li>
+                            <li>
+                                <a href="#userPosition" >userPosition</a>
+                            </li>
+                            <li>
+                                <a href="#userPositions" >userPositions</a>
+                            </li>
+                            <li>
+                                <a href="#userRank" >userRank</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addCourse" >addCourse</a>
+                            </li>
+                            <li>
+                                <a href="#checkBoxTermsOfRightsChange" >checkBoxTermsOfRightsChange</a>
+                            </li>
+                            <li>
+                                <a href="#createNewUserFormData" >createNewUserFormData</a>
+                            </li>
+                            <li>
+                                <a href="#getAllFireBrigades" >getAllFireBrigades</a>
+                            </li>
+                            <li>
+                                <a href="#getInvalidFields" >getInvalidFields</a>
+                            </li>
+                            <li>
+                                <a href="#handleFileInputChange" >handleFileInputChange</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#openSnackBar" >openSnackBar</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#registerUser" >registerUser</a>
+                            </li>
+                            <li>
+                                <a href="#removeCourse" >removeCourse</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#routeTo" >routeTo</a>
+                            </li>
+                            <li>
+                                <a href="#selectFireBrigade" >selectFireBrigade</a>
+                            </li>
+                            <li>
+                                <a href="#selectPosition" >selectPosition</a>
+                            </li>
+                            <li>
+                                <a href="#selectRank" >selectRank</a>
+                            </li>
+                            <li>
+                                <a href="#sendFireBrigadeJoinRequest" >sendFireBrigadeJoinRequest</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(httpClient: HttpClient, appComponent: <a href="../components/AppComponent.html" target="_self">AppComponent</a>, _snackBar: MatSnackBar, dialog: MatDialog)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="83" class="link-to-prism">src/app/components/create-user/create-user.component.ts:83</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>httpClient</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>HttpClient to send requests to the backend</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>appComponent</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/AppComponent.html" target="_self" >AppComponent</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>instance of the AppComponent to get access to global functions</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>_snackBar</td>
+                                                  
+                                                        <td>
+                                                                    <code>MatSnackBar</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>small popup to inform the user about errors</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>dialog</td>
+                                                  
+                                                        <td>
+                                                                    <code>MatDialog</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>popup window, which is used to add certified courses of the user</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addCourse"></a>
+                    <span class="name">
+                        <span ><b>addCourse</b></span>
+                        <a href="#addCourse"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addCourse()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="318"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:318</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Used to open the dialog to add a certified course.
+After closing the dialog, the course will be added to the userCertifiedCourses array.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkBoxTermsOfRightsChange"></a>
+                    <span class="name">
+                        <span ><b>checkBoxTermsOfRightsChange</b></span>
+                        <a href="#checkBoxTermsOfRightsChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>checkBoxTermsOfRightsChange(checked: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="258"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:258</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>checked</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createNewUserFormData"></a>
+                    <span class="name">
+                        <span ><b>createNewUserFormData</b></span>
+                        <a href="#createNewUserFormData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createNewUserFormData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="182"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:182</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Creates a nes FormData object and put in all the user information which the user put in the input fields.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>FormData</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>FormData with all user information which is nessessary to create a new user</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getAllFireBrigades"></a>
+                    <span class="name">
+                        <span ><b>getAllFireBrigades</b></span>
+                        <a href="#getAllFireBrigades"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getAllFireBrigades()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:117</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This function loads all fire brigades from the backend and saves them in the fireBrigades array.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getInvalidFields"></a>
+                    <span class="name">
+                        <span ><b>getInvalidFields</b></span>
+                        <a href="#getInvalidFields"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getInvalidFields()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="279"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:279</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Constructs a string with all invalid fields of the user input.
+It is used in to create a matTooltip for the register button.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>string with all invalid fields</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleFileInputChange"></a>
+                    <span class="name">
+                        <span ><b>handleFileInputChange</b></span>
+                        <a href="#handleFileInputChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>handleFileInputChange(e: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="266"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:266</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>e</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="106"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:106</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Will be called if the component is initialized. If the user is not already logged in,
+all fire brigades will be loaded from the backend with call of getAllFireBrigades().</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>if the user is logged in ==&gt; app component will route to overview</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openSnackBar"></a>
+                    <span class="name">
+                        <span ><b>openSnackBar</b></span>
+                        <a href="#openSnackBar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openSnackBar(message: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, action: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="242"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:242</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>action</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="registerUser"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>registerUser</b></span>
+                        <a href="#registerUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>registerUser()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="136"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:136</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Will be called if the user clicks on the register button.
+After creating the formData with the user information, the user will be created with a post request.
+If the user already exists (response of the backend will be null), the user will be informed about that.
+Otherwise the user will be created and for every added course a post request will be sent to the backend.
+If the user selected a fire brigade, sendFireBrigadeJoinRequest() will be send a post request to the backend.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeCourse"></a>
+                    <span class="name">
+                        <span ><b>removeCourse</b></span>
+                        <a href="#removeCourse"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeCourse(course: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="331"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:331</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>course</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routeTo"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>routeTo</b></span>
+                        <a href="#routeTo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>routeTo(route: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="228"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:228</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Routes the user to the given route.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">routeTo(&#39;home&#39;);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>route</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>route to which the user will be redirected</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectFireBrigade"></a>
+                    <span class="name">
+                        <span ><b>selectFireBrigade</b></span>
+                        <a href="#selectFireBrigade"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectFireBrigade(userFireBrigade: <a href="../classes/FireBrigade.html" target="_self">FireBrigade</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="253"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:253</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userFireBrigade</td>
+                                            <td>
+                                                            <code><a href="../classes/FireBrigade.html" target="_self" >FireBrigade</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectPosition"></a>
+                    <span class="name">
+                        <span ><b>selectPosition</b></span>
+                        <a href="#selectPosition"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectPosition(userPosition: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="248"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:248</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userPosition</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectRank"></a>
+                    <span class="name">
+                        <span ><b>selectRank</b></span>
+                        <a href="#selectRank"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectRank(userRank: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="238"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:238</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>The following short functions are used to proceed and save the user input in the input fields.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userRank</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sendFireBrigadeJoinRequest"></a>
+                    <span class="name">
+                        <span ><b>sendFireBrigadeJoinRequest</b></span>
+                        <a href="#sendFireBrigadeJoinRequest"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>sendFireBrigadeJoinRequest(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, fireBrigadeId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="211"
+                                    class="link-to-prism">src/app/components/create-user/create-user.component.ts:211</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a post request to the backend to join a fire brigade. After that the user will be redirected to the home page.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the user who wants to join the fire brigade</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>fireBrigadeId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the fire brigade which the user wants to join</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dialog"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>dialog</b></span>
+                        <a href="#dialog"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MatDialog</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="96" class="link-to-prism">src/app/components/create-user/create-user.component.ts:96</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description">popup window, which is used to add certified courses of the user</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedUserFireBrigade"></a>
+                    <span class="name">
+                        <span ><b>displayedUserFireBrigade</b></span>
+                        <a href="#displayedUserFireBrigade"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Feuerwehr&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">src/app/components/create-user/create-user.component.ts:76</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fireBrigades"></a>
+                    <span class="name">
+                        <span ><b>fireBrigades</b></span>
+                        <a href="#fireBrigades"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/FireBrigade.html" target="_self" >FireBrigade[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="74" class="link-to-prism">src/app/components/create-user/create-user.component.ts:74</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formGroup"></a>
+                    <span class="name">
+                        <span ><b>formGroup</b></span>
+                        <a href="#formGroup"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup({
+    firstName: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z äöüÄÖÜß-]*&#x27;),
+    ]),
+    lastName: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z äöüÄÖÜß-]*&#x27;),
+    ]),
+    userName: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9_-]*&#x27;),
+    ]),
+    userPassword: new FormControl(&#x27;&#x27;, [Validators.required, Validators.maxLength(32)]),
+    userStreet: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z äöüÄÖÜß-]*&#x27;),
+    ]),
+    userHouseNumber: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(8),
+      Validators.pattern(&#x27;[0-9]*[a-z]*&#x27;),
+    ]),
+    userPostalCode: new FormControl(&#x27;&#x27;, [Validators.required, Validators.maxLength(8), Validators.pattern(&#x27;[0-9]*&#x27;)]),
+    userCity: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z äöüÄÖÜß-]*&#x27;),
+    ]),
+    userPhone: new FormControl(&#x27;&#x27;, [Validators.required, Validators.maxLength(16), Validators.pattern(&#x27;[0-9]*&#x27;)]),
+    userPosition: new FormControl(&#x27;&#x27;, [Validators.required]),
+    userAcceptTermsOfRights: new FormControl(&#x27;&#x27;, [Validators.required]),
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/create-user/create-user.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="profilePicture"></a>
+                    <span class="name">
+                        <span ><b>profilePicture</b></span>
+                        <a href="#profilePicture"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>File</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new File([], &#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="81" class="link-to-prism">src/app/components/create-user/create-user.component.ts:81</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userAlreadyExists"></a>
+                    <span class="name">
+                        <span ><b>userAlreadyExists</b></span>
+                        <a href="#userAlreadyExists"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="83" class="link-to-prism">src/app/components/create-user/create-user.component.ts:83</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userCertifiedCourses"></a>
+                    <span class="name">
+                        <span ><b>userCertifiedCourses</b></span>
+                        <a href="#userCertifiedCourses"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="78" class="link-to-prism">src/app/components/create-user/create-user.component.ts:78</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userCheckedCertifiedCourses"></a>
+                    <span class="name">
+                        <span ><b>userCheckedCertifiedCourses</b></span>
+                        <a href="#userCheckedCertifiedCourses"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">src/app/components/create-user/create-user.component.ts:79</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userFireBrigade"></a>
+                    <span class="name">
+                        <span ><b>userFireBrigade</b></span>
+                        <a href="#userFireBrigade"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/FireBrigade.html" target="_self" >FireBrigade</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FireBrigade()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/components/create-user/create-user.component.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userPosition"></a>
+                    <span class="name">
+                        <span ><b>userPosition</b></span>
+                        <a href="#userPosition"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Rang&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="72" class="link-to-prism">src/app/components/create-user/create-user.component.ts:72</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userPositions"></a>
+                    <span class="name">
+                        <span ><b>userPositions</b></span>
+                        <a href="#userPositions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>Constants.USERPOSITIONS</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/app/components/create-user/create-user.component.ts:71</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userRank"></a>
+                    <span class="name">
+                        <span ><b>userRank</b></span>
+                        <a href="#userRank"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Dienstgrad&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/components/create-user/create-user.component.ts:69</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { FormGroup, FormControl, Validators } from &#x27;@angular/forms&#x27;;
+import { AppComponent } from &#x27;src/app/app.component&#x27;;
+import { environment } from &#x27;src/environments/environment&#x27;;
+import FireBrigade from &#x27;src/model/fireBrigade&#x27;;
+import Constants from &#x27;src/util/constants&#x27;;
+import JoinFireBrigadeDto from &#x27;src/dto/joinFireBrigadeDto&#x27;;
+import { MatSnackBar } from &#x27;@angular/material/snack-bar&#x27;;
+import { MatDialog } from &#x27;@angular/material/dialog&#x27;;
+import { EditUserDialogComponent } from &#x27;../edit-user/dialogs/edit-user-dialog/edit-user-dialog.component&#x27;;
+
+/**
+ * @author Jannis Umbach
+ * @description
+ * This component is used to create a new user account. The user has to put in his personal information
+ * like name, username, password, address etc. and has to accept the terms of rights. With an upload button
+ * the user also can upload a profile picture for his account. After clicking on &#x27;register&#x27; the user will be
+ * redirected to the home page if the user does not exist already. Otherwise the user is informed and no account
+ * will be created.
+ */
+
+@Component({
+  selector: &#x27;app-create-user&#x27;,
+  templateUrl: &#x27;./create-user.component.html&#x27;,
+  styleUrls: [&#x27;./create-user.component.css&#x27;],
+})
+/**
+ * @module components/create-user/CreateUserComponent
+ */
+export class CreateUserComponent implements OnInit {
+  formGroup &#x3D; new FormGroup({
+    firstName: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z äöüÄÖÜß-]*&#x27;),
+    ]),
+    lastName: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z äöüÄÖÜß-]*&#x27;),
+    ]),
+    userName: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z0-9_-]*&#x27;),
+    ]),
+    userPassword: new FormControl(&#x27;&#x27;, [Validators.required, Validators.maxLength(32)]),
+    userStreet: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z äöüÄÖÜß-]*&#x27;),
+    ]),
+    userHouseNumber: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(8),
+      Validators.pattern(&#x27;[0-9]*[a-z]*&#x27;),
+    ]),
+    userPostalCode: new FormControl(&#x27;&#x27;, [Validators.required, Validators.maxLength(8), Validators.pattern(&#x27;[0-9]*&#x27;)]),
+    userCity: new FormControl(&#x27;&#x27;, [
+      Validators.required,
+      Validators.maxLength(32),
+      Validators.pattern(&#x27;[A-Za-z äöüÄÖÜß-]*&#x27;),
+    ]),
+    userPhone: new FormControl(&#x27;&#x27;, [Validators.required, Validators.maxLength(16), Validators.pattern(&#x27;[0-9]*&#x27;)]),
+    userPosition: new FormControl(&#x27;&#x27;, [Validators.required]),
+    userAcceptTermsOfRights: new FormControl(&#x27;&#x27;, [Validators.required]),
+  });
+  userRank: string &#x3D; &#x27;Dienstgrad&#x27;;
+
+  userPositions: string[] &#x3D; Constants.USERPOSITIONS;
+  userPosition: string &#x3D; &#x27;Rang&#x27;;
+
+  fireBrigades: FireBrigade[] &#x3D; [];
+  userFireBrigade: FireBrigade &#x3D; new FireBrigade();
+  displayedUserFireBrigade: string &#x3D; &#x27;Feuerwehr&#x27;;
+
+  userCertifiedCourses: any[] &#x3D; [];
+  userCheckedCertifiedCourses: string[] &#x3D; [];
+
+  profilePicture: File &#x3D; new File([], &#x27;&#x27;);
+
+  userAlreadyExists: boolean &#x3D; false;
+
+  /**
+   *
+   * @param {HttpClient} httpClient HttpClient to send requests to the backend
+   * @param {AppComponent} appComponent instance of the AppComponent to get access to global functions
+   * @param {MatSnackBar} _snackBar small popup to inform the user about errors
+   * @param {MatDialog} dialog popup window, which is used to add certified courses of the user
+   */
+  constructor(
+    private httpClient: HttpClient,
+    private appComponent: AppComponent,
+    private _snackBar: MatSnackBar,
+    public dialog: MatDialog
+  ) {}
+
+  /**
+   *
+   * @returns if the user is logged in &#x3D;&#x3D;&gt; app component will route to overview
+   * @description
+   * Will be called if the component is initialized. If the user is not already logged in,
+   * all fire brigades will be loaded from the backend with call of getAllFireBrigades().
+   */
+  ngOnInit() {
+    if (!this.appComponent.checkUserLoggedIn()) {
+      return;
+    }
+    this.getAllFireBrigades();
+  }
+
+  /**
+   * @description
+   * This function loads all fire brigades from the backend and saves them in the fireBrigades array.
+   */
+  getAllFireBrigades() {
+    this.httpClient.get&lt;any&gt;(environment.baseurl + &#x27;fire-brigade/all&#x27;).subscribe({
+      next: (answer) &#x3D;&gt; {
+        this.fireBrigades &#x3D; answer;
+      },
+      error: (error) &#x3D;&gt; {
+        console.log(&#x27;Error on get all fire brigades&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;);
+      },
+    });
+  }
+
+  /**
+   * @description
+   * Will be called if the user clicks on the register button.
+   * After creating the formData with the user information, the user will be created with a post request.
+   * If the user already exists (response of the backend will be null), the user will be informed about that.
+   * Otherwise the user will be created and for every added course a post request will be sent to the backend.
+   * If the user selected a fire brigade, sendFireBrigadeJoinRequest() will be send a post request to the backend.
+   */
+  async registerUser() {
+    this.userAlreadyExists &#x3D; false;
+
+    // &amp;USELESS??  if (this.formGroup.controls.firstName.value !&#x3D; null &amp;&amp; this.formGroup.controls.lastName.value !&#x3D; null) {
+    const fd: FormData &#x3D; this.createNewUserFormData();
+    this.httpClient.post&lt;any&gt;(environment.baseurl + &#x27;users/createUser&#x27;, fd).subscribe({
+      next: (answer) &#x3D;&gt; {
+        if (answer !&#x3D; null) {
+          for (let certifiedCourse of this.userCertifiedCourses) {
+            let fdCertifiedCourse &#x3D; new FormData();
+            fdCertifiedCourse.append(&#x27;name&#x27;, certifiedCourse.name);
+            fdCertifiedCourse.append(&#x27;acquiredAt&#x27;, certifiedCourse.acquiredAt);
+            fdCertifiedCourse.append(&#x27;file&#x27;, certifiedCourse.file, certifiedCourse.file.name);
+            this.httpClient
+              .post&lt;any&gt;(environment.baseurl + &#x27;users/&#x27; + &#x27;addCertifiedCourse/&#x27; + answer.userId, fdCertifiedCourse)
+              .subscribe({
+                next: (result) &#x3D;&gt; {
+                  if (result !&#x3D; null) {
+                    console.log(&#x27;certified course added&#x27;);
+                  } else {
+                    console.log(&#x27;certified course not added&#x27;);
+                  }
+                },
+                error: (error) &#x3D;&gt; console.log(&#x27;Error on post certified course&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+              });
+          }
+          if (this.displayedUserFireBrigade !&#x3D; &#x27;Feuerwehr&#x27;) {
+            this.sendFireBrigadeJoinRequest(answer.userId, this.userFireBrigade.fireBrigadeId);
+          } else {
+            this.routeTo(&#x27;home&#x27;);
+          }
+        } else {
+          console.log(&#x27;user already exists!&#x27;);
+          this.openSnackBar(&#x27;Benutzername existiert bereits&#x27;, &#x27;OK&#x27;);
+        }
+      },
+      error: (error) &#x3D;&gt; console.log(&#x27;Error on post fire brigade&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+    // }
+  }
+
+  /**
+   * @description
+   * Creates a nes FormData object and put in all the user information which the user put in the input fields.
+   * @returns FormData with all user information which is nessessary to create a new user
+   */
+  createNewUserFormData(): FormData {
+    let fd &#x3D; new FormData();
+    fd.append(&#x27;username&#x27;, this.formGroup.controls.userName.value || &#x27;&#x27;);
+    fd.append(&#x27;userPassword&#x27;, this.formGroup.controls.userPassword.value || &#x27;&#x27;);
+    fd.append(&#x27;name&#x27;, this.formGroup.controls.firstName.value + &#x27;;&#x27; + this.formGroup.controls.lastName.value || &#x27;&#x27;);
+    fd.append(
+      &#x27;address&#x27;,
+      this.formGroup.controls.userStreet.value +
+        &#x27;;&#x27; +
+        this.formGroup.controls.userHouseNumber.value +
+        &#x27;;&#x27; +
+        this.formGroup.controls.userPostalCode.value +
+        &#x27;;&#x27; +
+        this.formGroup.controls.userCity.value || &#x27;&#x27;
+    );
+    fd.append(&#x27;telephoneNumber&#x27;, this.formGroup.controls.userPhone.value || &#x27;&#x27;);
+    fd.append(&#x27;rank&#x27;, this.userRank !&#x3D; &#x27;Dienstgrad&#x27; ? this.userRank : &#x27;&#x27;);
+    fd.append(&#x27;position&#x27;, this.formGroup.controls.userPosition.value || &#x27;&#x27;);
+    fd.append(&#x27;profilePicture&#x27;, this.profilePicture, this.profilePicture.name);
+    return fd;
+  }
+
+  /**
+   *
+   * @param {string} userId Id of the user who wants to join the fire brigade
+   * @param {string} fireBrigadeId  Id of the fire brigade which the user wants to join
+   * @description
+   * Sends a post request to the backend to join a fire brigade. After that the user will be redirected to the home page.
+   */
+  sendFireBrigadeJoinRequest(userId: string, fireBrigadeId: string) {
+    const dto: JoinFireBrigadeDto &#x3D; { userId: userId, fireBrigadeId: fireBrigadeId };
+    this.httpClient.post&lt;any&gt;(environment.baseurl + &#x27;fire-brigade/join&#x27;, dto).subscribe({
+      complete: () &#x3D;&gt; {
+        this.routeTo(&#x27;home&#x27;);
+      },
+      error: (error) &#x3D;&gt; console.log(&#x27;Error on post fire brigade&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * @param {string} route route to which the user will be redirected
+   * @description
+   * Routes the user to the given route.
+   * @example
+   * routeTo(&#x27;home&#x27;);
+   */
+  public routeTo(route: string) {
+    this.appComponent.routeTo(route);
+  }
+
+  /**
+   *
+   * @description
+   * The following short functions are used to proceed and save the user input in the input fields.
+   */
+
+  selectRank(userRank: string) {
+    this.userRank &#x3D; userRank;
+  }
+
+  openSnackBar(message: string, action: string) {
+    this._snackBar.open(message, action, {
+      duration: 5000,
+    });
+  }
+
+  selectPosition(userPosition: string) {
+    this.userPosition &#x3D; userPosition;
+    this.formGroup.controls.userPosition.setValue(userPosition);
+  }
+
+  selectFireBrigade(userFireBrigade: FireBrigade) {
+    this.userFireBrigade &#x3D; userFireBrigade;
+    this.displayedUserFireBrigade &#x3D; userFireBrigade.name;
+  }
+
+  checkBoxTermsOfRightsChange(checked: boolean) {
+    if (checked) {
+      this.formGroup.controls.userAcceptTermsOfRights.setValue(&#x27;true&#x27;);
+    } else {
+      this.formGroup.controls.userAcceptTermsOfRights.setValue(&#x27;&#x27;);
+    }
+  }
+
+  handleFileInputChange(e: any) {
+    if (e.target.files[0].type &#x3D;&#x3D;&#x3D; &#x27;image/jpeg&#x27; || e.target.files[0].type &#x3D;&#x3D;&#x3D; &#x27;image/png&#x27;) {
+      this.profilePicture &#x3D; e.target.files[0];
+      document.getElementById(&#x27;file-upload-text&#x27;)!.innerHTML &#x3D; &#x27;Profilbild hochgeladen&#x27;;
+    }
+  }
+
+  /**
+   * @description
+   * Constructs a string with all invalid fields of the user input.
+   * It is used in to create a matTooltip for the register button.
+   * @returns {string} string with all invalid fields
+   */
+  getInvalidFields(): string {
+    let string: string &#x3D; &#x27;Folgende Werte sind ungültig: &#x27;;
+    if (this.formGroup.controls.firstName.invalid) {
+      string &#x3D; string + &#x27;Vorname, &#x27;;
+    }
+    if (this.formGroup.controls.lastName.invalid) {
+      string &#x3D; string + &#x27;Nachname, &#x27;;
+    }
+    if (this.formGroup.controls.userName.invalid) {
+      string &#x3D; string + &#x27;Benutzername, &#x27;;
+    }
+    if (this.formGroup.controls.userPassword.invalid) {
+      string &#x3D; string + &#x27;Passwort, &#x27;;
+    }
+    if (this.formGroup.controls.userStreet.invalid) {
+      string &#x3D; string + &#x27;Straße, &#x27;;
+    }
+    if (this.formGroup.controls.userHouseNumber.invalid) {
+      string &#x3D; string + &#x27;Hausnummer, &#x27;;
+    }
+    if (this.formGroup.controls.userPostalCode.invalid) {
+      string &#x3D; string + &#x27;Postleitzahl, &#x27;;
+    }
+    if (this.formGroup.controls.userCity.invalid) {
+      string &#x3D; string + &#x27;Ort, &#x27;;
+    }
+    if (this.formGroup.controls.userPhone.invalid) {
+      string &#x3D; string + &#x27;Telefonnummer, &#x27;;
+    }
+    string &#x3D; string.substring(0, string.length - 2);
+    string &#x3D; string + &#x27;.&#x27;;
+    return string;
+  }
+
+  /**
+   * @description
+   * Used to open the dialog to add a certified course.
+   * After closing the dialog, the course will be added to the userCertifiedCourses array.
+   */
+  addCourse() {
+    const dialogRef &#x3D; this.dialog.open(EditUserDialogComponent, {
+      width: &#x27;550px&#x27;,
+      data: { editMode: &#x27;certifiedCourses&#x27; },
+    });
+
+    dialogRef.afterClosed().subscribe((result) &#x3D;&gt; {
+      if (result !&#x3D; null &amp;&amp; result !&#x3D; &#x27;&#x27;) {
+        this.userCertifiedCourses.push({ name: result.name, acquiredAt: result.acquiredAt, file: result.file });
+      }
+    });
+  }
+
+  removeCourse(course: any) {
+    this.userCertifiedCourses &#x3D; this.userCertifiedCourses.filter((c) &#x3D;&gt; c !&#x3D;&#x3D; course);
+  }
+}
+
+// how to get the image back from the buffer &#x3D;&#x3D;&gt; keep this here for later use somewhere else
+// const buffer &#x3D; Buffer.from(answer.profilePicture);
+// const blob &#x3D; new Blob([buffer], {
+//   type: &#x27;image/jpeg&#x27;,
+// });
+// let url &#x3D; URL.createObjectURL(blob);
+// let img &#x3D; document.getElementById(&#x27;fire-brigade-station-logo&#x27;) as HTMLImageElement;
+// img.src &#x3D; url;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div id&#x3D;&quot;create-container&quot;&gt;
+  &lt;div class&#x3D;&quot;content-image&quot;&gt;
+    &lt;div&gt;
+      &lt;img src&#x3D;&quot;../../../assets/img/logo.png&quot; alt&#x3D;&quot;Logo of the dashboard&quot; id&#x3D;&quot;app-logo&quot; /&gt;
+      &lt;h1&gt;Feuerwehr&lt;br /&gt;Dashboard&lt;/h1&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;logo-container&quot;&gt;
+      &lt;!-- https://www.flaticon.com/de/kostenloses-icon/feuerwehr_980853?term&#x3D;feuerwehr&amp;page&#x3D;1&amp;position&#x3D;2&amp;origin&#x3D;tag&amp;related_id&#x3D;980853 --&gt;
+      &lt;img
+        src&#x3D;&quot;../../../assets/img/fire-brigade-station.png&quot;
+        alt&#x3D;&quot;Logo of the dashboard&quot;
+        id&#x3D;&quot;fire-brigade-station-logo&quot; /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;content-form overflow-auto&quot;&gt;
+    &lt;div class&#x3D;&quot;content-form-container&quot;&gt;
+      &lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+        &lt;div class&#x3D;&quot;row row-cols-1 justify-content-center&quot;&gt;
+          &lt;div class&#x3D;&quot;col&quot;&gt;
+            &lt;h1 class&#x3D;&quot;text-center header-banner&quot;&gt;Willkommen&lt;/h1&gt;
+            &lt;p class&#x3D;&quot;text-center&quot;&gt;Erstelle hier einen neuen Account um Zugriff auf alle Inhalte zu erhalten&lt;/p&gt;
+            &lt;button class&#x3D;&quot;grey-button back-button&quot; [routerLink]&#x3D;&quot;[&#x27;/home&#x27;]&quot;&gt;Zurück&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;form [formGroup]&#x3D;&quot;formGroup&quot; (ngSubmit)&#x3D;&quot;registerUser()&quot;&gt;
+          &lt;div class&#x3D;&quot;row row-cols-1 row-cols-md-2 text-center&quot;&gt;
+            &lt;div class&#x3D;&quot;col&quot;&gt;
+              &lt;input class&#x3D;&quot;red-input&quot; placeholder&#x3D;&quot;Vorname&quot; formControlName&#x3D;&quot;firstName&quot; /&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;col&quot;&gt;
+              &lt;input class&#x3D;&quot;red-input&quot; placeholder&#x3D;&quot;Nachname&quot; formControlName&#x3D;&quot;lastName&quot; /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;row row-cols-1 row-cols-md-2 text-center&quot;&gt;
+            &lt;div class&#x3D;&quot;col&quot;&gt;
+              &lt;input class&#x3D;&quot;red-input&quot; placeholder&#x3D;&quot;Benutzername&quot; formControlName&#x3D;&quot;userName&quot; /&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;col&quot;&gt;
+              &lt;input type&#x3D;&quot;password&quot; class&#x3D;&quot;red-input&quot; placeholder&#x3D;&quot;Passwort&quot; formControlName&#x3D;&quot;userPassword&quot; /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;row row-cols-1 row-cols-md-2 text-center&quot;&gt;
+            &lt;div class&#x3D;&quot;col&quot;&gt;
+              &lt;input class&#x3D;&quot;red-input&quot; placeholder&#x3D;&quot;Straße&quot; formControlName&#x3D;&quot;userStreet&quot; /&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;col&quot;&gt;
+              &lt;input class&#x3D;&quot;red-input&quot; placeholder&#x3D;&quot;Hausnummer&quot; formControlName&#x3D;&quot;userHouseNumber&quot; /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;row row-cols-1 row-cols-md-2 text-center&quot;&gt;
+            &lt;div class&#x3D;&quot;col&quot;&gt;
+              &lt;input class&#x3D;&quot;red-input&quot; placeholder&#x3D;&quot;Postleitzahl&quot; formControlName&#x3D;&quot;userPostalCode&quot; /&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;col&quot;&gt;
+              &lt;input class&#x3D;&quot;red-input&quot; placeholder&#x3D;&quot;Ort&quot; formControlName&#x3D;&quot;userCity&quot; /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;row row-cols-1 row-cols-md-2 text-center&quot;&gt;
+            &lt;div class&#x3D;&quot;col&quot;&gt;
+              &lt;input class&#x3D;&quot;red-input&quot; placeholder&#x3D;&quot;Telefon&quot; formControlName&#x3D;&quot;userPhone&quot; /&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;col&quot;&gt;
+              &lt;button type&#x3D;&quot;button&quot; mat-button [matMenuTriggerFor]&#x3D;&quot;menu1&quot; class&#x3D;&quot;red-dropdown custom-dropdown&quot;&gt;
+                &lt;label class&#x3D;&quot;dropdown-label text-black-50&quot;
+                  &gt;{{ displayedUserFireBrigade }}
+                  &lt;span *ngIf&#x3D;&quot;displayedUserFireBrigade &#x3D;&#x3D; &#x27;Feuerwehr&#x27;&quot;&gt;(optional)&lt;/span&gt;&lt;/label
+                &gt;
+                &lt;mat-icon&gt;arrow_drop_down&lt;/mat-icon&gt;
+              &lt;/button&gt;
+              &lt;mat-menu #menu1&#x3D;&quot;matMenu&quot; class&#x3D;&quot;mat-menu&quot;&gt;
+                &lt;button
+                  type&#x3D;&quot;button&quot;
+                  mat-menu-item
+                  *ngFor&#x3D;&quot;let fireBrigade of fireBrigades&quot;
+                  (click)&#x3D;&quot;selectFireBrigade(fireBrigade)&quot;&gt;
+                  {{ fireBrigade.name }}
+                &lt;/button&gt;
+              &lt;/mat-menu&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;row row-cols-1 text-center&quot;&gt;
+            &lt;div class&#x3D;&quot;col&quot;&gt;
+              &lt;button
+                type&#x3D;&quot;button&quot;
+                mat-button
+                [matMenuTriggerFor]&#x3D;&quot;menu3&quot;
+                class&#x3D;&quot;red-dropdown custom-dropdown long-dropdown&quot;&gt;
+                &lt;label class&#x3D;&quot;dropdown-label text-black-50&quot;&gt;{{ userPosition }}&lt;/label&gt;
+                &lt;mat-icon&gt;arrow_drop_down&lt;/mat-icon&gt;
+              &lt;/button&gt;
+              &lt;mat-menu #menu3&#x3D;&quot;matMenu&quot; class&#x3D;&quot;mat-menu&quot;&gt;
+                &lt;button
+                  type&#x3D;&quot;button&quot;
+                  mat-menu-item
+                  *ngFor&#x3D;&quot;let position of userPositions&quot;
+                  (click)&#x3D;&quot;selectPosition(position)&quot;&gt;
+                  {{ position }}
+                &lt;/button&gt;
+              &lt;/mat-menu&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;row row-cols-1&quot;&gt;
+            &lt;div class&#x3D;&quot;col header-courses-col&quot;&gt;
+              &lt;h2 class&#x3D;&quot;header-courses&quot;&gt;Abgeschlossene Lehrgänge:&lt;/h2&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;row row-cols-1 text-center&quot;&gt;
+            &lt;div class&#x3D;&quot;col&quot; *ngFor&#x3D;&quot;let course of userCertifiedCourses&quot;&gt;
+              &lt;div class&#x3D;&quot;course-container&quot;&gt;
+                &lt;span class&#x3D;&quot;course-name&quot;&gt;{{ course.name }}&lt;/span&gt;
+                &lt;mat-icon (click)&#x3D;&quot;removeCourse(course)&quot; id&#x3D;&quot;remove-course-button&quot;&gt;remove_circle&lt;/mat-icon&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;row row-cols-1&quot; style&#x3D;&quot;display: flex; justify-content: center&quot;&gt;
+            &lt;mat-icon (click)&#x3D;&quot;addCourse()&quot; id&#x3D;&quot;add-course-button&quot;&gt;add_circle&lt;/mat-icon&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;row row-cols-1 row-cols-md-2&quot;&gt;
+            &lt;div class&#x3D;&quot;col text-center&quot;&gt;
+              &lt;label for&#x3D;&quot;files&quot;&gt;Lade ein Profilbild hoch (optional)&lt;/label&gt;
+              &lt;input type&#x3D;&quot;file&quot; (change)&#x3D;&quot;handleFileInputChange($event)&quot; id&#x3D;&quot;files&quot; accept&#x3D;&quot;.png, .jpg&quot; /&gt;
+              &lt;br /&gt;
+              &lt;span id&#x3D;&quot;file-upload-text&quot;&gt;Keine Datei hochgeladen&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;col&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;row row-cols-1&quot;&gt;
+            &lt;div class&#x3D;&quot;col text-center mt-5&quot;&gt;
+              &lt;mat-checkbox
+                style&#x3D;&quot;margin-right: 1rem&quot;
+                color&#x3D;&quot;accent&quot;
+                (change)&#x3D;&quot;checkBoxTermsOfRightsChange($event.checked)&quot;&gt;
+                Ich akzeptiere die &lt;a routerLink&#x3D;&quot;/termsOfRights/createUser&quot;&gt;AGB&lt;/a&gt;
+              &lt;/mat-checkbox&gt;
+              &lt;button
+                class&#x3D;&quot;grey-button submit-button&quot;
+                [disabled]&#x3D;&quot;formGroup.invalid&quot;
+                type&#x3D;&quot;submit&quot;
+                [matTooltip]&#x3D;&quot;getInvalidFields()&quot;
+                [matTooltipDisabled]&#x3D;&quot;formGroup.valid&quot;&gt;
+                Registrieren
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./create-user.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">#create-container {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+}
+
+.content-image {
+  background-color: var(--tertiary-color);
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.content-image &gt; div:first-of-type {
+  display: flex;
+  align-items: center;
+  padding-top: 2rem;
+  padding-left: 2rem;
+}
+
+.content-image &gt; div:first-of-type h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 85%;
+  margin-left: 1.2rem;
+}
+
+.content-image &gt; div:last-of-type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.logo-container {
+  height: 40%;
+}
+
+#app-logo {
+  height: 60px;
+  width: 60px;
+}
+
+#fire-brigade-station-logo {
+  height: 100%;
+  width: auto;
+}
+
+.content-form {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-button {
+  position: absolute;
+  top: 2%;
+  right: 1%;
+  border: 0;
+  height: 2rem;
+  width: 75px;
+}
+
+#add-course-button {
+  color: var(--secondary-color);
+  font-size: 2rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  margin: 0 0 1rem 0;
+}
+
+#remove-course-button {
+  color: red;
+  font-size: 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+}
+
+.course-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.course-name {
+  margin-right: 0.5rem;
+}
+
+/* .content-form-container {
+  font-size: 1.2rem;
+} */
+
+.submit-button {
+  height: 3rem;
+  width: 8rem;
+  border: 0;
+  margin-bottom: 2rem;
+  cursor: pointer;
+}
+
+.content-form-container .col {
+  margin-bottom: 1rem;
+}
+
+.content-form-container .col &gt; p {
+  margin-bottom: 3rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.content-form-container .col &gt; h1 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+
+.custom-dropdown {
+  border: 0;
+  width: 17em;
+}
+
+.long-dropdown {
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    var(--primary-color),
+    var(--primary-color) 92%,
+    var(--secondary-color) 92%,
+    var(--secondary-color) 100%
+  );
+}
+
+.header-courses {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.header-courses-col {
+  margin-bottom: 0 !important;
+}
+
+::ng-deep .mdc-form-field {
+  font-size: 1.2rem;
+}
+
+.red-button-costum {
+  width: 3rem;
+  padding: 0;
+  margin: 0;
+}
+
+.file-upload {
+  background-color: var(--primary-color);
+  border-radius: var(--border-radius);
+  border: 0;
+  width: 20em;
+  margin-left: 8%;
+}
+
+input[type&#x3D;&quot;file&quot;] {
+  opacity: 0;
+  z-index: -1;
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 0.1px;
+  height: 0.1px;
+  user-select: none;
+}
+
+label[for&#x3D;&quot;files&quot;] {
+  background: var(--primary-color);
+  padding: 10px;
+  color: #fff;
+  border-radius: 0.8em;
+  cursor: pointer;
+  width: 17em;
+}
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; RESPONSIVE DESIGN &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+
+@media only screen and (max-width: 1500px) {
+  #create-container {
+    flex-direction: column;
+  }
+
+  .content-form {
+    align-items: unset;
+  }
+
+  .header-banner {
+    margin-top: 1.5rem;
+  }
+
+  .content-image {
+    height: initial;
+  }
+
+  .content-image &gt; div:last-of-type {
+    display: none;
+  }
+
+  .content-image &gt; div:first-of-type {
+    padding-bottom: 2rem;
+  }
+
+  .content-form-container .col &gt; h1 {
+    margin-top: 3rem;
+  }
+}
+
+@media only screen and (max-width: 1000px) {
+  #fire-brigade-station-logo {
+    height: 200px;
+    width: 200px;
+  }
+}
+
+@media screen and (max-width: 1500px) and (max-height: 1090px) {
+  #fire-brigade-station-logo {
+    height: 200px;
+    width: 200px;
+  }
+}
+
+@media screen and (max-width: 1500px) and (max-height: 1200px) {
+  #fire-brigade-station-logo {
+    display: none;
+  }
+
+  .content-image &gt; div:first-of-type {
+    padding-bottom: 2rem;
+  }
+}
+
+@media (max-height: 850px) {
+  .content-form {
+    align-items: unset;
+  }
+
+  .header-banner {
+    margin-top: 1.5rem;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  #fire-brigade-station-logo {
+    display: none;
+  }
+
+  .content-image &gt; div:first-of-type {
+    padding-bottom: 2rem;
+  }
+
+  .long-dropdown {
+    width: 17em;
+    background: linear-gradient(
+      to right,
+      var(--primary-color),
+      var(--primary-color) 84%,
+      var(--secondary-color) 84%,
+      var(--secondary-color) 100%
+    );
+  }
+}
+
+@media only screen and (max-height: 750px) and (max-width: 750px) {
+  .content-image &gt; div:last-of-type {
+    top: 60%;
+  }
+}
+
+@media only screen and (max-height: 650px) and (max-width: 1500px) {
+  .content-image {
+    height: initial;
+  }
+
+  .content-image &gt; div:last-of-type {
+    display: none;
+  }
+
+  .content-image &gt; div:first-of-type {
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+  }
+
+  #app-logo {
+    height: 40px;
+    width: 40px;
+  }
+
+  .content-image &gt; div:first-of-type h1 {
+    font-size: 1rem;
+  }
+}
+
+@media only screen and (max-width: 650px) {
+  .content-image {
+    height: initial;
+  }
+
+  .content-image &gt; div:last-of-type {
+    display: none;
+  }
+
+  .content-image &gt; div:first-of-type {
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+  }
+
+  #app-logo {
+    height: 40px;
+    width: 40px;
+  }
+
+  .content-image &gt; div:first-of-type h1 {
+    font-size: 1rem;
+  }
+}
+
+@media only screen and (max-width: 650px) {
+  .content-form-container .col &gt; h1 {
+    font-size: 2rem;
+  }
+
+  .content-form-container .col {
+    font-size: 1rem;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div id="create-container">  <div class="content-image">    <div>      <img src="../../../assets/img/logo.png" alt="Logo of the dashboard" id="app-logo" />      <h1>Feuerwehr<br />Dashboard</h1>    </div>    <div class="logo-container">      <!-- https://www.flaticon.com/de/kostenloses-icon/feuerwehr_980853?term=feuerwehr&page=1&position=2&origin=tag&related_id=980853 -->      <img        src="../../../assets/img/fire-brigade-station.png"        alt="Logo of the dashboard"        id="fire-brigade-station-logo" />    </div>  </div>  <div class="content-form overflow-auto">    <div class="content-form-container">      <div class="container-fluid">        <div class="row row-cols-1 justify-content-center">          <div class="col">            <h1 class="text-center header-banner">Willkommen</h1>            <p class="text-center">Erstelle hier einen neuen Account um Zugriff auf alle Inhalte zu erhalten</p>            <button class="grey-button back-button" [routerLink]="[\'/home\']">Zurück</button>          </div>        </div>        <form [formGroup]="formGroup" (ngSubmit)="registerUser()">          <div class="row row-cols-1 row-cols-md-2 text-center">            <div class="col">              <input class="red-input" placeholder="Vorname" formControlName="firstName" />            </div>            <div class="col">              <input class="red-input" placeholder="Nachname" formControlName="lastName" />            </div>          </div>          <div class="row row-cols-1 row-cols-md-2 text-center">            <div class="col">              <input class="red-input" placeholder="Benutzername" formControlName="userName" />            </div>            <div class="col">              <input type="password" class="red-input" placeholder="Passwort" formControlName="userPassword" />            </div>          </div>          <div class="row row-cols-1 row-cols-md-2 text-center">            <div class="col">              <input class="red-input" placeholder="Straße" formControlName="userStreet" />            </div>            <div class="col">              <input class="red-input" placeholder="Hausnummer" formControlName="userHouseNumber" />            </div>          </div>          <div class="row row-cols-1 row-cols-md-2 text-center">            <div class="col">              <input class="red-input" placeholder="Postleitzahl" formControlName="userPostalCode" />            </div>            <div class="col">              <input class="red-input" placeholder="Ort" formControlName="userCity" />            </div>          </div>          <div class="row row-cols-1 row-cols-md-2 text-center">            <div class="col">              <input class="red-input" placeholder="Telefon" formControlName="userPhone" />            </div>            <div class="col">              <button type="button" mat-button [matMenuTriggerFor]="menu1" class="red-dropdown custom-dropdown">                <label class="dropdown-label text-black-50"                  >{{ displayedUserFireBrigade }}                  <span *ngIf="displayedUserFireBrigade == \'Feuerwehr\'">(optional)</span></label                >                <mat-icon>arrow_drop_down</mat-icon>              </button>              <mat-menu #menu1="matMenu" class="mat-menu">                <button                  type="button"                  mat-menu-item                  *ngFor="let fireBrigade of fireBrigades"                  (click)="selectFireBrigade(fireBrigade)">                  {{ fireBrigade.name }}                </button>              </mat-menu>            </div>          </div>          <div class="row row-cols-1 text-center">            <div class="col">              <button                type="button"                mat-button                [matMenuTriggerFor]="menu3"                class="red-dropdown custom-dropdown long-dropdown">                <label class="dropdown-label text-black-50">{{ userPosition }}</label>                <mat-icon>arrow_drop_down</mat-icon>              </button>              <mat-menu #menu3="matMenu" class="mat-menu">                <button                  type="button"                  mat-menu-item                  *ngFor="let position of userPositions"                  (click)="selectPosition(position)">                  {{ position }}                </button>              </mat-menu>            </div>          </div>          <div class="row row-cols-1">            <div class="col header-courses-col">              <h2 class="header-courses">Abgeschlossene Lehrgänge:</h2>            </div>          </div>          <div class="row row-cols-1 text-center">            <div class="col" *ngFor="let course of userCertifiedCourses">              <div class="course-container">                <span class="course-name">{{ course.name }}</span>                <mat-icon (click)="removeCourse(course)" id="remove-course-button">remove_circle</mat-icon>              </div>            </div>          </div>          <div class="row row-cols-1" style="display: flex; justify-content: center">            <mat-icon (click)="addCourse()" id="add-course-button">add_circle</mat-icon>          </div>          <div class="row row-cols-1 row-cols-md-2">            <div class="col text-center">              <label for="files">Lade ein Profilbild hoch (optional)</label>              <input type="file" (change)="handleFileInputChange($event)" id="files" accept=".png, .jpg" />              <br />              <span id="file-upload-text">Keine Datei hochgeladen</span>            </div>            <div class="col"></div>          </div>          <div class="row row-cols-1">            <div class="col text-center mt-5">              <mat-checkbox                style="margin-right: 1rem"                color="accent"                (change)="checkBoxTermsOfRightsChange($event.checked)">                Ich akzeptiere die <a routerLink="/termsOfRights/createUser">AGB</a>              </mat-checkbox>              <button                class="grey-button submit-button"                [disabled]="formGroup.invalid"                type="submit"                [matTooltip]="getInvalidFields()"                [matTooltipDisabled]="formGroup.valid">                Registrieren              </button>            </div>          </div>        </form>      </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'CreateUserComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'CreateUserComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

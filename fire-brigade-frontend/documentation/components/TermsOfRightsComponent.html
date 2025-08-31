@@ -1,0 +1,1044 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  TermsOfRightsComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/terms-of-rights/terms-of-rights.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Displays the terms of rights for the user</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-terms-of-rights</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./terms-of-rights.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./terms-of-rights.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#sourceRoute" >sourceRoute</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(activeRoute: ActivatedRoute)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/terms-of-rights/terms-of-rights.component.ts:19</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>activeRoute</td>
+                                                  
+                                                        <td>
+                                                                    <code>ActivatedRoute</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="22"
+                                    class="link-to-prism">src/app/components/terms-of-rights/terms-of-rights.component.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sourceRoute"></a>
+                    <span class="name">
+                        <span ><b>sourceRoute</b></span>
+                        <a href="#sourceRoute"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/terms-of-rights/terms-of-rights.component.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { ActivatedRoute } from &#x27;@angular/router&#x27;;
+
+/**
+ * @author Jannis Umbach
+ * @description
+ * Displays the terms of rights for the user
+ */
+
+@Component({
+  selector: &#x27;app-terms-of-rights&#x27;,
+  templateUrl: &#x27;./terms-of-rights.component.html&#x27;,
+  styleUrls: [&#x27;./terms-of-rights.component.css&#x27;],
+})
+/**
+ * @module components/terms-of-rights/TermsOfRightsComponent
+ */
+export class TermsOfRightsComponent implements OnInit {
+  sourceRoute: string &#x3D; &#x27;&#x27;;
+  constructor(private activeRoute: ActivatedRoute) {}
+
+  ngOnInit() {
+    this.sourceRoute &#x3D; this.activeRoute.snapshot.url[1].path;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;agb-container&quot;&gt;
+  &lt;div class&#x3D;&quot;back-button&quot;&gt;
+    &lt;button mat-button class&#x3D;&quot;red-button&quot; routerLink&#x3D;&quot;/{{ sourceRoute }}&quot;&gt;Zurück&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;terms-of-use&quot;&gt;
+    &lt;p&gt;&amp;nbsp;&lt;/p&gt;
+    &lt;h1&gt;&lt;span&gt;Besondere Nutzungsbedingungen für die Registrierung im &lt;/span&gt;&lt;span&gt;Feuerwehr Dashboard&lt;/span&gt;&lt;/h1&gt;
+    &lt;p&gt;&amp;nbsp;&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;§ 1 Geltungsbereich&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;
+      (1)&amp;nbsp;Die nachfolgenden Bedingungen gelten für die Nutzung des Name Ihrer Domain - im folgenden &quot;Unsere
+      Webseite&quot; genannt - Forums.&amp;nbsp;Für die Nutzung des Forums ist wichtig, dass Sie als Nutzer/Nutzerin die
+      nachfolgenden Forenregeln bzw. –bedingungen akzeptieren. Die Registrierung und Benutzung unseres Forums ist
+      kostenlos.
+    &lt;/p&gt;
+    &lt;p&gt;
+      (2)&amp;nbsp;Mit der Registrierung sind Sie mit den Nutzungsbedingungen unserer Webseite einverstanden. Durch Ihr
+      Einverständnis garantieren Sie uns, dass Sie keine Beiträge erstellen werden, die gegen die Nutzungsbedingung
+      verstoßen.
+    &lt;/p&gt;
+    &lt;p&gt;
+      (3) Durch das Benutzen von unserer Webseite kommt kein Vertrag zwischen den Nutzern/Nutzerinnen und uns zustande.
+    &lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;§ 2 Pflichten als Forum-Nutzer/Forum-Nutzerinnen&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;
+      &lt;sup&gt;&amp;nbsp;&lt;/sup&gt;(1) Einer Ihrer Pflichten als Nutzer/Nutzerin ist es, dass Sie keine Beiträge veröffentlichen,
+      die gegen diese Forenregeln, gegen die guten Sitten oder sonst gegen geltendes deutsches Recht verstoßen.
+    &lt;/p&gt;
+    &lt;p&gt;&lt;span style&#x3D;&quot;text-decoration: underline&quot;&gt;Folgende Punkte sind Ihnen nicht genehmigt:&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;
+      1. Inhalte zu veröffentlichen, die unwahr sind und deren Veröffentlichung einen Straftatbestand oder eine
+      Ordnungswidrigkeit erfüllt,&lt;br /&gt;2. Versendung von Spam über das Forum an andere Forum-Nutzer/Form-Nutzerin,&lt;br /&gt;3.
+      Verwendung von gesetzlich durch Urheber- und Markenrecht geschützte Inhalte ohne rechtmäßige Berechtigung (z.B.
+      Pressemitteilungen etc.),&lt;br /&gt;4. Handlungen, die wettbewerbswidrig sind,&lt;br /&gt;5. mehrfache Einstellung von Themen
+      ins Forum (sogenannte Doppelpostings),&lt;br /&gt;6. eigene Werbung, folglich Schleichwerbung, zu betreiben und&lt;br /&gt;7.
+      Inhalte zu veröffentlichen, die beleidigend, rassistisch, diskriminierend oder pornographische Elemente aufweisen
+      gegenüber anderen Nutzern/Nutzerinnen und der Allgemeinheit.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Ihre Pflicht als Forum-Nutzer/ Forum-Nutzerin ist es, auf § 2 Abs. 1 Nr. 1-7 dieser Nutzungsbedingung, vor&amp;nbsp;
+      der Veröffentlichung Ihres Beitrages im Forum zu beachten und zu überprüfen, ob Sie sich an diese Punkte gehalten
+      haben.
+    &lt;/p&gt;
+    &lt;p&gt;
+      (2)&amp;nbsp;&amp;nbsp;&amp;nbsp;Sollten Sie gegen § 2 Abs. 1 Nr. 1-7 dieser Nutzungsbedingung verstoßen, behalten wir uns das
+      Recht vor, gegen Sie folgende Schritte vorzunehmen:
+    &lt;/p&gt;
+    &lt;p&gt;1. Ihre eingestellten Beiträge zu löschen und diese abzuändern,&lt;/p&gt;
+    &lt;p&gt;2. Verbot weiterhin im Forum Beiträge zu verfassen und&lt;/p&gt;
+    &lt;p&gt;3. Sperrung des Zugangs als Nutzer/Nutzerin.&lt;/p&gt;
+    &lt;p&gt;
+      (3)&amp;nbsp;&amp;nbsp;Haben Sie als Forum-Nutzer/Forum-Nutzerin nicht die Forenregeln beachtet und sind hierdurch
+      mögliche Rechtsverstöße entstanden, die durch Ihre eingestellten Inhalte in unserem Forum entstanden sind
+      (Pflichtverletzung), verpflichten Sie sich als Nutzer/Nutzerin, &lt;em&gt;uns &lt;/em&gt;von jeglichen Ansprüchen, auch den
+      Schadenersatzansprüchen, freizustellen und diesen die Kosten zu ersetzen.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Zudem ist der Nutzer/die Nutzerin verpflichtet uns, bei Schadenersatzansprüchen hinsichtlich der Abwehr des durch
+      ihn entstandenen Rechtsverstoßes (Pflichtverletzung s.o.), zu unterstützen und die Kosten einer angemessenen
+      Rechtsverteidigung für uns zu tragen.
+    &lt;/p&gt;
+    &lt;p&gt;
+      (4)&amp;nbsp;&amp;nbsp; Durch Ihr Einverständnis garantieren Sie uns, dass Sie keine Beträge erstellen werden, die gegen
+      die Nutzungsbedingung verstoßen. Entsprechendes gilt auch für das Setzen von externen Links und die Signaturen.
+    &lt;/p&gt;
+    &lt;p&gt;&amp;nbsp;&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;§ 3 Übertragung von Nutzungsrechten&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;
+      Sie, als Forum-Nutzer/Forum-Nutzerin&amp;nbsp; haben die alleinige Verantwortung des Urheberrechts i.S.d.
+      Urhebergesetzes bei Veröffentlichung von Beiträgen und Themen im Forum zu beachten. &lt;sup&gt;2&lt;/sup&gt;Als
+      Nutzer/Nutzerin räumen Sie lediglich uns mit Veröffentlichung Ihres Beitrages auf deren Homepage das Recht ein,
+      den Beitrag dauerhaft zum Abruf bereitzustellen. &lt;sup&gt;3&lt;/sup&gt;Ferner hat unser Team das Recht, Ihre Themen und
+      Beiträge zu löschen, zu bearbeiten und innerhalb seiner Homepage zu verschieben, um diese mit anderen Inhalten zu
+      verknüpfen oder zu schließen.
+    &lt;/p&gt;
+    &lt;p&gt;&amp;nbsp;&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;§ 4 Haftungsbeschränkung&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;
+      (1) Wir übernimmen keinerlei Gewähr für die im Forum veröffentlichten und eingestellten Beiträge, Themen, externen
+      Links und die daraus resultierenden Inhalte, insbesondere nicht für deren Richtigkeit, Vollständigkeit und
+      Aktualität. Wir sind auch nicht verpflichtet, permanent die übermittelten und gespeicherten Beiträge der
+      Nutzer/Nutzerinnen zu überwachen oder nach den Umständen zu erforschen, ob sie auf einen rechtswidrigen Inhalt
+      hinweisen. Wir haften grundsätzlich nur im Falle einer vorsätzlichen oder grob fahrlässigen Pflichtverletzung.
+    &lt;/p&gt;
+    &lt;p&gt;
+      (2) WIr weisen ausdrücklich darauf hin, dass die juristischen Beiträge und Diskussionen im Forum vollkommen
+      unverbindlich sind. &lt;sup&gt;2&lt;/sup&gt;Die Nutzung der Beiträge und deren Verwertung erfolgt auf Ihre eigene Gefahr.
+    &lt;/p&gt;
+    &lt;p&gt;
+      (3)&amp;nbsp;&amp;nbsp; Bei Werbeschaltungen übernimmen wir keine Haftung für den Inhalt und die Richtigkeit.
+      &lt;sup&gt;2 &lt;/sup&gt;Für den Inhalt der Werbeanzeigen ist der jeweilige Autor einzig und allein verantwortlich; gleiches
+      gilt für den Inhalt der beworbenen Webseite. &lt;sup&gt;3&lt;/sup&gt;Bei Darstellung der Werbeanzeige auf unserer Webseite ,
+      sind wir nicht gleichzeitig mit dem rechtswidrigen Inhalt einverstanden. &lt;sup&gt;4&lt;/sup&gt;Daher liegt die Haftung
+      ausschließlich bei dem Werbekunden.
+    &lt;/p&gt;
+    &lt;p&gt;
+      (4)&amp;nbsp;&amp;nbsp; Es ist wird nicht für einen ständigen unterbrechungsfreien Abruf der Webseite garantiert.
+      &lt;sup&gt;2&lt;/sup&gt;Einer Haftung diesbezüglich wird hiermit ausdrücklich widersprochen. &lt;sup&gt;3&lt;/sup&gt;Auch bei großer
+      Sorgfalt können Ausfallzeiten leider nicht ausgeschlossen werden.
+    &lt;/p&gt;
+    &lt;p&gt;&amp;nbsp;&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;§ 5 Urheberrecht&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;
+      Sämtliche Texte, Bilder und andere auf unserer Webseite veröffentlichten Informationen und Daten unterliegen -
+      sofern nicht anders gekennzeichnet - dem Copyright unserer Seite. Jede Form von Wiedergabe und/oder Modifikation
+      darf nur mit der schriftlichen Genehmigung durch uns erfolgen. Andersfalls behalten wir uns das Recht vor
+      gerichtlich gegen diese Rechtsverletzung vorzugehen. &lt;sup&gt;4&lt;/sup&gt;Alle Kosten, die durch eine Rechtsverletzung
+      seitens eines Benutzers verursacht werden, werden diesem in Rechnung gestellt.
+    &lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;§ 6 Änderungsvorbehalt&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;
+      Wir haben jederzeit das Recht die Nutzungsbedingungen zu ändern. Die Änderung wird dann per Forum-Eintrag auf der
+      Webseite veröffentlicht.
+    &lt;/p&gt;
+    &lt;p&gt;&amp;nbsp;&lt;/p&gt;
+    &lt;p&gt;
+      &lt;strong&gt;§ 7 Kündigung und Laufzeit der Mitgliedschaft bei unserer Webseite &lt;br /&gt;&lt;/strong&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      Die Laufzeit der Mitgliedschaft beginnt mit der Registrierung und mit dem Einverständnis unseren
+      Nutzungsbedingungen und besteht auf eine unbestimmte Zeit. Die Mitgliedschaft kann jederzeit ohne Angabe von
+      Kündigen fristlos gekündigt werden.
+    &lt;/p&gt;
+    &lt;p&gt;&amp;nbsp;&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;§ 8 Salvatorische Klausel&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;
+      Diese Forum-Nutzungsbedingung ist als Teil unserer Webseite zu betrachten, von dem aus auf diese Seite verwiesen
+      wird. Sind einzelne Formulierungen dieser Forum-Nutzungsbedingung nicht mehr ganz oder nicht mehr vollständig
+      konform mit der geltenden Rechtslage, so ist davon auszugehen, dass die übrigen Regelungen der
+      Forum-Nutzungsbedingungen bestehen bleiben.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Diese &lt;a href&#x3D;&quot;http://www.jurarat.de/muster-nutzungsbedingungen&quot;&gt;Nutzungsbedingungen&lt;/a&gt; wurden freundlicherweise
+      von www.jurarat.de zur Verfügung
+    &lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;data-protection-declaration&quot;&gt;
+    &lt;h1&gt;Datenschutz&amp;shy;erkl&amp;auml;rung&lt;/h1&gt;
+    &lt;h2&gt;1. Datenschutz auf einen Blick&lt;/h2&gt;
+    &lt;h3&gt;Allgemeine Hinweise&lt;/h3&gt;
+    &lt;p&gt;
+      Die folgenden Hinweise geben einen einfachen &amp;Uuml;berblick dar&amp;uuml;ber, was mit Ihren personenbezogenen Daten
+      passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie pers&amp;ouml;nlich
+      identifiziert werden k&amp;ouml;nnen. Ausf&amp;uuml;hrliche Informationen zum Thema Datenschutz entnehmen Sie unserer
+      unter diesem Text aufgef&amp;uuml;hrten Datenschutzerkl&amp;auml;rung.
+    &lt;/p&gt;
+    &lt;h3&gt;Datenerfassung auf dieser Website&lt;/h3&gt;
+    &lt;h4&gt;Wer ist verantwortlich f&amp;uuml;r die Datenerfassung auf dieser Website?&lt;/h4&gt;
+    &lt;p&gt;
+      Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten k&amp;ouml;nnen Sie
+      dem Abschnitt &amp;bdquo;Hinweis zur Verantwortlichen Stelle&amp;ldquo; in dieser Datenschutzerkl&amp;auml;rung entnehmen.
+    &lt;/p&gt;
+    &lt;h4&gt;Wie erfassen wir Ihre Daten?&lt;/h4&gt;
+    &lt;p&gt;
+      Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich z.&amp;nbsp;B. um
+      Daten handeln, die Sie in ein Kontaktformular eingeben.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Andere Daten werden automatisch oder nach Ihrer Einwilligung beim Besuch der Website durch unsere IT-Systeme
+      erfasst. Das sind vor allem technische Daten (z.&amp;nbsp;B. Internetbrowser, Betriebssystem oder Uhrzeit des
+      Seitenaufrufs). Die Erfassung dieser Daten erfolgt automatisch, sobald Sie diese Website betreten.
+    &lt;/p&gt;
+    &lt;h4&gt;Wof&amp;uuml;r nutzen wir Ihre Daten?&lt;/h4&gt;
+    &lt;p&gt;
+      Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gew&amp;auml;hrleisten. Andere
+      Daten k&amp;ouml;nnen zur Analyse Ihres Nutzerverhaltens verwendet werden.
+    &lt;/p&gt;
+    &lt;h4&gt;Welche Rechte haben Sie bez&amp;uuml;glich Ihrer Daten?&lt;/h4&gt;
+    &lt;p&gt;
+      Sie haben jederzeit das Recht, unentgeltlich Auskunft &amp;uuml;ber Herkunft, Empf&amp;auml;nger und Zweck Ihrer
+      gespeicherten personenbezogenen Daten zu erhalten. Sie haben au&amp;szlig;erdem ein Recht, die Berichtigung oder
+      L&amp;ouml;schung dieser Daten zu verlangen. Wenn Sie eine Einwilligung zur Datenverarbeitung erteilt haben,
+      k&amp;ouml;nnen Sie diese Einwilligung jederzeit f&amp;uuml;r die Zukunft widerrufen. Au&amp;szlig;erdem haben Sie das Recht,
+      unter bestimmten Umst&amp;auml;nden die Einschr&amp;auml;nkung der Verarbeitung Ihrer personenbezogenen Daten zu
+      verlangen. Des Weiteren steht Ihnen ein Beschwerderecht bei der zust&amp;auml;ndigen Aufsichtsbeh&amp;ouml;rde zu.
+    &lt;/p&gt;
+    &lt;p&gt;Hierzu sowie zu weiteren Fragen zum Thema Datenschutz k&amp;ouml;nnen Sie sich jederzeit an uns wenden.&lt;/p&gt;
+    &lt;h3&gt;Analyse-Tools und Tools von Dritt&amp;shy;anbietern&lt;/h3&gt;
+    &lt;p&gt;
+      Beim Besuch dieser Website kann Ihr Surf-Verhalten statistisch ausgewertet werden. Das geschieht vor allem mit
+      sogenannten Analyseprogrammen.
+    &lt;/p&gt;
+    &lt;p&gt;Detaillierte Informationen zu diesen Analyseprogrammen finden Sie in der folgenden Datenschutzerkl&amp;auml;rung.&lt;/p&gt;
+    &lt;h2&gt;2. Hosting&lt;/h2&gt;
+    &lt;p&gt;Wir hosten die Inhalte unserer Website bei folgendem Anbieter:&lt;/p&gt;
+    &lt;h3&gt;Amazon Web Services (AWS)&lt;/h3&gt;
+    &lt;p&gt;Anbieter ist die Amazon Web Services EMEA SARL, 38 Avenue John F. Kennedy, 1855 Luxemburg (nachfolgend AWS).&lt;/p&gt;
+    &lt;p&gt;
+      Wenn Sie unsere Website besuchen, werden Ihre personenbezogenen Daten auf den Servern von AWS verarbeitet. Hierbei
+      k&amp;ouml;nnen auch personenbezogene Daten an das Mutterunternehmen von AWS in die USA &amp;uuml;bermittelt werden. Die
+      Daten&amp;uuml;bertragung in die USA wird auf die EU-Standardvertragsklauseln gest&amp;uuml;tzt. Details finden Sie hier:
+      &lt;a
+        href&#x3D;&quot;https://aws.amazon.com/de/blogs/security/aws-gdpr-data-processing-addendum/&quot;
+        target&#x3D;&quot;_blank&quot;
+        rel&#x3D;&quot;noopener noreferrer&quot;
+        &gt;https://aws.amazon.com/de/blogs/security/aws-gdpr-data-processing-addendum/&lt;/a
+      &gt;.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Weitere Informationen entnehmen Sie der Datenschutzerkl&amp;auml;rung von AWS:
+      &lt;a href&#x3D;&quot;https://aws.amazon.com/de/privacy/?nc1&#x3D;f_pr&quot; target&#x3D;&quot;_blank&quot; rel&#x3D;&quot;noopener noreferrer&quot;
+        &gt;https://aws.amazon.com/de/privacy/?nc1&#x3D;f_pr&lt;/a
+      &gt;.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Die Verwendung von AWS erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Wir haben ein berechtigtes Interesse
+      an einer m&amp;ouml;glichst zuverl&amp;auml;ssigen Darstellung unserer Website. Sofern eine entsprechende Einwilligung
+      abgefragt wurde, erfolgt die Verarbeitung ausschlie&amp;szlig;lich auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO und
+      &amp;sect; 25 Abs. 1 TTDSG, soweit die Einwilligung die Speicherung von Cookies oder den Zugriff auf Informationen im
+      Endger&amp;auml;t des Nutzers (z.&amp;nbsp;B. Device-Fingerprinting) im Sinne des TTDSG umfasst. Die Einwilligung ist
+      jederzeit widerrufbar.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Das Unternehmen verf&amp;uuml;gt &amp;uuml;ber eine Zertifizierung nach dem &amp;bdquo;EU-US Data Privacy Framework&amp;ldquo;
+      (DPF). Der DPF ist ein &amp;Uuml;bereinkommen zwischen der Europ&amp;auml;ischen Union und den USA, der die Einhaltung
+      europ&amp;auml;ischer Datenschutzstandards bei Datenverarbeitungen in den USA gew&amp;auml;hrleisten soll. Jedes nach dem
+      DPF zertifizierte Unternehmen verpflichtet sich, diese Datenschutzstandards einzuhalten. Weitere Informationen
+      hierzu erhalten Sie vom Anbieter unter folgendem Link:
+      &lt;a
+        href&#x3D;&quot;https://www.dataprivacyframework.gov/s/participant-search/participant-detail?contact&#x3D;true&amp;id&#x3D;a2zt0000000TOWQAA4&amp;status&#x3D;Active&quot;
+        target&#x3D;&quot;_blank&quot;
+        rel&#x3D;&quot;noopener noreferrer&quot;
+        &gt;https://www.dataprivacyframework.gov/s/participant-search/participant-detail?contact&#x3D;true&amp;id&#x3D;a2zt0000000TOWQAA4&amp;status&#x3D;Active&lt;/a
+      &gt;
+    &lt;/p&gt;
+    &lt;h4&gt;Auftragsverarbeitung&lt;/h4&gt;
+    &lt;p&gt;
+      Wir haben einen Vertrag &amp;uuml;ber Auftragsverarbeitung (AVV) zur Nutzung des oben genannten Dienstes geschlossen.
+      Hierbei handelt es sich um einen datenschutzrechtlich vorgeschriebenen Vertrag, der gew&amp;auml;hrleistet, dass
+      dieser die personenbezogenen Daten unserer Websitebesucher nur nach unseren Weisungen und unter Einhaltung der
+      DSGVO verarbeitet.
+    &lt;/p&gt;
+    &lt;h2&gt;3. Allgemeine Hinweise und Pflicht&amp;shy;informationen&lt;/h2&gt;
+    &lt;h3&gt;Datenschutz&lt;/h3&gt;
+    &lt;p&gt;
+      Die Betreiber dieser Seiten nehmen den Schutz Ihrer pers&amp;ouml;nlichen Daten sehr ernst. Wir behandeln Ihre
+      personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften sowie dieser
+      Datenschutzerkl&amp;auml;rung.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Wenn Sie diese Website benutzen, werden verschiedene personenbezogene Daten erhoben. Personenbezogene Daten sind
+      Daten, mit denen Sie pers&amp;ouml;nlich identifiziert werden k&amp;ouml;nnen. Die vorliegende Datenschutzerkl&amp;auml;rung
+      erl&amp;auml;utert, welche Daten wir erheben und wof&amp;uuml;r wir sie nutzen. Sie erl&amp;auml;utert auch, wie und zu
+      welchem Zweck das geschieht.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Wir weisen darauf hin, dass die Daten&amp;uuml;bertragung im Internet (z.&amp;nbsp;B. bei der Kommunikation per E-Mail)
+      Sicherheitsl&amp;uuml;cken aufweisen kann. Ein l&amp;uuml;ckenloser Schutz der Daten vor dem Zugriff durch Dritte ist
+      nicht m&amp;ouml;glich.
+    &lt;/p&gt;
+    &lt;h3&gt;Hinweis zur verantwortlichen Stelle&lt;/h3&gt;
+    &lt;p&gt;Die verantwortliche Stelle f&amp;uuml;r die Datenverarbeitung auf dieser Website ist:&lt;/p&gt;
+    &lt;p&gt;
+      Feuerwehr Dashboard&lt;br /&gt;
+      Marius Tews, Jannis Umbach &lt;br /&gt;
+      Wilhelmshöher Allee 71-73&lt;br /&gt;
+      34121 Kassel
+    &lt;/p&gt;
+
+    &lt;p&gt;
+      Telefon: +49 (0) 123 44 55 66&lt;br /&gt;
+      E-Mail: info@feuerwehr-dashboard.de
+    &lt;/p&gt;
+    &lt;p&gt;
+      Verantwortliche Stelle ist die nat&amp;uuml;rliche oder juristische Person, die allein oder gemeinsam mit anderen
+      &amp;uuml;ber die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten (z.&amp;nbsp;B. Namen, E-Mail-Adressen o.
+      &amp;Auml;.) entscheidet.
+    &lt;/p&gt;
+
+    &lt;h3&gt;Speicherdauer&lt;/h3&gt;
+    &lt;p&gt;
+      Soweit innerhalb dieser Datenschutzerkl&amp;auml;rung keine speziellere Speicherdauer genannt wurde, verbleiben Ihre
+      personenbezogenen Daten bei uns, bis der Zweck f&amp;uuml;r die Datenverarbeitung entf&amp;auml;llt. Wenn Sie ein
+      berechtigtes L&amp;ouml;schersuchen geltend machen oder eine Einwilligung zur Datenverarbeitung widerrufen, werden
+      Ihre Daten gel&amp;ouml;scht, sofern wir keine anderen rechtlich zul&amp;auml;ssigen Gr&amp;uuml;nde f&amp;uuml;r die Speicherung
+      Ihrer personenbezogenen Daten haben (z.&amp;nbsp;B. steuer- oder handelsrechtliche Aufbewahrungsfristen); im
+      letztgenannten Fall erfolgt die L&amp;ouml;schung nach Fortfall dieser Gr&amp;uuml;nde.
+    &lt;/p&gt;
+    &lt;h3&gt;Allgemeine Hinweise zu den Rechtsgrundlagen der Datenverarbeitung auf dieser Website&lt;/h3&gt;
+    &lt;p&gt;
+      Sofern Sie in die Datenverarbeitung eingewilligt haben, verarbeiten wir Ihre personenbezogenen Daten auf Grundlage
+      von Art. 6 Abs. 1 lit. a DSGVO bzw. Art. 9 Abs. 2 lit. a DSGVO, sofern besondere Datenkategorien nach Art. 9 Abs.
+      1 DSGVO verarbeitet werden. Im Falle einer ausdr&amp;uuml;cklichen Einwilligung in die &amp;Uuml;bertragung
+      personenbezogener Daten in Drittstaaten erfolgt die Datenverarbeitung au&amp;szlig;erdem auf Grundlage von Art. 49
+      Abs. 1 lit. a DSGVO. Sofern Sie in die Speicherung von Cookies oder in den Zugriff auf Informationen in Ihr
+      Endger&amp;auml;t (z.&amp;nbsp;B. via Device-Fingerprinting) eingewilligt haben, erfolgt die Datenverarbeitung
+      zus&amp;auml;tzlich auf Grundlage von &amp;sect; 25 Abs. 1 TTDSG. Die Einwilligung ist jederzeit widerrufbar. Sind Ihre
+      Daten zur Vertragserf&amp;uuml;llung oder zur Durchf&amp;uuml;hrung vorvertraglicher Ma&amp;szlig;nahmen erforderlich,
+      verarbeiten wir Ihre Daten auf Grundlage des Art. 6 Abs. 1 lit. b DSGVO. Des Weiteren verarbeiten wir Ihre Daten,
+      sofern diese zur Erf&amp;uuml;llung einer rechtlichen Verpflichtung erforderlich sind auf Grundlage von Art. 6 Abs. 1
+      lit. c DSGVO. Die Datenverarbeitung kann ferner auf Grundlage unseres berechtigten Interesses nach Art. 6 Abs. 1
+      lit. f DSGVO erfolgen. &amp;Uuml;ber die jeweils im Einzelfall einschl&amp;auml;gigen Rechtsgrundlagen wird in den
+      folgenden Abs&amp;auml;tzen dieser Datenschutzerkl&amp;auml;rung informiert.
+    &lt;/p&gt;
+    &lt;h3&gt;Empfänger von personenbezogenen Daten&lt;/h3&gt;
+    &lt;p&gt;
+      Im Rahmen unserer Gesch&amp;auml;ftst&amp;auml;tigkeit arbeiten wir mit verschiedenen externen Stellen zusammen. Dabei ist
+      teilweise auch eine &amp;Uuml;bermittlung von personenbezogenen Daten an diese externen Stellen erforderlich. Wir
+      geben personenbezogene Daten nur dann an externe Stellen weiter, wenn dies im Rahmen einer Vertragserf&amp;uuml;llung
+      erforderlich ist, wenn wir gesetzlich hierzu verpflichtet sind (z.&amp;nbsp;B. Weitergabe von Daten an
+      Steuerbeh&amp;ouml;rden), wenn wir ein berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO an der Weitergabe haben
+      oder wenn eine sonstige Rechtsgrundlage die Datenweitergabe erlaubt. Beim Einsatz von Auftragsverarbeitern geben
+      wir personenbezogene Daten unserer Kunden nur auf Grundlage eines g&amp;uuml;ltigen Vertrags &amp;uuml;ber
+      Auftragsverarbeitung weiter. Im Falle einer gemeinsamen Verarbeitung wird ein Vertrag &amp;uuml;ber gemeinsame
+      Verarbeitung geschlossen.
+    &lt;/p&gt;
+    &lt;h3&gt;Widerruf Ihrer Einwilligung zur Datenverarbeitung&lt;/h3&gt;
+    &lt;p&gt;
+      Viele Datenverarbeitungsvorg&amp;auml;nge sind nur mit Ihrer ausdr&amp;uuml;cklichen Einwilligung m&amp;ouml;glich. Sie
+      k&amp;ouml;nnen eine bereits erteilte Einwilligung jederzeit widerrufen. Die Rechtm&amp;auml;&amp;szlig;igkeit der bis zum
+      Widerruf erfolgten Datenverarbeitung bleibt vom Widerruf unber&amp;uuml;hrt.
+    &lt;/p&gt;
+    &lt;h3&gt;
+      Widerspruchsrecht gegen die Datenerhebung in besonderen F&amp;auml;llen sowie gegen Direktwerbung (Art. 21 DSGVO)
+    &lt;/h3&gt;
+    &lt;p&gt;
+      WENN DIE DATENVERARBEITUNG AUF GRUNDLAGE VON ART. 6 ABS. 1 LIT. E ODER F DSGVO ERFOLGT, HABEN SIE JEDERZEIT DAS
+      RECHT, AUS GR&amp;Uuml;NDEN, DIE SICH AUS IHRER BESONDEREN SITUATION ERGEBEN, GEGEN DIE VERARBEITUNG IHRER
+      PERSONENBEZOGENEN DATEN WIDERSPRUCH EINZULEGEN; DIES GILT AUCH F&amp;Uuml;R EIN AUF DIESE BESTIMMUNGEN GEST&amp;Uuml;TZTES
+      PROFILING. DIE JEWEILIGE RECHTSGRUNDLAGE, AUF DENEN EINE VERARBEITUNG BERUHT, ENTNEHMEN SIE DIESER
+      DATENSCHUTZERKL&amp;Auml;RUNG. WENN SIE WIDERSPRUCH EINLEGEN, WERDEN WIR IHRE BETROFFENEN PERSONENBEZOGENEN DATEN
+      NICHT MEHR VERARBEITEN, ES SEI DENN, WIR K&amp;Ouml;NNEN ZWINGENDE SCHUTZW&amp;Uuml;RDIGE GR&amp;Uuml;NDE F&amp;Uuml;R DIE
+      VERARBEITUNG NACHWEISEN, DIE IHRE INTERESSEN, RECHTE UND FREIHEITEN &amp;Uuml;BERWIEGEN ODER DIE VERARBEITUNG DIENT
+      DER GELTENDMACHUNG, AUS&amp;Uuml;BUNG ODER VERTEIDIGUNG VON RECHTSANSPR&amp;Uuml;CHEN (WIDERSPRUCH NACH ART. 21 ABS. 1
+      DSGVO).
+    &lt;/p&gt;
+    &lt;p&gt;
+      WERDEN IHRE PERSONENBEZOGENEN DATEN VERARBEITET, UM DIREKTWERBUNG ZU BETREIBEN, SO HABEN SIE DAS RECHT, JEDERZEIT
+      WIDERSPRUCH GEGEN DIE VERARBEITUNG SIE BETREFFENDER PERSONENBEZOGENER DATEN ZUM ZWECKE DERARTIGER WERBUNG
+      EINZULEGEN; DIES GILT AUCH F&amp;Uuml;R DAS PROFILING, SOWEIT ES MIT SOLCHER DIREKTWERBUNG IN VERBINDUNG STEHT. WENN
+      SIE WIDERSPRECHEN, WERDEN IHRE PERSONENBEZOGENEN DATEN ANSCHLIESSEND NICHT MEHR ZUM ZWECKE DER DIREKTWERBUNG
+      VERWENDET (WIDERSPRUCH NACH ART. 21 ABS. 2 DSGVO).
+    &lt;/p&gt;
+    &lt;h3&gt;Beschwerde&amp;shy;recht bei der zust&amp;auml;ndigen Aufsichts&amp;shy;beh&amp;ouml;rde&lt;/h3&gt;
+    &lt;p&gt;
+      Im Falle von Verst&amp;ouml;&amp;szlig;en gegen die DSGVO steht den Betroffenen ein Beschwerderecht bei einer
+      Aufsichtsbeh&amp;ouml;rde, insbesondere in dem Mitgliedstaat ihres gew&amp;ouml;hnlichen Aufenthalts, ihres Arbeitsplatzes
+      oder des Orts des mutma&amp;szlig;lichen Versto&amp;szlig;es zu. Das Beschwerderecht besteht unbeschadet anderweitiger
+      verwaltungsrechtlicher oder gerichtlicher Rechtsbehelfe.
+    &lt;/p&gt;
+    &lt;h3&gt;Recht auf Daten&amp;shy;&amp;uuml;bertrag&amp;shy;barkeit&lt;/h3&gt;
+    &lt;p&gt;
+      Sie haben das Recht, Daten, die wir auf Grundlage Ihrer Einwilligung oder in Erf&amp;uuml;llung eines Vertrags
+      automatisiert verarbeiten, an sich oder an einen Dritten in einem g&amp;auml;ngigen, maschinenlesbaren Format
+      aush&amp;auml;ndigen zu lassen. Sofern Sie die direkte &amp;Uuml;bertragung der Daten an einen anderen Verantwortlichen
+      verlangen, erfolgt dies nur, soweit es technisch machbar ist.
+    &lt;/p&gt;
+    &lt;h3&gt;Auskunft, Berichtigung und L&amp;ouml;schung&lt;/h3&gt;
+    &lt;p&gt;
+      Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft
+      &amp;uuml;ber Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empf&amp;auml;nger und den Zweck der
+      Datenverarbeitung und ggf. ein Recht auf Berichtigung oder L&amp;ouml;schung dieser Daten. Hierzu sowie zu weiteren
+      Fragen zum Thema personenbezogene Daten k&amp;ouml;nnen Sie sich jederzeit an uns wenden.
+    &lt;/p&gt;
+    &lt;h3&gt;Recht auf Einschr&amp;auml;nkung der Verarbeitung&lt;/h3&gt;
+    &lt;p&gt;
+      Sie haben das Recht, die Einschr&amp;auml;nkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen. Hierzu
+      k&amp;ouml;nnen Sie sich jederzeit an uns wenden. Das Recht auf Einschr&amp;auml;nkung der Verarbeitung besteht in
+      folgenden F&amp;auml;llen:
+    &lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;
+        Wenn Sie die Richtigkeit Ihrer bei uns gespeicherten personenbezogenen Daten bestreiten, ben&amp;ouml;tigen wir in
+        der Regel Zeit, um dies zu &amp;uuml;berpr&amp;uuml;fen. F&amp;uuml;r die Dauer der Pr&amp;uuml;fung haben Sie das Recht, die
+        Einschr&amp;auml;nkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen.
+      &lt;/li&gt;
+      &lt;li&gt;
+        Wenn die Verarbeitung Ihrer personenbezogenen Daten unrechtm&amp;auml;&amp;szlig;ig geschah/geschieht, k&amp;ouml;nnen Sie
+        statt der L&amp;ouml;schung die Einschr&amp;auml;nkung der Datenverarbeitung verlangen.
+      &lt;/li&gt;
+      &lt;li&gt;
+        Wenn wir Ihre personenbezogenen Daten nicht mehr ben&amp;ouml;tigen, Sie sie jedoch zur Aus&amp;uuml;bung, Verteidigung
+        oder Geltendmachung von Rechtsanspr&amp;uuml;chen ben&amp;ouml;tigen, haben Sie das Recht, statt der L&amp;ouml;schung die
+        Einschr&amp;auml;nkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen.
+      &lt;/li&gt;
+      &lt;li&gt;
+        Wenn Sie einen Widerspruch nach Art. 21 Abs. 1 DSGVO eingelegt haben, muss eine Abw&amp;auml;gung zwischen Ihren und
+        unseren Interessen vorgenommen werden. Solange noch nicht feststeht, wessen Interessen &amp;uuml;berwiegen, haben
+        Sie das Recht, die Einschr&amp;auml;nkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen.
+      &lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p&gt;
+      Wenn Sie die Verarbeitung Ihrer personenbezogenen Daten eingeschr&amp;auml;nkt haben, d&amp;uuml;rfen diese Daten &amp;ndash;
+      von ihrer Speicherung abgesehen &amp;ndash; nur mit Ihrer Einwilligung oder zur Geltendmachung, Aus&amp;uuml;bung oder
+      Verteidigung von Rechtsanspr&amp;uuml;chen oder zum Schutz der Rechte einer anderen nat&amp;uuml;rlichen oder juristischen
+      Person oder aus Gr&amp;uuml;nden eines wichtigen &amp;ouml;ffentlichen Interesses der Europ&amp;auml;ischen Union oder eines
+      Mitgliedstaats verarbeitet werden.
+    &lt;/p&gt;
+    &lt;h2&gt;4. Datenerfassung auf dieser Website&lt;/h2&gt;
+    &lt;h3&gt;Cookies&lt;/h3&gt;
+    &lt;p&gt;
+      Unsere Internetseiten verwenden so genannte &amp;bdquo;Cookies&amp;ldquo;. Cookies sind kleine Datenpakete und richten auf
+      Ihrem Endger&amp;auml;t keinen Schaden an. Sie werden entweder vor&amp;uuml;bergehend f&amp;uuml;r die Dauer einer Sitzung
+      (Session-Cookies) oder dauerhaft (permanente Cookies) auf Ihrem Endger&amp;auml;t gespeichert. Session-Cookies werden
+      nach Ende Ihres Besuchs automatisch gel&amp;ouml;scht. Permanente Cookies bleiben auf Ihrem Endger&amp;auml;t gespeichert,
+      bis Sie diese selbst l&amp;ouml;schen oder eine automatische L&amp;ouml;schung durch Ihren Webbrowser erfolgt.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Cookies k&amp;ouml;nnen von uns (First-Party-Cookies) oder von Drittunternehmen stammen (sog. Third-Party-Cookies).
+      Third-Party-Cookies erm&amp;ouml;glichen die Einbindung bestimmter Dienstleistungen von Drittunternehmen innerhalb von
+      Webseiten (z.&amp;nbsp;B. Cookies zur Abwicklung von Zahlungsdienstleistungen).
+    &lt;/p&gt;
+    &lt;p&gt;
+      Cookies haben verschiedene Funktionen. Zahlreiche Cookies sind technisch notwendig, da bestimmte
+      Webseitenfunktionen ohne diese nicht funktionieren w&amp;uuml;rden (z.&amp;nbsp;B. die Warenkorbfunktion oder die Anzeige
+      von Videos). Andere Cookies k&amp;ouml;nnen zur Auswertung des Nutzerverhaltens oder zu Werbezwecken verwendet werden.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Cookies, die zur Durchf&amp;uuml;hrung des elektronischen Kommunikationsvorgangs, zur Bereitstellung bestimmter, von
+      Ihnen erw&amp;uuml;nschter Funktionen (z.&amp;nbsp;B. f&amp;uuml;r die Warenkorbfunktion) oder zur Optimierung der Website
+      (z.&amp;nbsp;B. Cookies zur Messung des Webpublikums) erforderlich sind (notwendige Cookies), werden auf Grundlage von
+      Art. 6 Abs. 1 lit. f DSGVO gespeichert, sofern keine andere Rechtsgrundlage angegeben wird. Der Websitebetreiber
+      hat ein berechtigtes Interesse an der Speicherung von notwendigen Cookies zur technisch fehlerfreien und
+      optimierten Bereitstellung seiner Dienste. Sofern eine Einwilligung zur Speicherung von Cookies und vergleichbaren
+      Wiedererkennungstechnologien abgefragt wurde, erfolgt die Verarbeitung ausschlie&amp;szlig;lich auf Grundlage dieser
+      Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und &amp;sect; 25 Abs. 1 TTDSG); die Einwilligung ist jederzeit widerrufbar.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Sie k&amp;ouml;nnen Ihren Browser so einstellen, dass Sie &amp;uuml;ber das Setzen von Cookies informiert werden und
+      Cookies nur im Einzelfall erlauben, die Annahme von Cookies f&amp;uuml;r bestimmte F&amp;auml;lle oder generell
+      ausschlie&amp;szlig;en sowie das automatische L&amp;ouml;schen der Cookies beim Schlie&amp;szlig;en des Browsers aktivieren.
+      Bei der Deaktivierung von Cookies kann die Funktionalit&amp;auml;t dieser Website eingeschr&amp;auml;nkt sein.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Welche Cookies und Dienste auf dieser Website eingesetzt werden, k&amp;ouml;nnen Sie dieser Datenschutzerkl&amp;auml;rung
+      entnehmen.
+    &lt;/p&gt;
+    &lt;h2&gt;5. Plugins und Tools&lt;/h2&gt;
+    &lt;h3&gt;Google Fonts (lokales Hosting)&lt;/h3&gt;
+    &lt;p&gt;
+      Diese Seite nutzt zur einheitlichen Darstellung von Schriftarten so genannte Google Fonts, die von Google
+      bereitgestellt werden. Die Google Fonts sind lokal installiert. Eine Verbindung zu Servern von Google findet dabei
+      nicht statt.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Weitere Informationen zu Google Fonts finden Sie unter
+      &lt;a href&#x3D;&quot;https://developers.google.com/fonts/faq&quot; target&#x3D;&quot;_blank&quot; rel&#x3D;&quot;noopener noreferrer&quot;
+        &gt;https://developers.google.com/fonts/faq&lt;/a
+      &gt;
+      und in der Datenschutzerkl&amp;auml;rung von Google:
+      &lt;a href&#x3D;&quot;https://policies.google.com/privacy?hl&#x3D;de&quot; target&#x3D;&quot;_blank&quot; rel&#x3D;&quot;noopener noreferrer&quot;
+        &gt;https://policies.google.com/privacy?hl&#x3D;de&lt;/a
+      &gt;.
+    &lt;/p&gt;
+    &lt;h3&gt;Google Maps&lt;/h3&gt;
+    &lt;p&gt;
+      Diese Seite nutzt den Kartendienst Google Maps. Anbieter ist die Google Ireland Limited (&amp;bdquo;Google&amp;ldquo;),
+      Gordon House, Barrow Street, Dublin 4, Irland.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Zur Nutzung der Funktionen von Google Maps ist es notwendig, Ihre IP-Adresse zu speichern. Diese Informationen
+      werden in der Regel an einen Server von Google in den USA &amp;uuml;bertragen und dort gespeichert. Der Anbieter
+      dieser Seite hat keinen Einfluss auf diese Daten&amp;uuml;bertragung. Wenn Google Maps aktiviert ist, kann Google zum
+      Zwecke der einheitlichen Darstellung der Schriftarten Google Fonts verwenden. Beim Aufruf von Google Maps
+      l&amp;auml;dt Ihr Browser die ben&amp;ouml;tigten Web Fonts in ihren Browsercache, um Texte und Schriftarten korrekt
+      anzuzeigen.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Die Nutzung von Google Maps erfolgt im Interesse einer ansprechenden Darstellung unserer Online-Angebote und an
+      einer leichten Auffindbarkeit der von uns auf der Website angegebenen Orte. Dies stellt ein berechtigtes Interesse
+      im Sinne von Art. 6 Abs. 1 lit. f DSGVO dar. Sofern eine entsprechende Einwilligung abgefragt wurde, erfolgt die
+      Verarbeitung ausschlie&amp;szlig;lich auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO und &amp;sect; 25 Abs. 1 TTDSG, soweit
+      die Einwilligung die Speicherung von Cookies oder den Zugriff auf Informationen im Endger&amp;auml;t des Nutzers
+      (z.&amp;nbsp;B. Device-Fingerprinting) im Sinne des TTDSG umfasst. Die Einwilligung ist jederzeit widerrufbar.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Die Daten&amp;uuml;bertragung in die USA wird auf die Standardvertragsklauseln der EU-Kommission gest&amp;uuml;tzt.
+      Details finden Sie hier:
+      &lt;a href&#x3D;&quot;https://privacy.google.com/businesses/gdprcontrollerterms/&quot; target&#x3D;&quot;_blank&quot; rel&#x3D;&quot;noopener noreferrer&quot;
+        &gt;https://privacy.google.com/businesses/gdprcontrollerterms/&lt;/a
+      &gt;
+      und
+      &lt;a
+        href&#x3D;&quot;https://privacy.google.com/businesses/gdprcontrollerterms/sccs/&quot;
+        target&#x3D;&quot;_blank&quot;
+        rel&#x3D;&quot;noopener noreferrer&quot;
+        &gt;https://privacy.google.com/businesses/gdprcontrollerterms/sccs/&lt;/a
+      &gt;.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Mehr Informationen zum Umgang mit Nutzerdaten finden Sie in der Datenschutzerkl&amp;auml;rung von Google:
+      &lt;a href&#x3D;&quot;https://policies.google.com/privacy?hl&#x3D;de&quot; target&#x3D;&quot;_blank&quot; rel&#x3D;&quot;noopener noreferrer&quot;
+        &gt;https://policies.google.com/privacy?hl&#x3D;de&lt;/a
+      &gt;.
+    &lt;/p&gt;
+    &lt;p&gt;
+      Das Unternehmen verf&amp;uuml;gt &amp;uuml;ber eine Zertifizierung nach dem &amp;bdquo;EU-US Data Privacy Framework&amp;ldquo;
+      (DPF). Der DPF ist ein &amp;Uuml;bereinkommen zwischen der Europ&amp;auml;ischen Union und den USA, der die Einhaltung
+      europ&amp;auml;ischer Datenschutzstandards bei Datenverarbeitungen in den USA gew&amp;auml;hrleisten soll. Jedes nach dem
+      DPF zertifizierte Unternehmen verpflichtet sich, diese Datenschutzstandards einzuhalten. Weitere Informationen
+      hierzu erhalten Sie vom Anbieter unter folgendem Link:
+      &lt;a
+        href&#x3D;&quot;https://www.dataprivacyframework.gov/s/participant-search/participant-detail?contact&#x3D;true&amp;id&#x3D;a2zt000000001L5AAI&amp;status&#x3D;Active&quot;
+        target&#x3D;&quot;_blank&quot;
+        rel&#x3D;&quot;noopener noreferrer&quot;
+        &gt;https://www.dataprivacyframework.gov/s/participant-search/participant-detail?contact&#x3D;true&amp;id&#x3D;a2zt000000001L5AAI&amp;status&#x3D;Active&lt;/a
+      &gt;
+    &lt;/p&gt;
+    &lt;p&gt;Quelle: &lt;a href&#x3D;&quot;https://www.e-recht24.de&quot;&gt;https://www.e-recht24.de&lt;/a&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./terms-of-rights.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.agb-container {
+  margin: 2rem;
+}
+
+.data-protection-declaration {
+  margin-top: 2rem;
+}
+
+.back-button {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="agb-container">  <div class="back-button">    <button mat-button class="red-button" routerLink="/{{ sourceRoute }}">Zurück</button>  </div>  <div class="terms-of-use">    <p>&nbsp;</p>    <h1><span>Besondere Nutzungsbedingungen für die Registrierung im </span><span>Feuerwehr Dashboard</span></h1>    <p>&nbsp;</p>    <p><strong>§ 1 Geltungsbereich</strong></p>    <p>      (1)&nbsp;Die nachfolgenden Bedingungen gelten für die Nutzung des Name Ihrer Domain - im folgenden "Unsere      Webseite" genannt - Forums.&nbsp;Für die Nutzung des Forums ist wichtig, dass Sie als Nutzer/Nutzerin die      nachfolgenden Forenregeln bzw. –bedingungen akzeptieren. Die Registrierung und Benutzung unseres Forums ist      kostenlos.    </p>    <p>      (2)&nbsp;Mit der Registrierung sind Sie mit den Nutzungsbedingungen unserer Webseite einverstanden. Durch Ihr      Einverständnis garantieren Sie uns, dass Sie keine Beiträge erstellen werden, die gegen die Nutzungsbedingung      verstoßen.    </p>    <p>      (3) Durch das Benutzen von unserer Webseite kommt kein Vertrag zwischen den Nutzern/Nutzerinnen und uns zustande.    </p>    <p><strong>&nbsp;</strong></p>    <p><strong>§ 2 Pflichten als Forum-Nutzer/Forum-Nutzerinnen</strong></p>    <p>      <sup>&nbsp;</sup>(1) Einer Ihrer Pflichten als Nutzer/Nutzerin ist es, dass Sie keine Beiträge veröffentlichen,      die gegen diese Forenregeln, gegen die guten Sitten oder sonst gegen geltendes deutsches Recht verstoßen.    </p>    <p><span style="text-decoration: underline">Folgende Punkte sind Ihnen nicht genehmigt:</span></p>    <p>      1. Inhalte zu veröffentlichen, die unwahr sind und deren Veröffentlichung einen Straftatbestand oder eine      Ordnungswidrigkeit erfüllt,<br />2. Versendung von Spam über das Forum an andere Forum-Nutzer/Form-Nutzerin,<br />3.      Verwendung von gesetzlich durch Urheber- und Markenrecht geschützte Inhalte ohne rechtmäßige Berechtigung (z.B.      Pressemitteilungen etc.),<br />4. Handlungen, die wettbewerbswidrig sind,<br />5. mehrfache Einstellung von Themen      ins Forum (sogenannte Doppelpostings),<br />6. eigene Werbung, folglich Schleichwerbung, zu betreiben und<br />7.      Inhalte zu veröffentlichen, die beleidigend, rassistisch, diskriminierend oder pornographische Elemente aufweisen      gegenüber anderen Nutzern/Nutzerinnen und der Allgemeinheit.    </p>    <p>      Ihre Pflicht als Forum-Nutzer/ Forum-Nutzerin ist es, auf § 2 Abs. 1 Nr. 1-7 dieser Nutzungsbedingung, vor&nbsp;      der Veröffentlichung Ihres Beitrages im Forum zu beachten und zu überprüfen, ob Sie sich an diese Punkte gehalten      haben.    </p>    <p>      (2)&nbsp;&nbsp;&nbsp;Sollten Sie gegen § 2 Abs. 1 Nr. 1-7 dieser Nutzungsbedingung verstoßen, behalten wir uns das      Recht vor, gegen Sie folgende Schritte vorzunehmen:    </p>    <p>1. Ihre eingestellten Beiträge zu löschen und diese abzuändern,</p>    <p>2. Verbot weiterhin im Forum Beiträge zu verfassen und</p>    <p>3. Sperrung des Zugangs als Nutzer/Nutzerin.</p>    <p>      (3)&nbsp;&nbsp;Haben Sie als Forum-Nutzer/Forum-Nutzerin nicht die Forenregeln beachtet und sind hierdurch      mögliche Rechtsverstöße entstanden, die durch Ihre eingestellten Inhalte in unserem Forum entstanden sind      (Pflichtverletzung), verpflichten Sie sich als Nutzer/Nutzerin, <em>uns </em>von jeglichen Ansprüchen, auch den      Schadenersatzansprüchen, freizustellen und diesen die Kosten zu ersetzen.    </p>    <p>      Zudem ist der Nutzer/die Nutzerin verpflichtet uns, bei Schadenersatzansprüchen hinsichtlich der Abwehr des durch      ihn entstandenen Rechtsverstoßes (Pflichtverletzung s.o.), zu unterstützen und die Kosten einer angemessenen      Rechtsverteidigung für uns zu tragen.    </p>    <p>      (4)&nbsp;&nbsp; Durch Ihr Einverständnis garantieren Sie uns, dass Sie keine Beträge erstellen werden, die gegen      die Nutzungsbedingung verstoßen. Entsprechendes gilt auch für das Setzen von externen Links und die Signaturen.    </p>    <p>&nbsp;</p>    <p><strong>§ 3 Übertragung von Nutzungsrechten</strong></p>    <p>      Sie, als Forum-Nutzer/Forum-Nutzerin&nbsp; haben die alleinige Verantwortung des Urheberrechts i.S.d.      Urhebergesetzes bei Veröffentlichung von Beiträgen und Themen im Forum zu beachten. <sup>2</sup>Als      Nutzer/Nutzerin räumen Sie lediglich uns mit Veröffentlichung Ihres Beitrages auf deren Homepage das Recht ein,      den Beitrag dauerhaft zum Abruf bereitzustellen. <sup>3</sup>Ferner hat unser Team das Recht, Ihre Themen und      Beiträge zu löschen, zu bearbeiten und innerhalb seiner Homepage zu verschieben, um diese mit anderen Inhalten zu      verknüpfen oder zu schließen.    </p>    <p>&nbsp;</p>    <p><strong>§ 4 Haftungsbeschränkung</strong></p>    <p>      (1) Wir übernimmen keinerlei Gewähr für die im Forum veröffentlichten und eingestellten Beiträge, Themen, externen      Links und die daraus resultierenden Inhalte, insbesondere nicht für deren Richtigkeit, Vollständigkeit und      Aktualität. Wir sind auch nicht verpflichtet, permanent die übermittelten und gespeicherten Beiträge der      Nutzer/Nutzerinnen zu überwachen oder nach den Umständen zu erforschen, ob sie auf einen rechtswidrigen Inhalt      hinweisen. Wir haften grundsätzlich nur im Falle einer vorsätzlichen oder grob fahrlässigen Pflichtverletzung.    </p>    <p>      (2) WIr weisen ausdrücklich darauf hin, dass die juristischen Beiträge und Diskussionen im Forum vollkommen      unverbindlich sind. <sup>2</sup>Die Nutzung der Beiträge und deren Verwertung erfolgt auf Ihre eigene Gefahr.    </p>    <p>      (3)&nbsp;&nbsp; Bei Werbeschaltungen übernimmen wir keine Haftung für den Inhalt und die Richtigkeit.      <sup>2 </sup>Für den Inhalt der Werbeanzeigen ist der jeweilige Autor einzig und allein verantwortlich; gleiches      gilt für den Inhalt der beworbenen Webseite. <sup>3</sup>Bei Darstellung der Werbeanzeige auf unserer Webseite ,      sind wir nicht gleichzeitig mit dem rechtswidrigen Inhalt einverstanden. <sup>4</sup>Daher liegt die Haftung      ausschließlich bei dem Werbekunden.    </p>    <p>      (4)&nbsp;&nbsp; Es ist wird nicht für einen ständigen unterbrechungsfreien Abruf der Webseite garantiert.      <sup>2</sup>Einer Haftung diesbezüglich wird hiermit ausdrücklich widersprochen. <sup>3</sup>Auch bei großer      Sorgfalt können Ausfallzeiten leider nicht ausgeschlossen werden.    </p>    <p>&nbsp;</p>    <p><strong>§ 5 Urheberrecht</strong></p>    <p>      Sämtliche Texte, Bilder und andere auf unserer Webseite veröffentlichten Informationen und Daten unterliegen -      sofern nicht anders gekennzeichnet - dem Copyright unserer Seite. Jede Form von Wiedergabe und/oder Modifikation      darf nur mit der schriftlichen Genehmigung durch uns erfolgen. Andersfalls behalten wir uns das Recht vor      gerichtlich gegen diese Rechtsverletzung vorzugehen. <sup>4</sup>Alle Kosten, die durch eine Rechtsverletzung      seitens eines Benutzers verursacht werden, werden diesem in Rechnung gestellt.    </p>    <p><strong>&nbsp;</strong></p>    <p><strong>§ 6 Änderungsvorbehalt</strong></p>    <p>      Wir haben jederzeit das Recht die Nutzungsbedingungen zu ändern. Die Änderung wird dann per Forum-Eintrag auf der      Webseite veröffentlicht.    </p>    <p>&nbsp;</p>    <p>      <strong>§ 7 Kündigung und Laufzeit der Mitgliedschaft bei unserer Webseite <br /></strong>    </p>    <p>      Die Laufzeit der Mitgliedschaft beginnt mit der Registrierung und mit dem Einverständnis unseren      Nutzungsbedingungen und besteht auf eine unbestimmte Zeit. Die Mitgliedschaft kann jederzeit ohne Angabe von      Kündigen fristlos gekündigt werden.    </p>    <p>&nbsp;</p>    <p><strong>§ 8 Salvatorische Klausel</strong></p>    <p>      Diese Forum-Nutzungsbedingung ist als Teil unserer Webseite zu betrachten, von dem aus auf diese Seite verwiesen      wird. Sind einzelne Formulierungen dieser Forum-Nutzungsbedingung nicht mehr ganz oder nicht mehr vollständig      konform mit der geltenden Rechtslage, so ist davon auszugehen, dass die übrigen Regelungen der      Forum-Nutzungsbedingungen bestehen bleiben.    </p>    <p>      Diese <a href="http://www.jurarat.de/muster-nutzungsbedingungen">Nutzungsbedingungen</a> wurden freundlicherweise      von www.jurarat.de zur Verfügung    </p>  </div>  <div class="data-protection-declaration">    <h1>Datenschutz&shy;erkl&auml;rung</h1>    <h2>1. Datenschutz auf einen Blick</h2>    <h3>Allgemeine Hinweise</h3>    <p>      Die folgenden Hinweise geben einen einfachen &Uuml;berblick dar&uuml;ber, was mit Ihren personenbezogenen Daten      passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie pers&ouml;nlich      identifiziert werden k&ouml;nnen. Ausf&uuml;hrliche Informationen zum Thema Datenschutz entnehmen Sie unserer      unter diesem Text aufgef&uuml;hrten Datenschutzerkl&auml;rung.    </p>    <h3>Datenerfassung auf dieser Website</h3>    <h4>Wer ist verantwortlich f&uuml;r die Datenerfassung auf dieser Website?</h4>    <p>      Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten k&ouml;nnen Sie      dem Abschnitt &bdquo;Hinweis zur Verantwortlichen Stelle&ldquo; in dieser Datenschutzerkl&auml;rung entnehmen.    </p>    <h4>Wie erfassen wir Ihre Daten?</h4>    <p>      Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich z.&nbsp;B. um      Daten handeln, die Sie in ein Kontaktformular eingeben.    </p>    <p>      Andere Daten werden automatisch oder nach Ihrer Einwilligung beim Besuch der Website durch unsere IT-Systeme      erfasst. Das sind vor allem technische Daten (z.&nbsp;B. Internetbrowser, Betriebssystem oder Uhrzeit des      Seitenaufrufs). Die Erfassung dieser Daten erfolgt automatisch, sobald Sie diese Website betreten.    </p>    <h4>Wof&uuml;r nutzen wir Ihre Daten?</h4>    <p>      Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gew&auml;hrleisten. Andere      Daten k&ouml;nnen zur Analyse Ihres Nutzerverhaltens verwendet werden.    </p>    <h4>Welche Rechte haben Sie bez&uuml;glich Ihrer Daten?</h4>    <p>      Sie haben jederzeit das Recht, unentgeltlich Auskunft &uuml;ber Herkunft, Empf&auml;nger und Zweck Ihrer      gespeicherten personenbezogenen Daten zu erhalten. Sie haben au&szlig;erdem ein Recht, die Berichtigung oder      L&ouml;schung dieser Daten zu verlangen. Wenn Sie eine Einwilligung zur Datenverarbeitung erteilt haben,      k&ouml;nnen Sie diese Einwilligung jederzeit f&uuml;r die Zukunft widerrufen. Au&szlig;erdem haben Sie das Recht,      unter bestimmten Umst&auml;nden die Einschr&auml;nkung der Verarbeitung Ihrer personenbezogenen Daten zu      verlangen. Des Weiteren steht Ihnen ein Beschwerderecht bei der zust&auml;ndigen Aufsichtsbeh&ouml;rde zu.    </p>    <p>Hierzu sowie zu weiteren Fragen zum Thema Datenschutz k&ouml;nnen Sie sich jederzeit an uns wenden.</p>    <h3>Analyse-Tools und Tools von Dritt&shy;anbietern</h3>    <p>      Beim Besuch dieser Website kann Ihr Surf-Verhalten statistisch ausgewertet werden. Das geschieht vor allem mit      sogenannten Analyseprogrammen.    </p>    <p>Detaillierte Informationen zu diesen Analyseprogrammen finden Sie in der folgenden Datenschutzerkl&auml;rung.</p>    <h2>2. Hosting</h2>    <p>Wir hosten die Inhalte unserer Website bei folgendem Anbieter:</p>    <h3>Amazon Web Services (AWS)</h3>    <p>Anbieter ist die Amazon Web Services EMEA SARL, 38 Avenue John F. Kennedy, 1855 Luxemburg (nachfolgend AWS).</p>    <p>      Wenn Sie unsere Website besuchen, werden Ihre personenbezogenen Daten auf den Servern von AWS verarbeitet. Hierbei      k&ouml;nnen auch personenbezogene Daten an das Mutterunternehmen von AWS in die USA &uuml;bermittelt werden. Die      Daten&uuml;bertragung in die USA wird auf die EU-Standardvertragsklauseln gest&uuml;tzt. Details finden Sie hier:      <a        href="https://aws.amazon.com/de/blogs/security/aws-gdpr-data-processing-addendum/"        target="_blank"        rel="noopener noreferrer"        >https://aws.amazon.com/de/blogs/security/aws-gdpr-data-processing-addendum/</a      >.    </p>    <p>      Weitere Informationen entnehmen Sie der Datenschutzerkl&auml;rung von AWS:      <a href="https://aws.amazon.com/de/privacy/?nc1=f_pr" target="_blank" rel="noopener noreferrer"        >https://aws.amazon.com/de/privacy/?nc1=f_pr</a      >.    </p>    <p>      Die Verwendung von AWS erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Wir haben ein berechtigtes Interesse      an einer m&ouml;glichst zuverl&auml;ssigen Darstellung unserer Website. Sofern eine entsprechende Einwilligung      abgefragt wurde, erfolgt die Verarbeitung ausschlie&szlig;lich auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO und      &sect; 25 Abs. 1 TTDSG, soweit die Einwilligung die Speicherung von Cookies oder den Zugriff auf Informationen im      Endger&auml;t des Nutzers (z.&nbsp;B. Device-Fingerprinting) im Sinne des TTDSG umfasst. Die Einwilligung ist      jederzeit widerrufbar.    </p>    <p>      Das Unternehmen verf&uuml;gt &uuml;ber eine Zertifizierung nach dem &bdquo;EU-US Data Privacy Framework&ldquo;      (DPF). Der DPF ist ein &Uuml;bereinkommen zwischen der Europ&auml;ischen Union und den USA, der die Einhaltung      europ&auml;ischer Datenschutzstandards bei Datenverarbeitungen in den USA gew&auml;hrleisten soll. Jedes nach dem      DPF zertifizierte Unternehmen verpflichtet sich, diese Datenschutzstandards einzuhalten. Weitere Informationen      hierzu erhalten Sie vom Anbieter unter folgendem Link:      <a        href="https://www.dataprivacyframework.gov/s/participant-search/participant-detail?contact=true&id=a2zt0000000TOWQAA4&status=Active"        target="_blank"        rel="noopener noreferrer"        >https://www.dataprivacyframework.gov/s/participant-search/participant-detail?contact=true&id=a2zt0000000TOWQAA4&status=Active</a      >    </p>    <h4>Auftragsverarbeitung</h4>    <p>      Wir haben einen Vertrag &uuml;ber Auftragsverarbeitung (AVV) zur Nutzung des oben genannten Dienstes geschlossen.      Hierbei handelt es sich um einen datenschutzrechtlich vorgeschriebenen Vertrag, der gew&auml;hrleistet, dass      dieser die personenbezogenen Daten unserer Websitebesucher nur nach unseren Weisungen und unter Einhaltung der      DSGVO verarbeitet.    </p>    <h2>3. Allgemeine Hinweise und Pflicht&shy;informationen</h2>    <h3>Datenschutz</h3>    <p>      Die Betreiber dieser Seiten nehmen den Schutz Ihrer pers&ouml;nlichen Daten sehr ernst. Wir behandeln Ihre      personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften sowie dieser      Datenschutzerkl&auml;rung.    </p>    <p>      Wenn Sie diese Website benutzen, werden verschiedene personenbezogene Daten erhoben. Personenbezogene Daten sind      Daten, mit denen Sie pers&ouml;nlich identifiziert werden k&ouml;nnen. Die vorliegende Datenschutzerkl&auml;rung      erl&auml;utert, welche Daten wir erheben und wof&uuml;r wir sie nutzen. Sie erl&auml;utert auch, wie und zu      welchem Zweck das geschieht.    </p>    <p>      Wir weisen darauf hin, dass die Daten&uuml;bertragung im Internet (z.&nbsp;B. bei der Kommunikation per E-Mail)      Sicherheitsl&uuml;cken aufweisen kann. Ein l&uuml;ckenloser Schutz der Daten vor dem Zugriff durch Dritte ist      nicht m&ouml;glich.    </p>    <h3>Hinweis zur verantwortlichen Stelle</h3>    <p>Die verantwortliche Stelle f&uuml;r die Datenverarbeitung auf dieser Website ist:</p>    <p>      Feuerwehr Dashboard<br />      Marius Tews, Jannis Umbach <br />      Wilhelmshöher Allee 71-73<br />      34121 Kassel    </p>    <p>      Telefon: +49 (0) 123 44 55 66<br />      E-Mail: info@feuerwehr-dashboard.de    </p>    <p>      Verantwortliche Stelle ist die nat&uuml;rliche oder juristische Person, die allein oder gemeinsam mit anderen      &uuml;ber die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten (z.&nbsp;B. Namen, E-Mail-Adressen o.      &Auml;.) entscheidet.    </p>    <h3>Speicherdauer</h3>    <p>      Soweit innerhalb dieser Datenschutzerkl&auml;rung keine speziellere Speicherdauer genannt wurde, verbleiben Ihre      personenbezogenen Daten bei uns, bis der Zweck f&uuml;r die Datenverarbeitung entf&auml;llt. Wenn Sie ein      berechtigtes L&ouml;schersuchen geltend machen oder eine Einwilligung zur Datenverarbeitung widerrufen, werden      Ihre Daten gel&ouml;scht, sofern wir keine anderen rechtlich zul&auml;ssigen Gr&uuml;nde f&uuml;r die Speicherung      Ihrer personenbezogenen Daten haben (z.&nbsp;B. steuer- oder handelsrechtliche Aufbewahrungsfristen); im      letztgenannten Fall erfolgt die L&ouml;schung nach Fortfall dieser Gr&uuml;nde.    </p>    <h3>Allgemeine Hinweise zu den Rechtsgrundlagen der Datenverarbeitung auf dieser Website</h3>    <p>      Sofern Sie in die Datenverarbeitung eingewilligt haben, verarbeiten wir Ihre personenbezogenen Daten auf Grundlage      von Art. 6 Abs. 1 lit. a DSGVO bzw. Art. 9 Abs. 2 lit. a DSGVO, sofern besondere Datenkategorien nach Art. 9 Abs.      1 DSGVO verarbeitet werden. Im Falle einer ausdr&uuml;cklichen Einwilligung in die &Uuml;bertragung      personenbezogener Daten in Drittstaaten erfolgt die Datenverarbeitung au&szlig;erdem auf Grundlage von Art. 49      Abs. 1 lit. a DSGVO. Sofern Sie in die Speicherung von Cookies oder in den Zugriff auf Informationen in Ihr      Endger&auml;t (z.&nbsp;B. via Device-Fingerprinting) eingewilligt haben, erfolgt die Datenverarbeitung      zus&auml;tzlich auf Grundlage von &sect; 25 Abs. 1 TTDSG. Die Einwilligung ist jederzeit widerrufbar. Sind Ihre      Daten zur Vertragserf&uuml;llung oder zur Durchf&uuml;hrung vorvertraglicher Ma&szlig;nahmen erforderlich,      verarbeiten wir Ihre Daten auf Grundlage des Art. 6 Abs. 1 lit. b DSGVO. Des Weiteren verarbeiten wir Ihre Daten,      sofern diese zur Erf&uuml;llung einer rechtlichen Verpflichtung erforderlich sind auf Grundlage von Art. 6 Abs. 1      lit. c DSGVO. Die Datenverarbeitung kann ferner auf Grundlage unseres berechtigten Interesses nach Art. 6 Abs. 1      lit. f DSGVO erfolgen. &Uuml;ber die jeweils im Einzelfall einschl&auml;gigen Rechtsgrundlagen wird in den      folgenden Abs&auml;tzen dieser Datenschutzerkl&auml;rung informiert.    </p>    <h3>Empfänger von personenbezogenen Daten</h3>    <p>      Im Rahmen unserer Gesch&auml;ftst&auml;tigkeit arbeiten wir mit verschiedenen externen Stellen zusammen. Dabei ist      teilweise auch eine &Uuml;bermittlung von personenbezogenen Daten an diese externen Stellen erforderlich. Wir      geben personenbezogene Daten nur dann an externe Stellen weiter, wenn dies im Rahmen einer Vertragserf&uuml;llung      erforderlich ist, wenn wir gesetzlich hierzu verpflichtet sind (z.&nbsp;B. Weitergabe von Daten an      Steuerbeh&ouml;rden), wenn wir ein berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO an der Weitergabe haben      oder wenn eine sonstige Rechtsgrundlage die Datenweitergabe erlaubt. Beim Einsatz von Auftragsverarbeitern geben      wir personenbezogene Daten unserer Kunden nur auf Grundlage eines g&uuml;ltigen Vertrags &uuml;ber      Auftragsverarbeitung weiter. Im Falle einer gemeinsamen Verarbeitung wird ein Vertrag &uuml;ber gemeinsame      Verarbeitung geschlossen.    </p>    <h3>Widerruf Ihrer Einwilligung zur Datenverarbeitung</h3>    <p>      Viele Datenverarbeitungsvorg&auml;nge sind nur mit Ihrer ausdr&uuml;cklichen Einwilligung m&ouml;glich. Sie      k&ouml;nnen eine bereits erteilte Einwilligung jederzeit widerrufen. Die Rechtm&auml;&szlig;igkeit der bis zum      Widerruf erfolgten Datenverarbeitung bleibt vom Widerruf unber&uuml;hrt.    </p>    <h3>      Widerspruchsrecht gegen die Datenerhebung in besonderen F&auml;llen sowie gegen Direktwerbung (Art. 21 DSGVO)    </h3>    <p>      WENN DIE DATENVERARBEITUNG AUF GRUNDLAGE VON ART. 6 ABS. 1 LIT. E ODER F DSGVO ERFOLGT, HABEN SIE JEDERZEIT DAS      RECHT, AUS GR&Uuml;NDEN, DIE SICH AUS IHRER BESONDEREN SITUATION ERGEBEN, GEGEN DIE VERARBEITUNG IHRER      PERSONENBEZOGENEN DATEN WIDERSPRUCH EINZULEGEN; DIES GILT AUCH F&Uuml;R EIN AUF DIESE BESTIMMUNGEN GEST&Uuml;TZTES      PROFILING. DIE JEWEILIGE RECHTSGRUNDLAGE, AUF DENEN EINE VERARBEITUNG BERUHT, ENTNEHMEN SIE DIESER      DATENSCHUTZERKL&Auml;RUNG. WENN SIE WIDERSPRUCH EINLEGEN, WERDEN WIR IHRE BETROFFENEN PERSONENBEZOGENEN DATEN      NICHT MEHR VERARBEITEN, ES SEI DENN, WIR K&Ouml;NNEN ZWINGENDE SCHUTZW&Uuml;RDIGE GR&Uuml;NDE F&Uuml;R DIE      VERARBEITUNG NACHWEISEN, DIE IHRE INTERESSEN, RECHTE UND FREIHEITEN &Uuml;BERWIEGEN ODER DIE VERARBEITUNG DIENT      DER GELTENDMACHUNG, AUS&Uuml;BUNG ODER VERTEIDIGUNG VON RECHTSANSPR&Uuml;CHEN (WIDERSPRUCH NACH ART. 21 ABS. 1      DSGVO).    </p>    <p>      WERDEN IHRE PERSONENBEZOGENEN DATEN VERARBEITET, UM DIREKTWERBUNG ZU BETREIBEN, SO HABEN SIE DAS RECHT, JEDERZEIT      WIDERSPRUCH GEGEN DIE VERARBEITUNG SIE BETREFFENDER PERSONENBEZOGENER DATEN ZUM ZWECKE DERARTIGER WERBUNG      EINZULEGEN; DIES GILT AUCH F&Uuml;R DAS PROFILING, SOWEIT ES MIT SOLCHER DIREKTWERBUNG IN VERBINDUNG STEHT. WENN      SIE WIDERSPRECHEN, WERDEN IHRE PERSONENBEZOGENEN DATEN ANSCHLIESSEND NICHT MEHR ZUM ZWECKE DER DIREKTWERBUNG      VERWENDET (WIDERSPRUCH NACH ART. 21 ABS. 2 DSGVO).    </p>    <h3>Beschwerde&shy;recht bei der zust&auml;ndigen Aufsichts&shy;beh&ouml;rde</h3>    <p>      Im Falle von Verst&ouml;&szlig;en gegen die DSGVO steht den Betroffenen ein Beschwerderecht bei einer      Aufsichtsbeh&ouml;rde, insbesondere in dem Mitgliedstaat ihres gew&ouml;hnlichen Aufenthalts, ihres Arbeitsplatzes      oder des Orts des mutma&szlig;lichen Versto&szlig;es zu. Das Beschwerderecht besteht unbeschadet anderweitiger      verwaltungsrechtlicher oder gerichtlicher Rechtsbehelfe.    </p>    <h3>Recht auf Daten&shy;&uuml;bertrag&shy;barkeit</h3>    <p>      Sie haben das Recht, Daten, die wir auf Grundlage Ihrer Einwilligung oder in Erf&uuml;llung eines Vertrags      automatisiert verarbeiten, an sich oder an einen Dritten in einem g&auml;ngigen, maschinenlesbaren Format      aush&auml;ndigen zu lassen. Sofern Sie die direkte &Uuml;bertragung der Daten an einen anderen Verantwortlichen      verlangen, erfolgt dies nur, soweit es technisch machbar ist.    </p>    <h3>Auskunft, Berichtigung und L&ouml;schung</h3>    <p>      Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft      &uuml;ber Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empf&auml;nger und den Zweck der      Datenverarbeitung und ggf. ein Recht auf Berichtigung oder L&ouml;schung dieser Daten. Hierzu sowie zu weiteren      Fragen zum Thema personenbezogene Daten k&ouml;nnen Sie sich jederzeit an uns wenden.    </p>    <h3>Recht auf Einschr&auml;nkung der Verarbeitung</h3>    <p>      Sie haben das Recht, die Einschr&auml;nkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen. Hierzu      k&ouml;nnen Sie sich jederzeit an uns wenden. Das Recht auf Einschr&auml;nkung der Verarbeitung besteht in      folgenden F&auml;llen:    </p>    <ul>      <li>        Wenn Sie die Richtigkeit Ihrer bei uns gespeicherten personenbezogenen Daten bestreiten, ben&ouml;tigen wir in        der Regel Zeit, um dies zu &uuml;berpr&uuml;fen. F&uuml;r die Dauer der Pr&uuml;fung haben Sie das Recht, die        Einschr&auml;nkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen.      </li>      <li>        Wenn die Verarbeitung Ihrer personenbezogenen Daten unrechtm&auml;&szlig;ig geschah/geschieht, k&ouml;nnen Sie        statt der L&ouml;schung die Einschr&auml;nkung der Datenverarbeitung verlangen.      </li>      <li>        Wenn wir Ihre personenbezogenen Daten nicht mehr ben&ouml;tigen, Sie sie jedoch zur Aus&uuml;bung, Verteidigung        oder Geltendmachung von Rechtsanspr&uuml;chen ben&ouml;tigen, haben Sie das Recht, statt der L&ouml;schung die        Einschr&auml;nkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen.      </li>      <li>        Wenn Sie einen Widerspruch nach Art. 21 Abs. 1 DSGVO eingelegt haben, muss eine Abw&auml;gung zwischen Ihren und        unseren Interessen vorgenommen werden. Solange noch nicht feststeht, wessen Interessen &uuml;berwiegen, haben        Sie das Recht, die Einschr&auml;nkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen.      </li>    </ul>    <p>      Wenn Sie die Verarbeitung Ihrer personenbezogenen Daten eingeschr&auml;nkt haben, d&uuml;rfen diese Daten &ndash;      von ihrer Speicherung abgesehen &ndash; nur mit Ihrer Einwilligung oder zur Geltendmachung, Aus&uuml;bung oder      Verteidigung von Rechtsanspr&uuml;chen oder zum Schutz der Rechte einer anderen nat&uuml;rlichen oder juristischen      Person oder aus Gr&uuml;nden eines wichtigen &ouml;ffentlichen Interesses der Europ&auml;ischen Union oder eines      Mitgliedstaats verarbeitet werden.    </p>    <h2>4. Datenerfassung auf dieser Website</h2>    <h3>Cookies</h3>    <p>      Unsere Internetseiten verwenden so genannte &bdquo;Cookies&ldquo;. Cookies sind kleine Datenpakete und richten auf      Ihrem Endger&auml;t keinen Schaden an. Sie werden entweder vor&uuml;bergehend f&uuml;r die Dauer einer Sitzung      (Session-Cookies) oder dauerhaft (permanente Cookies) auf Ihrem Endger&auml;t gespeichert. Session-Cookies werden      nach Ende Ihres Besuchs automatisch gel&ouml;scht. Permanente Cookies bleiben auf Ihrem Endger&auml;t gespeichert,      bis Sie diese selbst l&ouml;schen oder eine automatische L&ouml;schung durch Ihren Webbrowser erfolgt.    </p>    <p>      Cookies k&ouml;nnen von uns (First-Party-Cookies) oder von Drittunternehmen stammen (sog. Third-Party-Cookies).      Third-Party-Cookies erm&ouml;glichen die Einbindung bestimmter Dienstleistungen von Drittunternehmen innerhalb von      Webseiten (z.&nbsp;B. Cookies zur Abwicklung von Zahlungsdienstleistungen).    </p>    <p>      Cookies haben verschiedene Funktionen. Zahlreiche Cookies sind technisch notwendig, da bestimmte      Webseitenfunktionen ohne diese nicht funktionieren w&uuml;rden (z.&nbsp;B. die Warenkorbfunktion oder die Anzeige      von Videos). Andere Cookies k&ouml;nnen zur Auswertung des Nutzerverhaltens oder zu Werbezwecken verwendet werden.    </p>    <p>      Cookies, die zur Durchf&uuml;hrung des elektronischen Kommunikationsvorgangs, zur Bereitstellung bestimmter, von      Ihnen erw&uuml;nschter Funktionen (z.&nbsp;B. f&uuml;r die Warenkorbfunktion) oder zur Optimierung der Website      (z.&nbsp;B. Cookies zur Messung des Webpublikums) erforderlich sind (notwendige Cookies), werden auf Grundlage von      Art. 6 Abs. 1 lit. f DSGVO gespeichert, sofern keine andere Rechtsgrundlage angegeben wird. Der Websitebetreiber      hat ein berechtigtes Interesse an der Speicherung von notwendigen Cookies zur technisch fehlerfreien und      optimierten Bereitstellung seiner Dienste. Sofern eine Einwilligung zur Speicherung von Cookies und vergleichbaren      Wiedererkennungstechnologien abgefragt wurde, erfolgt die Verarbeitung ausschlie&szlig;lich auf Grundlage dieser      Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und &sect; 25 Abs. 1 TTDSG); die Einwilligung ist jederzeit widerrufbar.    </p>    <p>      Sie k&ouml;nnen Ihren Browser so einstellen, dass Sie &uuml;ber das Setzen von Cookies informiert werden und      Cookies nur im Einzelfall erlauben, die Annahme von Cookies f&uuml;r bestimmte F&auml;lle oder generell      ausschlie&szlig;en sowie das automatische L&ouml;schen der Cookies beim Schlie&szlig;en des Browsers aktivieren.      Bei der Deaktivierung von Cookies kann die Funktionalit&auml;t dieser Website eingeschr&auml;nkt sein.    </p>    <p>      Welche Cookies und Dienste auf dieser Website eingesetzt werden, k&ouml;nnen Sie dieser Datenschutzerkl&auml;rung      entnehmen.    </p>    <h2>5. Plugins und Tools</h2>    <h3>Google Fonts (lokales Hosting)</h3>    <p>      Diese Seite nutzt zur einheitlichen Darstellung von Schriftarten so genannte Google Fonts, die von Google      bereitgestellt werden. Die Google Fonts sind lokal installiert. Eine Verbindung zu Servern von Google findet dabei      nicht statt.    </p>    <p>      Weitere Informationen zu Google Fonts finden Sie unter      <a href="https://developers.google.com/fonts/faq" target="_blank" rel="noopener noreferrer"        >https://developers.google.com/fonts/faq</a      >      und in der Datenschutzerkl&auml;rung von Google:      <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer"        >https://policies.google.com/privacy?hl=de</a      >.    </p>    <h3>Google Maps</h3>    <p>      Diese Seite nutzt den Kartendienst Google Maps. Anbieter ist die Google Ireland Limited (&bdquo;Google&ldquo;),      Gordon House, Barrow Street, Dublin 4, Irland.    </p>    <p>      Zur Nutzung der Funktionen von Google Maps ist es notwendig, Ihre IP-Adresse zu speichern. Diese Informationen      werden in der Regel an einen Server von Google in den USA &uuml;bertragen und dort gespeichert. Der Anbieter      dieser Seite hat keinen Einfluss auf diese Daten&uuml;bertragung. Wenn Google Maps aktiviert ist, kann Google zum      Zwecke der einheitlichen Darstellung der Schriftarten Google Fonts verwenden. Beim Aufruf von Google Maps      l&auml;dt Ihr Browser die ben&ouml;tigten Web Fonts in ihren Browsercache, um Texte und Schriftarten korrekt      anzuzeigen.    </p>    <p>      Die Nutzung von Google Maps erfolgt im Interesse einer ansprechenden Darstellung unserer Online-Angebote und an      einer leichten Auffindbarkeit der von uns auf der Website angegebenen Orte. Dies stellt ein berechtigtes Interesse      im Sinne von Art. 6 Abs. 1 lit. f DSGVO dar. Sofern eine entsprechende Einwilligung abgefragt wurde, erfolgt die      Verarbeitung ausschlie&szlig;lich auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO und &sect; 25 Abs. 1 TTDSG, soweit      die Einwilligung die Speicherung von Cookies oder den Zugriff auf Informationen im Endger&auml;t des Nutzers      (z.&nbsp;B. Device-Fingerprinting) im Sinne des TTDSG umfasst. Die Einwilligung ist jederzeit widerrufbar.    </p>    <p>      Die Daten&uuml;bertragung in die USA wird auf die Standardvertragsklauseln der EU-Kommission gest&uuml;tzt.      Details finden Sie hier:      <a href="https://privacy.google.com/businesses/gdprcontrollerterms/" target="_blank" rel="noopener noreferrer"        >https://privacy.google.com/businesses/gdprcontrollerterms/</a      >      und      <a        href="https://privacy.google.com/businesses/gdprcontrollerterms/sccs/"        target="_blank"        rel="noopener noreferrer"        >https://privacy.google.com/businesses/gdprcontrollerterms/sccs/</a      >.    </p>    <p>      Mehr Informationen zum Umgang mit Nutzerdaten finden Sie in der Datenschutzerkl&auml;rung von Google:      <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer"        >https://policies.google.com/privacy?hl=de</a      >.    </p>    <p>      Das Unternehmen verf&uuml;gt &uuml;ber eine Zertifizierung nach dem &bdquo;EU-US Data Privacy Framework&ldquo;      (DPF). Der DPF ist ein &Uuml;bereinkommen zwischen der Europ&auml;ischen Union und den USA, der die Einhaltung      europ&auml;ischer Datenschutzstandards bei Datenverarbeitungen in den USA gew&auml;hrleisten soll. Jedes nach dem      DPF zertifizierte Unternehmen verpflichtet sich, diese Datenschutzstandards einzuhalten. Weitere Informationen      hierzu erhalten Sie vom Anbieter unter folgendem Link:      <a        href="https://www.dataprivacyframework.gov/s/participant-search/participant-detail?contact=true&id=a2zt000000001L5AAI&status=Active"        target="_blank"        rel="noopener noreferrer"        >https://www.dataprivacyframework.gov/s/participant-search/participant-detail?contact=true&id=a2zt000000001L5AAI&status=Active</a      >    </p>    <p>Quelle: <a href="https://www.e-recht24.de">https://www.e-recht24.de</a></p>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'TermsOfRightsComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'TermsOfRightsComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

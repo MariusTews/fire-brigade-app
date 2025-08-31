@@ -1,0 +1,139 @@
+<div *ngIf="data.editMode == 'name'" class="text-center">
+  <h1 mat-dialog-title>Bearbeite deinen Namen</h1>
+  <form [formGroup]="formGroupName">
+    <input class="red-input margin-small" id="firstNameInput" formControlName="firstName" />
+    <input class="red-input margin-small" id="lastNameInput" formControlName="lastName" />
+    <div mat-dialog-actions>
+      <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
+      <button mat-button [disabled]="formGroupName.invalid" (click)="save()">Save</button>
+    </div>
+  </form>
+</div>
+
+<div *ngIf="data.editMode == 'password'" class="text-center">
+  <h1 mat-dialog-title>Erstelle ein neues Passwort</h1>
+  <form [formGroup]="formGroupPassword">
+    <input
+      type="password"
+      placeholder="Passwort"
+      class="red-input margin-small"
+      id="passwordInput"
+      formControlName="password" />
+    <div mat-dialog-actions>
+      <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
+      <button mat-button [disabled]="formGroupPassword.invalid" (click)="save()">Save</button>
+    </div>
+  </form>
+</div>
+
+<div *ngIf="data.editMode == 'position'" class="text-center">
+  <h1 mat-dialog-title>Bearbeite deine Position</h1>
+  <form [formGroup]="formGroupPosition">
+    <button class="red-dropdown custom-dropdown margin-small" type="button" [matMenuTriggerFor]="menu1">
+      <label class="dropdown-label">{{ formGroupPosition.controls.position.value }}</label>
+      <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+    <mat-menu #menu1="matMenu" class="mat-menu">
+      <button type="button" mat-menu-item *ngFor="let position of userPositions" (click)="selectPosition(position)">
+        {{ position }}
+      </button>
+    </mat-menu>
+    <div mat-dialog-actions>
+      <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
+      <button mat-button [disabled]="formGroupPosition.invalid" (click)="save()">Save</button>
+    </div>
+  </form>
+</div>
+
+<div *ngIf="data.editMode == 'username'" class="text-center">
+  <h1 mat-dialog-title>Bearbeite deinen Benutzername</h1>
+  <form [formGroup]="formGroupUsername">
+    <input class="red-input margin-small" id="usernameInput" formControlName="username" />
+    <div mat-dialog-actions>
+      <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
+      <button mat-button [disabled]="formGroupUsername.invalid" (click)="save()">Save</button>
+    </div>
+  </form>
+</div>
+
+<div *ngIf="data.editMode == 'profilePicture'" class="text-center">
+  <h1 mat-dialog-title>Lade ein neues Profilbild hoch oder entferne es</h1>
+  <form [formGroup]="formGroupUsername">
+    <label class="margin-small upload-label" for="file-pp">Upload</label>
+    <input type="file" (change)="handleFileInputChange($event)" id="file-pp" accept=".png, .jpg" />
+    <div mat-dialog-actions>
+      <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
+      <button mat-button (click)="save()">Profilbild löschen</button>
+    </div>
+  </form>
+</div>
+
+<div *ngIf="data.editMode == 'phone'" class="text-center">
+  <h1 mat-dialog-title>Bearbeite deine Telefonnummer</h1>
+  <form [formGroup]="formGroupPhone">
+    <input class="red-input margin-small" id="userPhoneInput" formControlName="phone" />
+    <div mat-dialog-actions>
+      <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
+      <button mat-button [disabled]="formGroupPhone.invalid" (click)="save()">Save</button>
+    </div>
+  </form>
+</div>
+
+<div *ngIf="data.editMode == 'address'" class="text-center">
+  <h1 mat-dialog-title>Bearbeite deine Telefonnummer</h1>
+  <form [formGroup]="formGroupAddress">
+    <div class="container">
+      <div class="row row-cols-1 row-cols-md-2">
+        <div class="col">
+          <input class="red-input margin-small" formControlName="street" />
+        </div>
+        <div class="col">
+          <input class="red-input margin-small" formControlName="houseNumber" />
+        </div>
+        <div class="col">
+          <input class="red-input margin-small" formControlName="postalCode" />
+        </div>
+        <div class="col">
+          <input class="red-input margin-small" formControlName="city" />
+        </div>
+      </div>
+    </div>
+    <div mat-dialog-actions>
+      <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
+      <button mat-button [disabled]="formGroupAddress.invalid" (click)="save()">Save</button>
+    </div>
+  </form>
+</div>
+
+<div *ngIf="data.editMode == 'certifiedCourses'" class="text-center">
+  <h1 mat-dialog-title>Füge neue Fähigkeiten hinzu</h1>
+  <form [formGroup]="formGroupCertifiedCourses">
+    <div class="row row-cols-1 text-center">
+      <div class="col">
+        <input class="red-input margin-small" formControlName="name" placeholder="Name des Lehrgangs" />
+      </div>
+      <div class="col">
+        <input class="red-input margin-small" formControlName="acquiredAt" placeholder="Erworben bei" />
+      </div>
+      <div class="col">
+        <label class="margin-small upload-label" for="file-course">Upload (Zertifikat)</label>
+        <input type="file" (change)="handleFileInputChange($event)" id="file-course" accept=".pdf" />
+      </div>
+      <!-- <div class="col" *ngFor="let course of userCertifiedCourses">
+        <mat-checkbox
+          [checked]="updatedCertifiedCourses.includes(course)"
+          color="accent"
+          (change)="checkboxChange($event.checked, course)"
+          >{{ course }}</mat-checkbox
+        >
+      </div> -->
+    </div>
+  </form>
+  <div mat-dialog-actions>
+    <button mat-button mat-dialog-close cdkFocusInitial>Abbrechen</button>
+    <button mat-button id="saveCourses" [disabled]="formGroupCertifiedCourses.invalid" (click)="save()">
+      Hinzufügen
+    </button>
+    <!-- [disabled]="" TODO for save button -> currently no solution -->
+  </div>
+</div>

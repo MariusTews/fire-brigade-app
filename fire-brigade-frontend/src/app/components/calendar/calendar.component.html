@@ -1,0 +1,45 @@
+<div id="calendar">
+  <div class="header">
+    <h2>Deine Termine diese Woche</h2>
+  </div>
+
+  <div class="table-wrapper-calendar">
+    <table mat-table [dataSource]="calendarListEntries">
+      <!-- Date Column -->
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">
+          Datum
+        </th>
+        <td mat-cell *matCellDef="let element" class="date-list-cell">
+          <span *ngIf="element.appointmentId">{{ getDateString(element.date) }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Description Column -->
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">
+          Termin
+        </th>
+        <td mat-cell *matCellDef="let element" class="description-list-cell">
+          <span *ngIf="element.appointmentId && !isOldDate(element)">{{ element.description }}</span>
+          <span *ngIf="element.appointmentId && isOldDate(element)" style="text-decoration: line-through">{{
+            element.description
+          }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Pad Column -->
+      <ng-container matColumnDef="pad">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          class="header-list-cell"
+          style="background-color: var(--primary-color)"></th>
+        <td mat-cell *matCellDef="let element" class="pad-list-cell"></td>
+      </ng-container>
+
+      <tr mat-header-row class="list-header-calendar" *matHeaderRowDef="displayedCalendarColumns; sticky: true"></tr>
+      <tr mat-row class="list-item-calendar" *matRowDef="let row; columns: displayedCalendarColumns"></tr>
+    </table>
+  </div>
+</div>

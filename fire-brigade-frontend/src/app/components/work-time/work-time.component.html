@@ -1,0 +1,64 @@
+<div class="work-time-container">
+  <div #timeline id="timeline"></div>
+  <div class="new-work-time">
+    <h1 *ngIf="!holidayMode">Neue Arbeitszeit:</h1>
+    <h1 *ngIf="holidayMode">Neue Urlaubszeit:</h1>
+    <div style="display: flex; flex-direction: column; gap: 0.8rem">
+      <mat-slide-toggle
+        class="example-margin"
+        [color]="color"
+        (change)="onChangeHolidayMode($event.checked)"
+        style="display: flex">
+        Urlaubsmodus
+      </mat-slide-toggle>
+      <div style="display: flex; align-items: center">
+        <input
+          type="color"
+          id="color-picker"
+          matInput
+          value="{{ currentBarColor }}"
+          (change)="onChangeBarColor($event)" />
+        <label for="color-picker">Balkenfarbe</label>
+      </div>
+    </div>
+
+    <div class="new-work-form">
+      <div class="work-start-container">
+        <label for="work-start">{{ !holidayMode ? "Arbeitsbeginn" : "Urlaubsbeginn" }}</label>
+        <input
+          *ngIf="!holidayMode"
+          type="datetime-local"
+          class="red-dropdown date-input"
+          id="work-start"
+          (change)="onChangeStartWorktime($event)" />
+        <input
+          *ngIf="holidayMode"
+          type="date"
+          class="red-dropdown date-input"
+          id="work-start"
+          (change)="onChangeStartWorktime($event)" />
+      </div>
+      <div class="work-end-container">
+        <label for="work-end">{{ !holidayMode ? "Arbeitsende" : "Urlaubsende" }}</label>
+        <input
+          *ngIf="!holidayMode"
+          type="datetime-local"
+          class="red-dropdown date-input"
+          id="work-end"
+          (change)="onChangeEndWorktime($event)" />
+        <input
+          *ngIf="holidayMode"
+          type="date"
+          class="red-dropdown date-input"
+          id="work-end"
+          (change)="onChangeEndWorktime($event)" />
+      </div>
+      <button
+        (click)="createWorkTime()"
+        class="grey-button submit-button"
+        [disabled]="currentStartWorktime == null || currentEndWorktime == null">
+        Eintragen
+      </button>
+    </div>
+  </div>
+</div>

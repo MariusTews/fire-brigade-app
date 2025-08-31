@@ -1,0 +1,198 @@
+#home-container {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+}
+
+.content-image {
+  background-color: var(--tertiary-color);
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.content-image > div:first-of-type {
+  display: flex;
+  align-items: center;
+  padding-top: 2rem;
+  padding-left: 2rem;
+}
+
+.content-image > div:first-of-type h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 85%;
+  margin-left: 1.2rem;
+}
+
+.content-image > div:last-of-type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#app-logo {
+  height: 60px;
+  width: 60px;
+}
+
+#fire-brigade-station-logo {
+  height: 500px;
+  width: 500px;
+}
+
+.content-form {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content-form-container {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.2rem;
+}
+
+.content-form-container > h1 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+
+.content-form-container > p {
+  margin-bottom: 2rem;
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.content-form-container > form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.content-form-container > form > input:first-of-type {
+  margin-bottom: 1rem;
+}
+
+.content-form-container > form > input:last-of-type {
+  margin-bottom: 1.5rem;
+}
+
+#create-new-account {
+  text-decoration: underline;
+  color: blue;
+}
+
+#create-new-account:hover {
+  cursor: pointer;
+}
+
+.submit-button {
+  height: 3rem;
+  width: 8rem;
+  border: 0;
+  margin-bottom: 2rem;
+  cursor: pointer;
+}
+
+@media only screen and (max-width: 1268px) {
+  #home-container {
+    flex-direction: column;
+  }
+
+  #fire-brigade-station-logo {
+    height: 300px;
+    width: 300px;
+  }
+
+  .content-form {
+    height: 100%;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}
+
+@media only screen and (max-height: 750px) and (max-width: 750px) {
+  .content-image > div:last-of-type {
+    top: 60%;
+  }
+}
+
+@media only screen and (max-height: 650px) {
+  .content-image {
+    height: initial;
+  }
+
+  .content-image > div:last-of-type {
+    display: none;
+  }
+
+  .content-image > div:first-of-type {
+    padding-bottom: 2rem;
+  }
+}
+
+@media only screen and (max-width: 750px) {
+  #fire-brigade-station-logo {
+    height: 150px;
+    width: 150px;
+  }
+
+  #app-logo {
+    height: 40px;
+    width: 40px;
+  }
+
+  .content-form-container > p {
+    font-size: 1rem;
+  }
+
+  .content-form-container {
+    font-size: 1rem;
+  }
+
+  .content-form-container > h1 {
+    font-size: 2rem;
+  }
+
+  .content-image > div:first-of-type h1 {
+    font-size: 1.2rem;
+    margin-left: 0.8rem;
+  }
+}
+
+@media (max-height: 445px) {
+  .content-form {
+    align-items: unset;
+  }
+
+  .header-banner {
+    margin-top: 1.5rem;
+  }
+
+  #create-new-account {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-height: 780px) and (max-width: 1268px) {
+  .content-form {
+    align-items: unset;
+  }
+
+  .header-banner {
+    margin-top: 1.5rem;
+  }
+
+  #create-new-account {
+    margin-bottom: 1.5rem;
+  }
+}

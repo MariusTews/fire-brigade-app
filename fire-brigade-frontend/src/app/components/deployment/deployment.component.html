@@ -1,0 +1,86 @@
+<div id="deployment-container">
+  <div id="heading">
+    <h1 style="color: black">
+      <u>{{ displayedDeployment.title }}</u>
+    </h1>
+  </div>
+  <div id="deployment-data">
+    <div class="container-fluid deployment-data-container">
+      <div class="row">
+        <div class="col">
+          <p><u>Datum und Uhrzeit:</u></p>
+        </div>
+        <div class="col">
+          <p>{{ displayedDeployment.date }}</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <p><u>Beteiligte Einsatzkräfte:</u></p>
+        </div>
+        <div class="col">
+          <p>
+            {{ displayedDeployment.involvedUsers }}
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <p><u>Adresse:</u></p>
+        </div>
+        <div class="col">
+          <p>{{ displayedDeployment.address }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="map">
+    <google-map height="100%" width="100%" [center]="center" [zoom]="mapZoom"
+      ><ng-container *ngFor="let marker of markers"
+        ><map-marker
+          #marker1="mapMarker"
+          [position]="marker.position"
+          [label]="marker.label"
+          [title]="marker.title"
+          [options]="marker.options"
+          (mapClick)="openInfoWindow(marker1, infoWindow)">
+        </map-marker
+        ><map-info-window #infoWindow="mapInfoWindow">
+          <h3>{{ marker.title }}</h3>
+          <p>{{ displayedDeployment.address }}</p>
+          <p>{{ displayedDeployment.date }}</p></map-info-window
+        ></ng-container
+      ></google-map
+    >
+  </div>
+  <div id="deployment-description">
+    <div class="container-fluid deployment-description-container">
+      <div class="col">
+        <p><u>Beschreibung des Einsatzes:</u></p>
+      </div>
+      <div class="col-9">
+        <p>
+          {{ displayedDeployment.description }}
+        </p>
+      </div>
+    </div>
+  </div>
+  <div id="gallery">
+    <div class="gallery-row" id="gallery-row">
+      <span class="arrow" (click)="movePictures(false)">
+        <mat-icon class="left-arrow-image" *ngIf="pictureIndex !== 0">arrow_forward_ios</mat-icon>
+        <mat-icon class="left-arrow-image invisible-arrow" *ngIf="pictureIndex === 0">arrow_forward_ios</mat-icon>
+      </span>
+      <img *ngFor="let image of displayedPictures" [src]="image" />
+      <span class="arrow" (click)="movePictures(true)">
+        <mat-icon *ngIf="pictureIndex + rowLength < pictures.length">arrow_forward_ios</mat-icon>
+        <mat-icon class="invisible-arrow" *ngIf="pictureIndex + rowLength >= pictures.length"
+          >arrow_forward_ios</mat-icon
+        >
+      </span>
+    </div>
+    <div class="dot-row" id="dots">
+      <span *ngFor="let index of getIndexArray(pictures)" class="dot mx-1 background-grey" id="dot-{{ index }}"></span>
+    </div>
+  </div>
+</div>

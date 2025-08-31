@@ -1,0 +1,105 @@
+<div class="content-container">
+  <div id="dropdown">
+    <div id="dropdowns">
+      <button type="button" mat-button [matMenuTriggerFor]="menu1" class="red-dropdown">
+        <label class="dropdown-label">{{ selectedState }}</label>
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+      <mat-menu #menu1="matMenu" class="mat-menu">
+        <button type="button" mat-menu-item *ngFor="let state of states" (click)="selectState(state)">
+          {{ state }}
+        </button>
+      </mat-menu>
+      <button type="button" mat-button [disabled]="disableDistricts" [matMenuTriggerFor]="menu2" class="red-dropdown">
+        <label class="dropdown-label">{{ selectedDistrict }}</label>
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+      <mat-menu #menu2="matMenu" class="mat-menu">
+        <button
+          type="button"
+          mat-menu-item
+          *ngFor="let district of getDistricts(selectedState)"
+          (click)="selectDistrict(district)">
+          {{ district }}
+        </button>
+      </mat-menu>
+    </div>
+    <mat-icon id="undo-icon" *ngIf="showResetIcon" (click)="resetList()">undo</mat-icon>
+  </div>
+  <div id="map" class="border">
+    <google-map height="100%" width="100%" [center]="center" [zoom]="mapZoom"
+      ><ng-container *ngFor="let marker of markers"
+        ><map-marker
+          #marker1="mapMarker"
+          [position]="marker.position"
+          [label]="marker.label"
+          [title]="marker.title"
+          [options]="marker.options"
+          (mapClick)="selectListItem(getItemById(marker.id)); openInfoWindow(marker1, infoWindow)">
+        </map-marker
+        ><map-info-window #infoWindow="mapInfoWindow">
+          <span>{{ marker.title }}</span></map-info-window
+        ></ng-container
+      ></google-map
+    >
+  </div>
+  <div id="list">
+    <div id="table-wrapper">
+      <table mat-table [dataSource]="listEntries" class="border">
+        <!-- Fire Brigade Column -->
+        <ng-container matColumnDef="fireBrigade">
+          <th mat-header-cell *matHeaderCellDef style="background-color: var(--primary-color)" class="list-cell">
+            {{ getListHeader() }}
+          </th>
+          <td mat-cell *matCellDef="let element" (click)="selectListItem(element)" class="list-cell">
+            <span *ngIf="element.id"
+              >{{ element.name }}, {{ element.address }} {{ element.created ? "" : "(Anfrage)" }}</span
+            >
+          </td>
+        </ng-container>
+
+        <tr mat-header-row id="list-header" *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row class="list-item" *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+    <div id="selection">
+      <div class="row d-flex">
+        <div class="col-8 justify-content-start selection-header">
+          <label id="name-label">{{ selectedListItem.name }}</label>
+        </div>
+        <div class="col-4 justify-content-end selection-header">
+          <button
+            class="red-button"
+            id="join-button"
+            *ngIf="showJoinButton"
+            (click)="confirmOrJoin()"
+            [disabled]="disableJoinButton">
+            <mat-icon *ngIf="showButtonIcon" id="button-icon">add_circle</mat-icon>{{ buttonText }}
+          </button>
+        </div>
+      </div>
+      <div class="row d-flex selection-content">
+        <div class="col d-flex m-1">
+          <label id="address-label">{{ transformAddress(selectedListItem.address) }}</label>
+        </div>
+        <div class="col d-flex m-1">
+          <label style="text-align: start"
+            >{{ getTypeText() }}<br />{{ getDeploymentsText() }}<br />{{ getMembersText() }}</label
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="bottom">
+    <button
+      class="red-button"
+      id="create-button"
+      type="submit"
+      (click)="routeTo('/createFireBrigade')"
+      [disabled]="disableCreateButton()"
+      matTooltip="Jeder Benutzer, der Wehrleiter/in ist, kann genau eine Feuerwehr erstellen."
+      [matTooltipDisabled]="!disableCreateButton()">
+      <mat-icon>add_circle</mat-icon> Neue Feuerwehr erstellen
+    </button>
+  </div>
+</div>

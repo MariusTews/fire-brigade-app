@@ -1,0 +1,265 @@
+.content-container {
+  display: grid;
+  height: 100%;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr;
+  grid-template-areas:
+    "deployment deployment newDeployment deploymentsList"
+    "deployment deployment member deploymentsList"
+    "notes calendar calendar deploymentsList"
+    "map map map map";
+  grid-gap: 0.2rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  text-align: center;
+  border-top: 1px solid grey;
+  grid-auto-flow: row;
+  grid-auto-rows: 25%;
+  overflow-x: scroll;
+}
+
+#deployment {
+  grid-area: deployment;
+  /* background-color: #a7ffeb; */
+  background-color: #fff;
+  border-radius: var(--main-radius);
+  padding-top: var(--main-padding);
+  text-align: center;
+  min-height: 325px;
+  /* display: flex;
+  align-items: center;
+  justify-content: center; */
+  /* min-height: 400px; */
+  /* padding-top: 5rem; */
+}
+
+#statistics-containter {
+  width: 100%;
+  height: 90%;
+}
+
+#newDeployment {
+  grid-area: newDeployment;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+#newDeployment > div:first-of-type {
+  width: 90%;
+  height: 90%;
+  border: 2px solid grey;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+#newDeployment > div:first-of-type > button {
+  width: 100px;
+  height: 50px;
+  margin-top: 2rem;
+}
+
+#deployments-list {
+  grid-area: deploymentsList;
+  overflow: auto;
+  height: 100%;
+  min-height: 300px;
+}
+
+#add-deployment-button {
+  margin-top: 2rem;
+}
+
+table {
+  width: 100%;
+}
+
+.table-header {
+  background-color: #004d40;
+  color: red;
+}
+
+.table-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+#member {
+  grid-area: member;
+  min-height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#member > div:first-of-type {
+  width: 90%;
+  height: 90%;
+  border: 2px solid grey;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.member-amount-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.member-amount-container > div:first-of-type {
+  margin-bottom: 1rem;
+  background-color: rgb(139, 172, 170, 0.4);
+  border-radius: var(--border-radius);
+  padding: 0.5rem 1rem;
+}
+
+.member-amount-container > div:first-of-type > p {
+  margin: 0;
+  font-size: 1.5rem;
+  margin-left: 1rem;
+}
+
+#mat-icon-group {
+  width: 30px;
+  height: 30px;
+  font-size: 2rem;
+}
+
+#map {
+  grid-area: map;
+  /* background-color: #64ffda; */
+  min-height: 400px;
+}
+
+/* #chat {
+  grid-area: chat;
+  background-color: #64ffda;
+  min-height: 300px;
+} */
+
+#notes {
+  grid-area: notes;
+  /* background-color: #64ff6c; */
+  height: 100%;
+  min-height: 400px;
+}
+
+#calendar {
+  grid-area: calendar;
+  /* background-color: #6488ff; */
+  min-height: 400px;
+}
+
+.custom-red-button {
+  width: fit-content;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (max-width: 1600px) {
+  #member h1 {
+    font-size: 1.2rem;
+  }
+
+  #newDeployment h1 {
+    font-size: 1.2rem;
+  }
+
+  #mat-icon-group {
+    width: 30px;
+    height: 30px;
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 1205px) {
+  #member h1 {
+    font-size: 1rem;
+  }
+
+  #newDeployment h1 {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .content-container {
+    grid-template-columns: 100%;
+    grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    grid-template-areas:
+      "deployment"
+      "newDeployment"
+      "member"
+      "deploymentsList"
+      "calendar"
+      "notes"
+      "map";
+  }
+
+  #deployments-list {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #newDeployment h1 {
+    font-size: 1.5rem;
+  }
+
+  #member h1 {
+    font-size: 1.5rem;
+  }
+
+  #map {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #notes {
+    width: 90% !important;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 1rem;
+  }
+
+  #calendar {
+    width: 90% !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 1205px) and (max-height: 775px) {
+  #member h1 {
+    margin: 0 0 0.3rem;
+  }
+
+  .amount-of-users-container {
+    margin-bottom: 0.3rem;
+  }
+}
+
+@media (max-width: 400px) {
+  #member h1 {
+    font-size: 1.2rem;
+  }
+
+  #newDeployment h1 {
+    font-size: 1.2rem;
+  }
+
+  #mat-icon-group {
+    width: 30px;
+    height: 30px;
+    font-size: 2rem;
+  }
+}

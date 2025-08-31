@@ -1,0 +1,52 @@
+<div id="black-board">
+  <div class="header">
+    <h2>Meine Tasks</h2>
+  </div>
+  <div class="table-wrapper-task">
+    <table mat-table [dataSource]="blackBoardListEntries">
+      <!-- Assignment Column -->
+      <ng-container matColumnDef="assignment">
+        <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">
+          Zuweisung
+        </th>
+        <td mat-cell *matCellDef="let element" class="pad-list-cell">
+          <div *ngIf="element.entryId">
+            <span *ngIf="isAssigned(element)">{{ getName(element.assignedTo.name) }}</span>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Title Column -->
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef class="header-list-cell" style="background-color: var(--primary-color)">
+          Zu erledigen
+        </th>
+        <td mat-cell *matCellDef="let element" class="title-list-cell">
+          <span *ngIf="element.entryId"
+            ><span *ngIf="element.finished" style="text-decoration: line-through">{{ element.title }}</span
+            ><span *ngIf="!element.finished">{{ element.title }}</span></span
+          >
+        </td>
+      </ng-container>
+
+      <!-- Finish Column -->
+      <ng-container matColumnDef="finish">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          class="header-list-cell"
+          style="background-color: var(--primary-color)"></th>
+        <td mat-cell *matCellDef="let element" class="pad-list-cell">
+          <mat-icon
+            *ngIf="element.entryId && !element.finished && isAssignedToUser(element)"
+            (click)="postFinishEntry(element.entryId)"
+            >done</mat-icon
+          >
+        </td>
+      </ng-container>
+
+      <tr mat-header-row class="list-header-task" *matHeaderRowDef="displayedBlackBoardColumns; sticky: true"></tr>
+      <tr mat-row class="list-item-task" *matRowDef="let row; columns: displayedBlackBoardColumns"></tr>
+    </table>
+  </div>
+</div>

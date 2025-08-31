@@ -1,0 +1,2689 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  GalleryComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/gallery/gallery.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>This component provides a gallery function. There are two gallery rows in which the fire brigade station pictures
+and the vehicle pictures of the fire brigade can be seen. There are buttons to upload new pictures and to delete
+existing ones.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-gallery</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./gallery.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./gallery.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#displayedStationPictures" >displayedStationPictures</a>
+                            </li>
+                            <li>
+                                <a href="#displayedVehiclePictures" >displayedVehiclePictures</a>
+                            </li>
+                            <li>
+                                <a href="#removeStationPictureHandler" >removeStationPictureHandler</a>
+                            </li>
+                            <li>
+                                <a href="#removeStationPictures" >removeStationPictures</a>
+                            </li>
+                            <li>
+                                <a href="#removeVehiclePictureHandler" >removeVehiclePictureHandler</a>
+                            </li>
+                            <li>
+                                <a href="#removeVehiclePictures" >removeVehiclePictures</a>
+                            </li>
+                            <li>
+                                <a href="#rowLength" >rowLength</a>
+                            </li>
+                            <li>
+                                <a href="#stationPictureIndex" >stationPictureIndex</a>
+                            </li>
+                            <li>
+                                <a href="#stationPictures" >stationPictures</a>
+                            </li>
+                            <li>
+                                <a href="#vehiclePictureIndex" >vehiclePictureIndex</a>
+                            </li>
+                            <li>
+                                <a href="#vehiclePictures" >vehiclePictures</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#cleanupRemoveStationPictures" >cleanupRemoveStationPictures</a>
+                            </li>
+                            <li>
+                                <a href="#cleanupRemoveVehiclePictures" >cleanupRemoveVehiclePictures</a>
+                            </li>
+                            <li>
+                                <a href="#colorLowerDots" >colorLowerDots</a>
+                            </li>
+                            <li>
+                                <a href="#colorUpperDots" >colorUpperDots</a>
+                            </li>
+                            <li>
+                                <a href="#decolorLowerDots" >decolorLowerDots</a>
+                            </li>
+                            <li>
+                                <a href="#decolorUpperDots" >decolorUpperDots</a>
+                            </li>
+                            <li>
+                                <a href="#getIndexArray" >getIndexArray</a>
+                            </li>
+                            <li>
+                                <a href="#getStationPictures" >getStationPictures</a>
+                            </li>
+                            <li>
+                                <a href="#getVehiclePictures" >getVehiclePictures</a>
+                            </li>
+                            <li>
+                                <a href="#handleLowerFileInputChange" >handleLowerFileInputChange</a>
+                            </li>
+                            <li>
+                                <a href="#handleUpperFileInputChange" >handleUpperFileInputChange</a>
+                            </li>
+                            <li>
+                                <a href="#initRemoveStationPictures" >initRemoveStationPictures</a>
+                            </li>
+                            <li>
+                                <a href="#initRemoveVehiclePictures" >initRemoveVehiclePictures</a>
+                            </li>
+                            <li>
+                                <a href="#moveStationPictures" >moveStationPictures</a>
+                            </li>
+                            <li>
+                                <a href="#moveVehiclePictures" >moveVehiclePictures</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#removeStationPicture" >removeStationPicture</a>
+                            </li>
+                            <li>
+                                <a href="#removeVehiclePicture" >removeVehiclePicture</a>
+                            </li>
+                            <li>
+                                <a href="#setRowLength" >setRowLength</a>
+                            </li>
+                            <li>
+                                <a href="#setStationPictures" >setStationPictures</a>
+                            </li>
+                            <li>
+                                <a href="#setVehiclePictures" >setVehiclePictures</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(appComponent: <a href="../components/AppComponent.html" target="_self">AppComponent</a>, http: HttpClient)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/gallery/gallery.component.ts:44</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>appComponent</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/AppComponent.html" target="_self" >AppComponent</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Instance of the AppComponent to get access to global functions.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>http</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Http client used to send requests to the backend.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cleanupRemoveStationPictures"></a>
+                    <span class="name">
+                        <span ><b>cleanupRemoveStationPictures</b></span>
+                        <a href="#cleanupRemoveStationPictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cleanupRemoveStationPictures()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="386"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:386</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Makes all changes to the view undone again to clean up the removal of a picture.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cleanupRemoveVehiclePictures"></a>
+                    <span class="name">
+                        <span ><b>cleanupRemoveVehiclePictures</b></span>
+                        <a href="#cleanupRemoveVehiclePictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cleanupRemoveVehiclePictures()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="450"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:450</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Makes all changes to the view undone again to clean up the removal of a picture.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="colorLowerDots"></a>
+                    <span class="name">
+                        <span ><b>colorLowerDots</b></span>
+                        <a href="#colorLowerDots"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>colorLowerDots()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="301"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:301</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Colors the dots below the vehicle pictures according to the current starting index and row length.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="colorUpperDots"></a>
+                    <span class="name">
+                        <span ><b>colorUpperDots</b></span>
+                        <a href="#colorUpperDots"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>colorUpperDots()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="240"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:240</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Colors the dots below the station pictures according to the current starting index and row length.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="decolorLowerDots"></a>
+                    <span class="name">
+                        <span ><b>decolorLowerDots</b></span>
+                        <a href="#decolorLowerDots"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>decolorLowerDots()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="316"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:316</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Decolors all dots below the vehicle pictures to reset them before coloring.
+This way the previously colored dots do not need to be uncolored specifically.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="decolorUpperDots"></a>
+                    <span class="name">
+                        <span ><b>decolorUpperDots</b></span>
+                        <a href="#decolorUpperDots"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>decolorUpperDots()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="255"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:255</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Decolors all dots below the station pictures to reset them before coloring.
+This way the previously colored dots do not need to be uncolored specifically.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getIndexArray"></a>
+                    <span class="name">
+                        <span ><b>getIndexArray</b></span>
+                        <a href="#getIndexArray"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getIndexArray(array: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="331"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:331</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Takes an array of any elements and returns an array of indices to identify each object.
+Used to be able to directly change the color of the dots below the gallery rows.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">getIndexArray([&#39;elem1&#39;, &#39;elem2&#39;, &#39;elem3&#39;]);</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>array</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Any array of elements, of which an array with one index for each element should be returned.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>number[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>An array of indices (from 0 to the length of the input array minus one).</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getStationPictures"></a>
+                    <span class="name">
+                        <span ><b>getStationPictures</b></span>
+                        <a href="#getStationPictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getStationPictures()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="94"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:94</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the station pictures from the backend and pushes them into an array.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getVehiclePictures"></a>
+                    <span class="name">
+                        <span ><b>getVehiclePictures</b></span>
+                        <a href="#getVehiclePictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getVehiclePictures()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="128"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:128</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gets the vehicle pictures from the backend and pushes them into an array.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleLowerFileInputChange"></a>
+                    <span class="name">
+                        <span ><b>handleLowerFileInputChange</b></span>
+                        <a href="#handleLowerFileInputChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>handleLowerFileInputChange(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="184"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:184</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Handles the file input for the vehicle pictures. The chosen picture will be uploaded
+to the backend if it is in the correct format.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>File input event. Contains the chosen file.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleUpperFileInputChange"></a>
+                    <span class="name">
+                        <span ><b>handleUpperFileInputChange</b></span>
+                        <a href="#handleUpperFileInputChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>handleUpperFileInputChange(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="164"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:164</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Handles the file input for the station pictures. The chosen picture will be uploaded
+to the backend if it is in the correct format.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>File input event. Contains the chosen file.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initRemoveStationPictures"></a>
+                    <span class="name">
+                        <span ><b>initRemoveStationPictures</b></span>
+                        <a href="#initRemoveStationPictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>initRemoveStationPictures()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="345"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:345</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initializes the removal of station pictures. The lower half of the screen will be disabled
+and made less opaque, and the upper images will be made clickable to delete them.
+If the removal is already initialized, it will be made undone again (so that the user
+can cancel the removal by clicking the corresponding button again).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initRemoveVehiclePictures"></a>
+                    <span class="name">
+                        <span ><b>initRemoveVehiclePictures</b></span>
+                        <a href="#initRemoveVehiclePictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>initRemoveVehiclePictures()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="409"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:409</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initializes the removal of vehicle pictures. The upper half of the screen will be disabled
+and made less opaque, and the lower images will be made clickable to delete them.
+If the removal is already initialized, it will be made undone again (so that the user
+can cancel the removal by clicking the corresponding button again).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="moveStationPictures"></a>
+                    <span class="name">
+                        <span ><b>moveStationPictures</b></span>
+                        <a href="#moveStationPictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>moveStationPictures(direction: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="203"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:203</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Moves the station pictures in the given direction.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>direction</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>If False, then direction is left. If True, then it is right.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="moveVehiclePictures"></a>
+                    <span class="name">
+                        <span ><b>moveVehiclePictures</b></span>
+                        <a href="#moveVehiclePictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>moveVehiclePictures(direction: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="266"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:266</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Moves the vehicle pictures in the given direction.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>direction</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>If False, then direction is left. If True, then it is right.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="57"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Starting point of the component. Ensures that the user is logged in and member of a
+fire brigade. Initializes the screen orientation listener and the gallery rows.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>If the user is not member of a fire brigade or not even logged in, the method will directly return.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeStationPicture"></a>
+                    <span class="name">
+                        <span ><b>removeStationPicture</b></span>
+                        <a href="#removeStationPicture"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeStationPicture(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="372"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:372</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a delete request to the backend to delete the picture identified by the given id.
+After a successful removal, the <a href="../components/GalleryComponent.html#cleanupRemoveStationPictures">cleanupRemoveStationPictures</a>
+method will be called.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the picture to be deleted.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeVehiclePicture"></a>
+                    <span class="name">
+                        <span ><b>removeVehiclePicture</b></span>
+                        <a href="#removeVehiclePicture"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeVehiclePicture(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="436"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:436</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sends a delete request to the backend to delete the picture identified by the given id.
+After a successful removal, the <a href="../components/GalleryComponent.html#cleanupRemoveVehiclePictures">cleanupRemoveVehiclePictures</a>
+method will be called.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Id of the picture to be deleted.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setRowLength"></a>
+                    <span class="name">
+                        <span ><b>setRowLength</b></span>
+                        <a href="#setRowLength"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setRowLength()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="81"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:81</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sets the row length (amount of pictures) of each gallery row according to the screen width.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setStationPictures"></a>
+                    <span class="name">
+                        <span ><b>setStationPictures</b></span>
+                        <a href="#setStationPictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setStationPictures()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="221"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:221</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sets the displayed station pictures according to the current starting index and row length.
+Colors the dots below the pictures according to the selection.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setVehiclePictures"></a>
+                    <span class="name">
+                        <span ><b>setVehiclePictures</b></span>
+                        <a href="#setVehiclePictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setVehiclePictures()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="284"
+                                    class="link-to-prism">src/app/components/gallery/gallery.component.ts:284</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sets the displayed vehicle pictures according to the current starting index and row length.
+Colors the dots below the pictures according to the selection.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedStationPictures"></a>
+                    <span class="name">
+                        <span ><b>displayedStationPictures</b></span>
+                        <a href="#displayedStationPictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>FireBrigadePicture[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/components/gallery/gallery.component.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedVehiclePictures"></a>
+                    <span class="name">
+                        <span ><b>displayedVehiclePictures</b></span>
+                        <a href="#displayedVehiclePictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>VehiclePicture[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/gallery/gallery.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeStationPictureHandler"></a>
+                    <span class="name">
+                        <span ><b>removeStationPictureHandler</b></span>
+                        <a href="#removeStationPictureHandler"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>() &#x3D;&gt; {...}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/gallery/gallery.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeStationPictures"></a>
+                    <span class="name">
+                        <span ><b>removeStationPictures</b></span>
+                        <a href="#removeStationPictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/gallery/gallery.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeVehiclePictureHandler"></a>
+                    <span class="name">
+                        <span ><b>removeVehiclePictureHandler</b></span>
+                        <a href="#removeVehiclePictureHandler"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>() &#x3D;&gt; {...}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/gallery/gallery.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeVehiclePictures"></a>
+                    <span class="name">
+                        <span ><b>removeVehiclePictures</b></span>
+                        <a href="#removeVehiclePictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/gallery/gallery.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rowLength"></a>
+                    <span class="name">
+                        <span ><b>rowLength</b></span>
+                        <a href="#rowLength"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>3</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/gallery/gallery.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="stationPictureIndex"></a>
+                    <span class="name">
+                        <span ><b>stationPictureIndex</b></span>
+                        <a href="#stationPictureIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/gallery/gallery.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="stationPictures"></a>
+                    <span class="name">
+                        <span ><b>stationPictures</b></span>
+                        <a href="#stationPictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>FireBrigadePicture[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/gallery/gallery.component.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="vehiclePictureIndex"></a>
+                    <span class="name">
+                        <span ><b>vehiclePictureIndex</b></span>
+                        <a href="#vehiclePictureIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/components/gallery/gallery.component.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="vehiclePictures"></a>
+                    <span class="name">
+                        <span ><b>vehiclePictures</b></span>
+                        <a href="#vehiclePictures"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>VehiclePicture[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/gallery/gallery.component.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { AppComponent } from &#x27;src/app/app.component&#x27;;
+import { environment } from &#x27;src/environments/environment&#x27;;
+import { Buffer } from &#x27;buffer&#x27;;
+import FireBrigadePicture from &#x27;src/model/fireBrigadePicture.entity&#x27;;
+import VehiclePicture from &#x27;src/model/vehiclePicture.entity&#x27;;
+
+/**
+ * @author Marius Tews
+ * This component provides a gallery function. There are two gallery rows in which the fire brigade station pictures
+ * and the vehicle pictures of the fire brigade can be seen. There are buttons to upload new pictures and to delete
+ * existing ones.
+ */
+
+@Component({
+  selector: &#x27;app-gallery&#x27;,
+  templateUrl: &#x27;./gallery.component.html&#x27;,
+  styleUrls: [&#x27;./gallery.component.css&#x27;],
+})
+/**
+ * @module components/gallery/GalleryComponent
+ */
+export class GalleryComponent implements OnInit {
+  stationPictures: FireBrigadePicture[] &#x3D; [];
+  displayedStationPictures: FireBrigadePicture[] &#x3D; [];
+  stationPictureIndex: number &#x3D; 0;
+  vehiclePictures: VehiclePicture[] &#x3D; [];
+  displayedVehiclePictures: VehiclePicture[] &#x3D; [];
+  vehiclePictureIndex: number &#x3D; 0;
+  rowLength: number &#x3D; 3;
+
+  removeStationPictures: boolean &#x3D; false;
+  removeVehiclePictures: boolean &#x3D; false;
+
+  removeStationPictureHandler &#x3D; (event: MouseEvent) &#x3D;&gt; {
+    const id: string &#x3D; (&lt;HTMLElement&gt;event.target).id.split(&#x27;#&#x27;)[1];
+    this.removeStationPicture(id);
+  };
+
+  removeVehiclePictureHandler &#x3D; (event: MouseEvent) &#x3D;&gt; {
+    const id: string &#x3D; (&lt;HTMLElement&gt;event.target).id.split(&#x27;#&#x27;)[1];
+    this.removeVehiclePicture(id);
+  };
+
+  /**
+   * @param appComponent Instance of the AppComponent to get access to global functions.
+   * @param http Http client used to send requests to the backend.
+   */
+  constructor(private appComponent: AppComponent, private http: HttpClient) {}
+
+  /**
+   * Starting point of the component. Ensures that the user is logged in and member of a
+   * fire brigade. Initializes the screen orientation listener and the gallery rows.
+   * @returns If the user is not member of a fire brigade or not even logged in, the method will directly return.
+   */
+  ngOnInit() {
+    if (!this.appComponent.authorize()) {
+      return;
+    }
+    if (!this.appComponent.checkFireBrigadeMembership()) {
+      return;
+    }
+
+    screen.orientation.addEventListener(&#x27;change&#x27;, (event) &#x3D;&gt; {
+      this.setRowLength();
+      this.decolorUpperDots();
+      this.decolorLowerDots();
+      this.setStationPictures();
+      this.setVehiclePictures();
+    });
+
+    this.setRowLength();
+    this.getStationPictures();
+    this.getVehiclePictures();
+  }
+
+  /**
+   * Sets the row length (amount of pictures) of each gallery row according to the screen width.
+   */
+  setRowLength() {
+    if (window.innerWidth &lt;&#x3D; 700) {
+      this.rowLength &#x3D; 1;
+    } else if (window.innerWidth &lt;&#x3D; 900) {
+      this.rowLength &#x3D; 2;
+    } else {
+      this.rowLength &#x3D; 3;
+    }
+  }
+
+  /**
+   * Gets the station pictures from the backend and pushes them into an array.
+   */
+  getStationPictures() {
+    this.http
+      .get&lt;any[]&gt;(environment.baseurl + &#x27;fire-brigade/&#x27; + this.appComponent.getFireBrigadeId() + &#x27;/picture&#x27;)
+      .subscribe({
+        next: (answer) &#x3D;&gt; {
+          this.stationPictures &#x3D; [];
+          for (let element of answer) {
+            const buffer &#x3D; Buffer.from(element.picture);
+            const blob &#x3D; new Blob([buffer], {
+              type: &#x27;image&#x27;,
+            });
+            const reader &#x3D; new FileReader();
+            reader.onload &#x3D; (event: any) &#x3D;&gt; {
+              this.stationPictures.push({
+                id: element.id,
+                picture: event.target.result,
+              });
+            };
+            reader.onloadend &#x3D; () &#x3D;&gt; {
+              this.setStationPictures();
+            };
+            reader.onerror &#x3D; (event: any) &#x3D;&gt; {
+              console.log(&#x27;File could not be read: &#x27; + event.target.error.code);
+            };
+            reader.readAsDataURL(blob);
+          }
+        },
+        error: (error) &#x3D;&gt; console.log(&#x27;Error on get pictures&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+      });
+  }
+
+  /**
+   * Gets the vehicle pictures from the backend and pushes them into an array.
+   */
+  getVehiclePictures() {
+    this.http
+      .get&lt;any[]&gt;(environment.baseurl + &#x27;vehicles/&#x27; + this.appComponent.getFireBrigadeId() + &#x27;/picture&#x27;)
+      .subscribe({
+        next: (answer) &#x3D;&gt; {
+          this.vehiclePictures &#x3D; [];
+          for (let element of answer) {
+            const buffer &#x3D; Buffer.from(element.picture);
+            const blob &#x3D; new Blob([buffer], {
+              type: &#x27;image&#x27;,
+            });
+            const reader &#x3D; new FileReader();
+            reader.onload &#x3D; (event: any) &#x3D;&gt; {
+              this.vehiclePictures.push({
+                id: element.id,
+                picture: event.target.result,
+              });
+            };
+            reader.onloadend &#x3D; () &#x3D;&gt; {
+              this.setVehiclePictures();
+            };
+            reader.onerror &#x3D; (event: any) &#x3D;&gt; {
+              console.log(&#x27;File could not be read: &#x27; + event.target.error.code);
+            };
+            reader.readAsDataURL(blob);
+          }
+        },
+        error: (error) &#x3D;&gt; console.log(&#x27;Error on get pictures&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+      });
+  }
+
+  /**
+   * Handles the file input for the station pictures. The chosen picture will be uploaded
+   * to the backend if it is in the correct format.
+   * @param event File input event. Contains the chosen file.
+   */
+  handleUpperFileInputChange(event: any) {
+    if (event.target.files[0].type &#x3D;&#x3D;&#x3D; &#x27;image/jpeg&#x27; || event.target.files[0].type &#x3D;&#x3D;&#x3D; &#x27;image/png&#x27;) {
+      let fd &#x3D; new FormData();
+      fd.append(&#x27;picture&#x27;, event.target.files[0], event.target.files[0].name);
+      this.http
+        .post(environment.baseurl + &#x27;fire-brigade/&#x27; + this.appComponent.getFireBrigadeId() + &#x27;/picture&#x27;, fd)
+        .subscribe({
+          complete: () &#x3D;&gt; {
+            this.getStationPictures();
+          },
+          error: (error) &#x3D;&gt; console.log(&#x27;Error on post picture&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+        });
+    }
+  }
+
+  /**
+   * Handles the file input for the vehicle pictures. The chosen picture will be uploaded
+   * to the backend if it is in the correct format.
+   * @param event File input event. Contains the chosen file.
+   */
+  handleLowerFileInputChange(event: any) {
+    if (event.target.files[0].type &#x3D;&#x3D;&#x3D; &#x27;image/jpeg&#x27; || event.target.files[0].type &#x3D;&#x3D;&#x3D; &#x27;image/png&#x27;) {
+      let fd &#x3D; new FormData();
+      fd.append(&#x27;picture&#x27;, event.target.files[0], event.target.files[0].name);
+      this.http
+        .post(environment.baseurl + &#x27;vehicles/&#x27; + this.appComponent.getFireBrigadeId() + &#x27;/picture&#x27;, fd)
+        .subscribe({
+          complete: () &#x3D;&gt; {
+            this.getVehiclePictures();
+          },
+          error: (error) &#x3D;&gt; console.log(&#x27;Error on post picture&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+        });
+    }
+  }
+
+  /**
+   * Moves the station pictures in the given direction.
+   * @param direction If False, then direction is left. If True, then it is right.
+   */
+  moveStationPictures(direction: boolean) {
+    this.decolorUpperDots();
+    if (direction) {
+      if (this.stationPictureIndex + this.rowLength &lt; this.stationPictures.length) {
+        this.stationPictureIndex +&#x3D; this.rowLength;
+      }
+    } else {
+      if (this.stationPictureIndex - this.rowLength &gt;&#x3D; 0) {
+        this.stationPictureIndex -&#x3D; this.rowLength;
+      }
+    }
+    this.setStationPictures();
+  }
+
+  /**
+   * Sets the displayed station pictures according to the current starting index and row length.
+   * Colors the dots below the pictures according to the selection.
+   */
+  setStationPictures() {
+    this.displayedStationPictures &#x3D; this.stationPictures.slice(
+      this.stationPictureIndex,
+      Math.min(this.stationPictures.length, this.stationPictureIndex + this.rowLength)
+    );
+    this.colorUpperDots();
+    // If the deleting mode for the station pictures is active, it needs to be reset to
+    // ensure that the images which are now displayed are clickable to be deleted.
+    if (this.removeStationPictures) {
+      this.removeStationPictures &#x3D; false;
+      setTimeout(() &#x3D;&gt; {
+        this.initRemoveStationPictures();
+      }, 200);
+    }
+  }
+
+  /**
+   * Colors the dots below the station pictures according to the current starting index and row length.
+   */
+  colorUpperDots() {
+    for (
+      let i &#x3D; this.stationPictureIndex;
+      i &lt; Math.min(this.stationPictures.length, this.stationPictureIndex + this.rowLength);
+      i++
+    ) {
+      document.getElementById(&#x27;upper-dot-&#x27; + i)?.classList.remove(&#x27;background-grey&#x27;);
+      document.getElementById(&#x27;upper-dot-&#x27; + i)?.classList.add(&#x27;background-red&#x27;);
+    }
+  }
+
+  /**
+   * Decolors all dots below the station pictures to reset them before coloring.
+   * This way the previously colored dots do not need to be uncolored specifically.
+   */
+  decolorUpperDots() {
+    for (let i &#x3D; 0; i &lt; this.stationPictures.length; i++) {
+      document.getElementById(&#x27;upper-dot-&#x27; + i)?.classList.remove(&#x27;background-red&#x27;);
+      document.getElementById(&#x27;upper-dot-&#x27; + i)?.classList.add(&#x27;background-grey&#x27;);
+    }
+  }
+
+  /**
+   * Moves the vehicle pictures in the given direction.
+   * @param direction If False, then direction is left. If True, then it is right.
+   */
+  moveVehiclePictures(direction: boolean) {
+    this.decolorLowerDots();
+    if (direction) {
+      if (this.vehiclePictureIndex + this.rowLength &lt; this.vehiclePictures.length) {
+        this.vehiclePictureIndex +&#x3D; this.rowLength;
+      }
+    } else {
+      if (this.vehiclePictureIndex - this.rowLength &gt;&#x3D; 0) {
+        this.vehiclePictureIndex -&#x3D; this.rowLength;
+      }
+    }
+    this.setVehiclePictures();
+  }
+
+  /**
+   * Sets the displayed vehicle pictures according to the current starting index and row length.
+   * Colors the dots below the pictures according to the selection.
+   */
+  setVehiclePictures() {
+    this.displayedVehiclePictures &#x3D; this.vehiclePictures.slice(
+      this.vehiclePictureIndex,
+      Math.min(this.vehiclePictures.length, this.vehiclePictureIndex + this.rowLength)
+    );
+    this.colorLowerDots();
+    if (this.removeVehiclePictures) {
+      this.removeVehiclePictures &#x3D; false;
+      setTimeout(() &#x3D;&gt; {
+        this.initRemoveVehiclePictures();
+      }, 200);
+    }
+  }
+
+  /**
+   * Colors the dots below the vehicle pictures according to the current starting index and row length.
+   */
+  colorLowerDots() {
+    for (
+      let i &#x3D; this.vehiclePictureIndex;
+      i &lt; Math.min(this.vehiclePictures.length, this.vehiclePictureIndex + this.rowLength);
+      i++
+    ) {
+      document.getElementById(&#x27;lower-dot-&#x27; + i)?.classList.remove(&#x27;background-grey&#x27;);
+      document.getElementById(&#x27;lower-dot-&#x27; + i)?.classList.add(&#x27;background-red&#x27;);
+    }
+  }
+
+  /**
+   * Decolors all dots below the vehicle pictures to reset them before coloring.
+   * This way the previously colored dots do not need to be uncolored specifically.
+   */
+  decolorLowerDots() {
+    for (let i &#x3D; 0; i &lt; this.vehiclePictures.length; i++) {
+      document.getElementById(&#x27;lower-dot-&#x27; + i)?.classList.remove(&#x27;background-red&#x27;);
+      document.getElementById(&#x27;lower-dot-&#x27; + i)?.classList.add(&#x27;background-grey&#x27;);
+    }
+  }
+
+  /**
+   * Takes an array of any elements and returns an array of indices to identify each object.
+   * Used to be able to directly change the color of the dots below the gallery rows.
+   * @param array Any array of elements, of which an array with one index for each element should be returned.
+   * @returns An array of indices (from 0 to the length of the input array minus one).
+   * @example
+   * getIndexArray([&#x27;elem1&#x27;, &#x27;elem2&#x27;, &#x27;elem3&#x27;]);
+   */
+  getIndexArray(array: any[]): number[] {
+    const indexArray: number[] &#x3D; [];
+    for (let index in array) {
+      indexArray.push(parseInt(index));
+    }
+    return indexArray;
+  }
+
+  /**
+   * Initializes the removal of station pictures. The lower half of the screen will be disabled
+   * and made less opaque, and the upper images will be made clickable to delete them.
+   * If the removal is already initialized, it will be made undone again (so that the user
+   * can cancel the removal by clicking the corresponding button again).
+   */
+  initRemoveStationPictures() {
+    if (this.removeStationPictures) {
+      this.cleanupRemoveStationPictures();
+    } else {
+      this.removeStationPictures &#x3D; true;
+      for (let picture of this.displayedStationPictures) {
+        let image &#x3D; document.getElementById(&#x27;image#&#x27; + picture.id);
+        image?.classList.add(&#x27;dark-red-border&#x27;);
+        image?.addEventListener(&#x27;click&#x27;, this.removeStationPictureHandler);
+      }
+      let lowerHeader &#x3D; document.getElementById(&#x27;lower-h1&#x27;);
+      lowerHeader?.classList.add(&#x27;low-opacity&#x27;, &#x27;disabled&#x27;);
+      let galleryRow &#x3D; document.getElementById(&#x27;lower-gallery-row&#x27;);
+      galleryRow?.classList.add(&#x27;low-opacity&#x27;, &#x27;disabled&#x27;);
+      let lowerDots &#x3D; document.getElementById(&#x27;lower-dots&#x27;);
+      lowerDots?.classList.add(&#x27;low-opacity&#x27;);
+      let upperDeleteIcon &#x3D; document.getElementById(&#x27;upper-delete-icon&#x27;);
+      upperDeleteIcon?.classList.add(&#x27;delete-icon-pressed&#x27;);
+    }
+  }
+
+  /**
+   * Sends a delete request to the backend to delete the picture identified by the given id.
+   * After a successful removal, the [cleanupRemoveStationPictures]{@link GalleryComponent#cleanupRemoveStationPictures}
+   * method will be called.
+   * @param id Id of the picture to be deleted.
+   */
+  removeStationPicture(id: string) {
+    this.http.delete(environment.baseurl + &#x27;fire-brigade/picture/&#x27; + id).subscribe({
+      complete: () &#x3D;&gt; {
+        this.cleanupRemoveStationPictures();
+        this.stationPictureIndex &#x3D; 0;
+        this.getStationPictures();
+      },
+      error: (error) &#x3D;&gt; console.log(&#x27;Error on delete picture&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * Makes all changes to the view undone again to clean up the removal of a picture.
+   */
+  cleanupRemoveStationPictures() {
+    for (let picture of this.displayedStationPictures) {
+      let image &#x3D; document.getElementById(&#x27;image#&#x27; + picture.id);
+      image?.classList.remove(&#x27;dark-red-border&#x27;);
+      image?.removeEventListener(&#x27;click&#x27;, this.removeStationPictureHandler);
+    }
+    let lowerHeader &#x3D; document.getElementById(&#x27;lower-h1&#x27;);
+    lowerHeader?.classList.remove(&#x27;low-opacity&#x27;, &#x27;disabled&#x27;);
+    let galleryRow &#x3D; document.getElementById(&#x27;lower-gallery-row&#x27;);
+    galleryRow?.classList.remove(&#x27;low-opacity&#x27;, &#x27;disabled&#x27;);
+    let lowerDots &#x3D; document.getElementById(&#x27;lower-dots&#x27;);
+    lowerDots?.classList.remove(&#x27;low-opacity&#x27;);
+    let upperDeleteIcon &#x3D; document.getElementById(&#x27;upper-delete-icon&#x27;);
+    upperDeleteIcon?.classList.remove(&#x27;delete-icon-pressed&#x27;);
+    this.removeStationPictures &#x3D; false;
+  }
+
+  /**
+   * Initializes the removal of vehicle pictures. The upper half of the screen will be disabled
+   * and made less opaque, and the lower images will be made clickable to delete them.
+   * If the removal is already initialized, it will be made undone again (so that the user
+   * can cancel the removal by clicking the corresponding button again).
+   */
+  initRemoveVehiclePictures() {
+    if (this.removeVehiclePictures) {
+      this.cleanupRemoveVehiclePictures();
+    } else {
+      this.removeVehiclePictures &#x3D; true;
+      for (let picture of this.displayedVehiclePictures) {
+        let image &#x3D; document.getElementById(&#x27;image#&#x27; + picture.id);
+        image?.classList.add(&#x27;dark-red-border&#x27;);
+        image?.addEventListener(&#x27;click&#x27;, this.removeVehiclePictureHandler);
+      }
+      let upperHeader &#x3D; document.getElementById(&#x27;upper-h1&#x27;);
+      upperHeader?.classList.add(&#x27;low-opacity&#x27;, &#x27;disabled&#x27;);
+      let galleryRow &#x3D; document.getElementById(&#x27;upper-gallery-row&#x27;);
+      galleryRow?.classList.add(&#x27;low-opacity&#x27;, &#x27;disabled&#x27;);
+      let upperDots &#x3D; document.getElementById(&#x27;upper-dots&#x27;);
+      upperDots?.classList.add(&#x27;low-opacity&#x27;);
+      let lowerDeleteIcon &#x3D; document.getElementById(&#x27;lower-delete-icon&#x27;);
+      lowerDeleteIcon?.classList.add(&#x27;delete-icon-pressed&#x27;);
+    }
+  }
+
+  /**
+   * Sends a delete request to the backend to delete the picture identified by the given id.
+   * After a successful removal, the [cleanupRemoveVehiclePictures]{@link GalleryComponent#cleanupRemoveVehiclePictures}
+   * method will be called.
+   * @param id Id of the picture to be deleted.
+   */
+  removeVehiclePicture(id: string) {
+    this.http.delete(environment.baseurl + &#x27;vehicles/picture/&#x27; + id).subscribe({
+      complete: () &#x3D;&gt; {
+        this.cleanupRemoveVehiclePictures();
+        this.vehiclePictureIndex &#x3D; 0;
+        this.getVehiclePictures();
+      },
+      error: (error) &#x3D;&gt; console.log(&#x27;Error on delete picture&#x27;, &#x60;${JSON.stringify(error, null, 3)}&#x60;),
+    });
+  }
+
+  /**
+   * Makes all changes to the view undone again to clean up the removal of a picture.
+   */
+  cleanupRemoveVehiclePictures() {
+    for (let picture of this.displayedVehiclePictures) {
+      let image &#x3D; document.getElementById(&#x27;image#&#x27; + picture.id);
+      image?.classList.remove(&#x27;dark-red-border&#x27;);
+      image?.removeEventListener(&#x27;click&#x27;, this.removeVehiclePictureHandler);
+    }
+    let upperHeader &#x3D; document.getElementById(&#x27;upper-h1&#x27;);
+    upperHeader?.classList.remove(&#x27;low-opacity&#x27;, &#x27;disabled&#x27;);
+    let galleryRow &#x3D; document.getElementById(&#x27;upper-gallery-row&#x27;);
+    galleryRow?.classList.remove(&#x27;low-opacity&#x27;, &#x27;disabled&#x27;);
+    let upperDots &#x3D; document.getElementById(&#x27;upper-dots&#x27;);
+    upperDots?.classList.remove(&#x27;low-opacity&#x27;);
+    let lowerDeleteIcon &#x3D; document.getElementById(&#x27;lower-delete-icon&#x27;);
+    lowerDeleteIcon?.classList.remove(&#x27;delete-icon-pressed&#x27;);
+    this.removeVehiclePictures &#x3D; false;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div id&#x3D;&quot;content&quot;&gt;
+  &lt;h1 id&#x3D;&quot;upper-h1&quot;&gt;
+    Feuerwache&lt;label for&#x3D;&quot;files1&quot;&gt;&lt;mat-icon class&#x3D;&quot;mx-3 add-icon&quot;&gt;add_photo_alternate&lt;/mat-icon&gt;&lt;/label&gt;
+    &lt;input type&#x3D;&quot;file&quot; (change)&#x3D;&quot;handleUpperFileInputChange($event)&quot; id&#x3D;&quot;files1&quot; accept&#x3D;&quot;.png, .jpg&quot; /&gt;
+    &lt;mat-icon class&#x3D;&quot;delete-icon&quot; id&#x3D;&quot;upper-delete-icon&quot; (click)&#x3D;&quot;initRemoveStationPictures()&quot;&gt;remove&lt;/mat-icon&gt;
+    &lt;label *ngIf&#x3D;&quot;removeStationPictures&quot; class&#x3D;&quot;delete-label&quot;&gt;Bild anklicken, um es zu löschen.&lt;/label&gt;
+  &lt;/h1&gt;
+  &lt;div class&#x3D;&quot;gallery-row&quot; id&#x3D;&quot;upper-gallery-row&quot;&gt;
+    &lt;span class&#x3D;&quot;arrow&quot; (click)&#x3D;&quot;moveStationPictures(false)&quot;&gt;
+      &lt;mat-icon class&#x3D;&quot;left-arrow-image&quot; *ngIf&#x3D;&quot;stationPictureIndex !&#x3D;&#x3D; 0&quot;&gt;arrow_forward_ios&lt;/mat-icon&gt;
+      &lt;mat-icon class&#x3D;&quot;left-arrow-image invisible-arrow&quot; *ngIf&#x3D;&quot;stationPictureIndex &#x3D;&#x3D;&#x3D; 0&quot;&gt;arrow_forward_ios&lt;/mat-icon&gt;
+    &lt;/span&gt;
+    &lt;img *ngFor&#x3D;&quot;let image of displayedStationPictures&quot; [src]&#x3D;&quot;image.picture&quot; [id]&#x3D;&quot;&#x27;image#&#x27; + image.id&quot; /&gt;
+    &lt;span class&#x3D;&quot;arrow&quot; (click)&#x3D;&quot;moveStationPictures(true)&quot;&gt;
+      &lt;mat-icon *ngIf&#x3D;&quot;stationPictureIndex + rowLength &lt; stationPictures.length&quot;&gt;arrow_forward_ios&lt;/mat-icon&gt;
+      &lt;mat-icon class&#x3D;&quot;invisible-arrow&quot; *ngIf&#x3D;&quot;stationPictureIndex + rowLength &gt;&#x3D; stationPictures.length&quot;
+        &gt;arrow_forward_ios&lt;/mat-icon
+      &gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;dot-row&quot; id&#x3D;&quot;upper-dots&quot;&gt;
+    &lt;span
+      *ngFor&#x3D;&quot;let index of getIndexArray(stationPictures)&quot;
+      class&#x3D;&quot;dot mx-1 background-grey&quot;
+      id&#x3D;&quot;upper-dot-{{ index }}&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;h1 id&#x3D;&quot;lower-h1&quot;&gt;
+    Einsatzfahrzeuge&lt;label for&#x3D;&quot;files2&quot;&gt;&lt;mat-icon class&#x3D;&quot;mx-3 add-icon&quot;&gt;add_photo_alternate&lt;/mat-icon&gt;&lt;/label&gt;
+    &lt;input type&#x3D;&quot;file&quot; (change)&#x3D;&quot;handleLowerFileInputChange($event)&quot; id&#x3D;&quot;files2&quot; accept&#x3D;&quot;.png, .jpg&quot; /&gt;
+    &lt;mat-icon class&#x3D;&quot;delete-icon&quot; id&#x3D;&quot;lower-delete-icon&quot; (click)&#x3D;&quot;initRemoveVehiclePictures()&quot;&gt;remove&lt;/mat-icon&gt;
+    &lt;label *ngIf&#x3D;&quot;removeVehiclePictures&quot; class&#x3D;&quot;delete-label&quot;&gt;Bild anklicken, um es zu löschen.&lt;/label&gt;
+  &lt;/h1&gt;
+  &lt;div class&#x3D;&quot;gallery-row&quot; id&#x3D;&quot;lower-gallery-row&quot;&gt;
+    &lt;span class&#x3D;&quot;arrow&quot; (click)&#x3D;&quot;moveVehiclePictures(false)&quot;&gt;
+      &lt;mat-icon class&#x3D;&quot;left-arrow-image&quot; *ngIf&#x3D;&quot;vehiclePictureIndex !&#x3D;&#x3D; 0&quot;&gt;arrow_forward_ios&lt;/mat-icon&gt;
+      &lt;mat-icon class&#x3D;&quot;left-arrow-image invisible-arrow&quot; *ngIf&#x3D;&quot;vehiclePictureIndex &#x3D;&#x3D;&#x3D; 0&quot;&gt;arrow_forward_ios&lt;/mat-icon&gt;
+    &lt;/span&gt;
+    &lt;img *ngFor&#x3D;&quot;let image of displayedVehiclePictures&quot; [src]&#x3D;&quot;image.picture&quot; [id]&#x3D;&quot;&#x27;image#&#x27; + image.id&quot; /&gt;
+    &lt;span class&#x3D;&quot;arrow&quot; (click)&#x3D;&quot;moveVehiclePictures(true)&quot;&gt;
+      &lt;mat-icon *ngIf&#x3D;&quot;vehiclePictureIndex + rowLength &lt; vehiclePictures.length&quot;&gt;arrow_forward_ios&lt;/mat-icon&gt;
+      &lt;mat-icon class&#x3D;&quot;invisible-arrow&quot; *ngIf&#x3D;&quot;vehiclePictureIndex + rowLength &gt;&#x3D; vehiclePictures.length&quot;
+        &gt;arrow_forward_ios&lt;/mat-icon
+      &gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;dot-row&quot; id&#x3D;&quot;lower-dots&quot;&gt;
+    &lt;span
+      *ngFor&#x3D;&quot;let index of getIndexArray(vehiclePictures)&quot;
+      class&#x3D;&quot;dot mx-1 background-grey&quot;
+      id&#x3D;&quot;lower-dot-{{ index }}&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./gallery.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">h1 {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0;
+  background-color: var(--secondary-color);
+  font-weight: bold;
+  font-size: 2rem;
+  padding-left: 4.5rem;
+  border-block: 1px solid black;
+}
+
+input[type&#x3D;&quot;file&quot;] {
+  opacity: 0;
+  z-index: -1;
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 0.1px;
+  height: 0.1px;
+  user-select: none;
+}
+
+label[for&#x3D;&quot;files1&quot;] {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+label[for&#x3D;&quot;files2&quot;] {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.add-icon {
+  border-radius: 50%;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid black;
+}
+
+.add-icon:hover {
+  border: 2px solid black;
+}
+
+.delete-icon {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid black;
+  cursor: pointer;
+}
+
+.delete-label {
+  margin-left: 2rem;
+  font-size: 1.25rem;
+  color: var(--tertiary-color);
+}
+
+.delete-icon:hover {
+  border: 2px solid var(--tertiary-color);
+  color: var(--tertiary-color);
+}
+
+.delete-icon-pressed {
+  border: 2px solid var(--tertiary-color);
+  color: var(--tertiary-color);
+}
+
+.dark-red-border:hover {
+  border: 4px solid var(--tertiary-color);
+}
+
+.gallery-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1rem;
+  margin-inline: 1rem;
+}
+
+img {
+  max-width: 29%;
+  max-height: 100%;
+  border-radius: var(--border-radius);
+}
+
+.arrow {
+  width: auto;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.left-arrow-image {
+  /* use forward icon and rotate it, as the back icon is not centered */
+  transform: rotate(180deg);
+}
+
+.invisible-arrow {
+  visibility: hidden;
+}
+
+#content {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 8vh 30vh 5vh 8vh 30vh 3vh;
+  grid-template-areas:
+    &quot;upper-h1&quot;
+    &quot;upper-gallery-row&quot;
+    &quot;upper-dots&quot;
+    &quot;lower-h1&quot;
+    &quot;lower-gallery-row&quot;
+    &quot;lower-dots&quot;;
+  width: 100%;
+  height: 100%;
+  grid-auto-flow: row;
+  background-color: lightgrey;
+}
+
+#upper-h1 {
+  grid-area: upper-h1;
+}
+
+#lower-h1 {
+  grid-area: lower-h1;
+}
+
+#upper-gallery-row {
+  grid-area: upper-gallery-row;
+}
+
+#lower-gallery-row {
+  grid-area: lower-gallery-row;
+}
+
+#upper-dots {
+  grid-area: upper-dots;
+}
+
+#lower-dots {
+  grid-area: lower-dots;
+}
+
+.dot-row {
+  display: flex;
+  justify-content: center;
+}
+
+.dot {
+  border-radius: 50%;
+  width: 1em;
+  height: 1em;
+}
+
+.low-opacity {
+  opacity: 0.2;
+}
+
+.disabled {
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  img {
+    max-width: 43%;
+  }
+
+  h1 {
+    font-size: 1.25rem;
+    padding-left: 3rem;
+  }
+}
+
+@media (max-width: 700px) {
+  img {
+    max-width: 80%;
+  }
+}
+
+@media (max-height: 700px) {
+  #content {
+    margin-top: 0.5rem;
+  }
+
+  .add-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .delete-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+@media (max-height: 450px) {
+  #content {
+    grid-template-rows: 10vh 40vh 5vh 10vh 40vh 3vh;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div id="content">  <h1 id="upper-h1">    Feuerwache<label for="files1"><mat-icon class="mx-3 add-icon">add_photo_alternate</mat-icon></label>    <input type="file" (change)="handleUpperFileInputChange($event)" id="files1" accept=".png, .jpg" />    <mat-icon class="delete-icon" id="upper-delete-icon" (click)="initRemoveStationPictures()">remove</mat-icon>    <label *ngIf="removeStationPictures" class="delete-label">Bild anklicken, um es zu löschen.</label>  </h1>  <div class="gallery-row" id="upper-gallery-row">    <span class="arrow" (click)="moveStationPictures(false)">      <mat-icon class="left-arrow-image" *ngIf="stationPictureIndex !== 0">arrow_forward_ios</mat-icon>      <mat-icon class="left-arrow-image invisible-arrow" *ngIf="stationPictureIndex === 0">arrow_forward_ios</mat-icon>    </span>    <img *ngFor="let image of displayedStationPictures" [src]="image.picture" [id]="\'image#\' + image.id" />    <span class="arrow" (click)="moveStationPictures(true)">      <mat-icon *ngIf="stationPictureIndex + rowLength < stationPictures.length">arrow_forward_ios</mat-icon>      <mat-icon class="invisible-arrow" *ngIf="stationPictureIndex + rowLength >= stationPictures.length"        >arrow_forward_ios</mat-icon      >    </span>  </div>  <div class="dot-row" id="upper-dots">    <span      *ngFor="let index of getIndexArray(stationPictures)"      class="dot mx-1 background-grey"      id="upper-dot-{{ index }}"></span>  </div>  <h1 id="lower-h1">    Einsatzfahrzeuge<label for="files2"><mat-icon class="mx-3 add-icon">add_photo_alternate</mat-icon></label>    <input type="file" (change)="handleLowerFileInputChange($event)" id="files2" accept=".png, .jpg" />    <mat-icon class="delete-icon" id="lower-delete-icon" (click)="initRemoveVehiclePictures()">remove</mat-icon>    <label *ngIf="removeVehiclePictures" class="delete-label">Bild anklicken, um es zu löschen.</label>  </h1>  <div class="gallery-row" id="lower-gallery-row">    <span class="arrow" (click)="moveVehiclePictures(false)">      <mat-icon class="left-arrow-image" *ngIf="vehiclePictureIndex !== 0">arrow_forward_ios</mat-icon>      <mat-icon class="left-arrow-image invisible-arrow" *ngIf="vehiclePictureIndex === 0">arrow_forward_ios</mat-icon>    </span>    <img *ngFor="let image of displayedVehiclePictures" [src]="image.picture" [id]="\'image#\' + image.id" />    <span class="arrow" (click)="moveVehiclePictures(true)">      <mat-icon *ngIf="vehiclePictureIndex + rowLength < vehiclePictures.length">arrow_forward_ios</mat-icon>      <mat-icon class="invisible-arrow" *ngIf="vehiclePictureIndex + rowLength >= vehiclePictures.length"        >arrow_forward_ios</mat-icon      >    </span>  </div>  <div class="dot-row" id="lower-dots">    <span      *ngFor="let index of getIndexArray(vehiclePictures)"      class="dot mx-1 background-grey"      id="lower-dot-{{ index }}"></span>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AddDeploymentComponent', 'selector': 'app-add-deployment'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BlackBoardAndCalendarComponent', 'selector': 'app-black-board-and-calendar'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'CreateFireBrigadeComponent', 'selector': 'app-create-fire-brigade'},{'name': 'CreateUserComponent', 'selector': 'app-create-user'},{'name': 'DeploymentComponent', 'selector': 'app-deployment'},{'name': 'EditUserComponent', 'selector': 'app-edit-user'},{'name': 'EditUserDialogComponent', 'selector': 'app-edit-user-dialog'},{'name': 'GalleryComponent', 'selector': 'app-gallery'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'MemberComponent', 'selector': 'app-member'},{'name': 'MemberOverviewComponent', 'selector': 'app-member-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'SearchFireBrigadeComponent', 'selector': 'app-search-fire-brigade'},{'name': 'TasksComponent', 'selector': 'app-tasks'},{'name': 'TermsOfRightsComponent', 'selector': 'app-terms-of-rights'},{'name': 'TermsOfRightsModalComponent', 'selector': 'app-terms-of-rights-modal'},{'name': 'VehicleComponent', 'selector': 'app-vehicle'},{'name': 'WorkTimeComponent', 'selector': 'app-work-time'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'GalleryComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'GalleryComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

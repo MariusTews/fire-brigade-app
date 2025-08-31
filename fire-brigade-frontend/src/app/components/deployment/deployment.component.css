@@ -1,0 +1,182 @@
+#deployment-container {
+  display: grid;
+  height: 100vh;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 0.2fr 1fr 1fr 1fr;
+  grid-template-areas:
+    "heading heading"
+    "deployment-data map"
+    "deployment-description deployment-description"
+    "gallery gallery";
+  grid-gap: 0.2rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: #004d40;
+  text-align: center;
+  overflow: scroll;
+}
+
+h1 {
+  margin: 0;
+}
+
+p {
+  text-align: left;
+  color: black;
+}
+
+#heading {
+  grid-area: heading;
+  /* background-color: #a7ffeb; */
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  padding-left: 5rem;
+  margin-top: 2rem;
+}
+
+#deployment-data {
+  grid-area: deployment-data;
+  display: flex;
+  align-items: center;
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+.deployment-data-container {
+  background-color: var(--primary-color);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+}
+
+#deployment-description {
+  grid-area: deployment-description;
+  /* background-color: #79f2d6; */
+  margin-top: 2rem;
+}
+
+.deployment-description-container {
+  display: flex;
+  flex-direction: row;
+  background-color: var(--primary-color);
+  border-radius: var(--border-radius);
+  margin-left: 1rem;
+  margin-right: 1rem;
+  width: auto;
+  padding: 1rem;
+}
+
+.deployment-description-container p {
+  text-transform: none;
+}
+
+.col-9 {
+  margin-right: 0.5rem;
+}
+
+#gallery {
+  grid-area: gallery;
+  /* background-color: #8f9d99; */
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.gallery-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-height: 90%;
+}
+
+img {
+  max-width: 40%;
+  border-radius: var(--border-radius);
+  margin-bottom: 1rem;
+  max-height: 90%;
+}
+
+.arrow {
+  width: auto;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.left-arrow-image {
+  /* use forward icon and rotate it, as the back icon is not centered */
+  transform: rotate(180deg);
+}
+
+.invisible-arrow {
+  visibility: hidden;
+}
+
+.dot-row {
+  display: flex;
+  justify-content: center;
+}
+
+.dot {
+  border-radius: 50%;
+  width: 1em;
+  height: 1em;
+}
+
+#map {
+  grid-area: map;
+  background-color: #187cb5;
+}
+
+@media (max-width: 992px) {
+  #deployment-container {
+    grid-template-rows: 0.2fr 1fr 1fr 1fr 1fr;
+    grid-template-areas:
+      "heading heading"
+      "deployment-data deployment-data"
+      "deployment-description deployment-description"
+      "map map"
+      "gallery gallery";
+  }
+
+  #deployment-description {
+    margin-top: 0;
+  }
+
+  .deployment-description-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #map {
+    min-height: 250px;
+    margin-right: 1rem;
+    margin-left: 1rem;
+  }
+
+  #gallery {
+    min-height: 250px;
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+
+  #heading {
+    padding-left: 0;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 900px) {
+  img {
+    max-width: 43%;
+  }
+}
+
+@media (max-width: 700px) {
+  img {
+    max-width: 80%;
+  }
+}

@@ -1,0 +1,1748 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>fire-brigade-frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">fire-brigade-frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content class">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Classes</li>
+  <li class="breadcrumb-item" >Constants</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/util/constants.ts</code>
+        </p>
+
+
+
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#COMPONENTS_WITHOUT_NAVBAR" >COMPONENTS_WITHOUT_NAVBAR</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#CONFIRM_STRING" >CONFIRM_STRING</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#DEPLOYMENTS_STRING" >DEPLOYMENTS_STRING</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#DISTRICT_STRING" >DISTRICT_STRING</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#GERMANY" >GERMANY</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#JOIN_STRING" >JOIN_STRING</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#LEADER_RANK" >LEADER_RANK</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#MEMBERS_STRING" >MEMBERS_STRING</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#PROFESSIONAL_STRING" >PROFESSIONAL_STRING</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#REQUEST_SENT_STRING" >REQUEST_SENT_STRING</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#SELECT_EQUIPMENT_STRING" >SELECT_EQUIPMENT_STRING</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#SELECT_VEHICLE_STRING" >SELECT_VEHICLE_STRING</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#STATE_DISTRICT_MAP" >STATE_DISTRICT_MAP</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#STATE_STRING" >STATE_STRING</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#STATES_WITHOUT_DISTRICTS" >STATES_WITHOUT_DISTRICTS</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#TODAY_STRING" >TODAY_STRING</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#TYPE_STRING" >TYPE_STRING</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#USERPOSITIONS" >USERPOSITIONS</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#VOLUNTARY_STRING" >VOLUNTARY_STRING</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="COMPONENTS_WITHOUT_NAVBAR"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>COMPONENTS_WITHOUT_NAVBAR</b></span>
+                        <a href="#COMPONENTS_WITHOUT_NAVBAR"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;home&#x27;, &#x27;createUser&#x27;, &#x27;termsOfRights&#x27;, &#x27;&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/util/constants.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CONFIRM_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>CONFIRM_STRING</b></span>
+                        <a href="#CONFIRM_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Bestätigen&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="8" class="link-to-prism">src/util/constants.ts:8</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="DEPLOYMENTS_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>DEPLOYMENTS_STRING</b></span>
+                        <a href="#DEPLOYMENTS_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Einsätze: &#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="7" class="link-to-prism">src/util/constants.ts:7</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="DISTRICT_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>DISTRICT_STRING</b></span>
+                        <a href="#DISTRICT_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Landkreis&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/util/constants.ts:15</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="GERMANY"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>GERMANY</b></span>
+                        <a href="#GERMANY"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Deutschland&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="5" class="link-to-prism">src/util/constants.ts:5</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="JOIN_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>JOIN_STRING</b></span>
+                        <a href="#JOIN_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Beitreten&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/util/constants.ts:9</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="LEADER_RANK"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>LEADER_RANK</b></span>
+                        <a href="#LEADER_RANK"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Wehrleiter/in&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/util/constants.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MEMBERS_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>MEMBERS_STRING</b></span>
+                        <a href="#MEMBERS_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Mitglieder: &#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="6" class="link-to-prism">src/util/constants.ts:6</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="PROFESSIONAL_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>PROFESSIONAL_STRING</b></span>
+                        <a href="#PROFESSIONAL_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Beruflich&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/util/constants.ts:13</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="REQUEST_SENT_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>REQUEST_SENT_STRING</b></span>
+                        <a href="#REQUEST_SENT_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Beitrittsanfrage gestellt&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/util/constants.ts:10</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="SELECT_EQUIPMENT_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>SELECT_EQUIPMENT_STRING</b></span>
+                        <a href="#SELECT_EQUIPMENT_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Beladung auswählen&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="4" class="link-to-prism">src/util/constants.ts:4</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="SELECT_VEHICLE_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>SELECT_VEHICLE_STRING</b></span>
+                        <a href="#SELECT_VEHICLE_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Fahrzeug auswählen&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="3" class="link-to-prism">src/util/constants.ts:3</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="STATE_DISTRICT_MAP"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>STATE_DISTRICT_MAP</b></span>
+                        <a href="#STATE_DISTRICT_MAP"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Map&lt;string | string[]&gt;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Map&lt;string, string[]&gt;([
+    [
+      &#x27;Baden-Württemberg&#x27;,
+      [
+        &#x27;Alb-Donau-Kreis&#x27;,
+        &#x27;Biberach&#x27;,
+        &#x27;Böblingen&#x27;,
+        &#x27;Bodenseekreis&#x27;,
+        &#x27;Breisgau-Hochschwarzwald&#x27;,
+        &#x27;Calw&#x27;,
+        &#x27;Emmendingen&#x27;,
+        &#x27;Enzkreis&#x27;,
+        &#x27;Esslingen&#x27;,
+        &#x27;Freudenstadt&#x27;,
+        &#x27;Göppingen&#x27;,
+        &#x27;Heidenheim&#x27;,
+        &#x27;Heilbronn&#x27;,
+        &#x27;Hohenlohekreis&#x27;,
+        &#x27;Karlsruhe&#x27;,
+        &#x27;Konstanz&#x27;,
+        &#x27;Lörrach&#x27;,
+        &#x27;Ludwigsburg&#x27;,
+        &#x27;Main-Tauber-Kreis&#x27;,
+        &#x27;Neckar-Odenwald-Kreis&#x27;,
+        &#x27;Ortenaukreis&#x27;,
+        &#x27;Ostalbkreis&#x27;,
+        &#x27;Rastatt&#x27;,
+        &#x27;Ravensburg&#x27;,
+        &#x27;Rems-Murr-Kreis&#x27;,
+        &#x27;Reutlingen&#x27;,
+        &#x27;Rhein-Neckar-Kreis&#x27;,
+        &#x27;Rottweil&#x27;,
+        &#x27;Schwäbisch Hall&#x27;,
+        &#x27;Schwarzwald-Baar-Kreis&#x27;,
+        &#x27;Sigmaringen&#x27;,
+        &#x27;Tübingen&#x27;,
+        &#x27;Tuttlingen&#x27;,
+        &#x27;Waldshut&#x27;,
+        &#x27;Zollernalbkreis&#x27;,
+      ],
+    ],
+    [
+      &#x27;Bayern&#x27;,
+      [
+        &#x27;Aichach-Friedberg&#x27;,
+        &#x27;Altötting&#x27;,
+        &#x27;Amberg-Sulzbach&#x27;,
+        &#x27;Ansbach&#x27;,
+        &#x27;Aschaffenburg&#x27;,
+        &#x27;Augsburg&#x27;,
+        &#x27;Bad Kissingen&#x27;,
+        &#x27;Bad Tölz-Wolfratshausen&#x27;,
+        &#x27;Bamberg&#x27;,
+        &#x27;Bayreuth&#x27;,
+        &#x27;Berchtesgadener Land&#x27;,
+        &#x27;Cham&#x27;,
+        &#x27;Coburg&#x27;,
+        &#x27;Dachau&#x27;,
+        &#x27;Deggendorf&#x27;,
+        &#x27;Dillingen a.d.Donau&#x27;,
+        &#x27;Dingolfing-Landau&#x27;,
+        &#x27;Donau-Ries&#x27;,
+        &#x27;Ebersberg&#x27;,
+        &#x27;Eichstätt&#x27;,
+        &#x27;Erding&#x27;,
+        &#x27;Erlangen-Höchstadt&#x27;,
+        &#x27;Forchheim&#x27;,
+        &#x27;Freising&#x27;,
+        &#x27;Freyung-Grafenau&#x27;,
+        &#x27;Fürstenfeldbruck&#x27;,
+        &#x27;Fürth&#x27;,
+        &#x27;Garmisch-Partenkirchen&#x27;,
+        &#x27;Günzburg&#x27;,
+        &#x27;Haßberge&#x27;,
+        &#x27;Hof&#x27;,
+        &#x27;Kelheim&#x27;,
+        &#x27;Kitzingen&#x27;,
+        &#x27;Kronach&#x27;,
+        &#x27;Kulmbach&#x27;,
+        &#x27;Landsberg am Lech&#x27;,
+        &#x27;Landshut&#x27;,
+        &#x27;Lichtenfels&#x27;,
+        &#x27;Lindau (Bodensee)&#x27;,
+        &#x27;Main-Spessart&#x27;,
+        &#x27;Miesbach&#x27;,
+        &#x27;Miltenberg&#x27;,
+        &#x27;Mühldorf a. Inn&#x27;,
+        &#x27;München&#x27;,
+        &#x27;Neuburg-Schrobenhausen&#x27;,
+        &#x27;Neumarkt i. d. OPf.&#x27;,
+        &#x27;Neustadt a. d. Aisch-Bad Windsheim&#x27;,
+        &#x27;Neustadt a. d. Waldnaab&#x27;,
+        &#x27;Neu-Ulm&#x27;,
+        &#x27;Nürnberger Land&#x27;,
+        &#x27;Oberallgäu&#x27;,
+        &#x27;Ostallgäu&#x27;,
+        &#x27;Passau&#x27;,
+        &#x27;Pfaffenhofen a. d. Ilm&#x27;,
+        &#x27;Regen&#x27;,
+        &#x27;Regensburg&#x27;,
+        &#x27;Rhön-Grabfeld&#x27;,
+        &#x27;Rosenheim&#x27;,
+        &#x27;Roth&#x27;,
+        &#x27;Rottal-Inn&#x27;,
+        &#x27;Schwandorf&#x27;,
+        &#x27;Schweinfurt&#x27;,
+        &#x27;Starnberg&#x27;,
+        &#x27;Straubing-Bogen&#x27;,
+        &#x27;Tirschenreuth&#x27;,
+        &#x27;Traunstein&#x27;,
+        &#x27;Unterallgäu&#x27;,
+        &#x27;Weilheim-Schongau&#x27;,
+        &#x27;Weißenburg-Gunzenhausen&#x27;,
+        &#x27;Wunsiedel i. Fichtelgebirge&#x27;,
+        &#x27;Würzburg&#x27;,
+      ],
+    ],
+    [&#x27;Berlin&#x27;, []],
+    [
+      &#x27;Brandenburg&#x27;,
+      [
+        &#x27;Barnim&#x27;,
+        &#x27;Dahme-Spreewald&#x27;,
+        &#x27;Elbe-Elster&#x27;,
+        &#x27;Havelland&#x27;,
+        &#x27;Märkisch-Oderland&#x27;,
+        &#x27;Oberhavel&#x27;,
+        &#x27;Oberspreewald-Lausitz&#x27;,
+        &#x27;Oder-Spree&#x27;,
+        &#x27;Ostprignitz-Ruppin&#x27;,
+        &#x27;Potsdam-Mittelmark&#x27;,
+        &#x27;Prignitz&#x27;,
+        &#x27;Spree-Neiße&#x27;,
+        &#x27;Teltow-Fläming&#x27;,
+        &#x27;Uckermark&#x27;,
+      ],
+    ],
+    [&#x27;Bremen&#x27;, []],
+    [&#x27;Hamburg&#x27;, []],
+    [
+      &#x27;Hessen&#x27;,
+      [
+        &#x27;Bergstraße&#x27;,
+        &#x27;Darmstadt-Dieburg&#x27;,
+        &#x27;Fulda&#x27;,
+        &#x27;Gießen&#x27;,
+        &#x27;Groß-Gerau&#x27;,
+        &#x27;Hersfeld-Rotenburg&#x27;,
+        &#x27;Hochtaunuskreis&#x27;,
+        &#x27;Kassel&#x27;,
+        &#x27;Lahn-Dill-Kreis&#x27;,
+        &#x27;Limburg-Weilburg&#x27;,
+        &#x27;Main-Kinzig-Kreis&#x27;,
+        &#x27;Main-Taunus-Kreis&#x27;,
+        &#x27;Marburg-Biedenkopf&#x27;,
+        &#x27;Odenwaldkreis&#x27;,
+        &#x27;Offenbach&#x27;,
+        &#x27;Rheingau-Taunus-Kreis&#x27;,
+        &#x27;Schwalm-Eder-Kreis&#x27;,
+        &#x27;Vogelsbergkreis&#x27;,
+        &#x27;Waldeck-Frankenberg&#x27;,
+        &#x27;Werra-Meißner-Kreis&#x27;,
+        &#x27;Wetteraukreis&#x27;,
+      ],
+    ],
+    [
+      &#x27;Mecklenburg-Vorpommern&#x27;,
+      [
+        &#x27;Bad Doberan&#x27;,
+        &#x27;Demmin&#x27;,
+        &#x27;Güstrow&#x27;,
+        &#x27;Ludwigslust&#x27;,
+        &#x27;Mecklenburg-Strelitz&#x27;,
+        &#x27;Müritz&#x27;,
+        &#x27;Nordvorpommern&#x27;,
+        &#x27;Nordwestmecklenburg&#x27;,
+        &#x27;Ostvorpommern&#x27;,
+        &#x27;Parchim&#x27;,
+        &#x27;Rügen&#x27;,
+        &#x27;Uecker-Randow&#x27;,
+      ],
+    ],
+    [
+      &#x27;Niedersachsen&#x27;,
+      [
+        &#x27;Ammerland&#x27;,
+        &#x27;Aurich&#x27;,
+        &#x27;Celle&#x27;,
+        &#x27;Cloppenburg&#x27;,
+        &#x27;Cuxhaven&#x27;,
+        &#x27;Diepholz&#x27;,
+        &#x27;Emsland&#x27;,
+        &#x27;Friesland&#x27;,
+        &#x27;Gifhorn&#x27;,
+        &#x27;Goslar&#x27;,
+        &#x27;Göttingen&#x27;,
+        &#x27;Grafschaft Bentheim&#x27;,
+        &#x27;Hameln-Pyrmont&#x27;,
+        &#x27;Hannover, Region&#x27;,
+        &#x27;Harburg&#x27;,
+        &#x27;Helmstedt&#x27;,
+        &#x27;Hildesheim&#x27;,
+        &#x27;Holzminden&#x27;,
+        &#x27;Leer&#x27;,
+        &#x27;Lüchow-Dannenberg&#x27;,
+        &#x27;Lüneburg&#x27;,
+        &#x27;Nienburg/Weser&#x27;,
+        &#x27;Northeim&#x27;,
+        &#x27;Oldenburg&#x27;,
+        &#x27;Osnabrück&#x27;,
+        &#x27;Osterholz&#x27;,
+        &#x27;Osterode am Harz&#x27;,
+        &#x27;Peine&#x27;,
+        &#x27;Rotenburg&#x27;,
+        &#x27;Schaumburg&#x27;,
+        &#x27;Soltau-Fallingbostel&#x27;,
+        &#x27;Stade&#x27;,
+        &#x27;Uelzen&#x27;,
+        &#x27;Vechta&#x27;,
+        &#x27;Verden&#x27;,
+        &#x27;Wesermarsch&#x27;,
+        &#x27;Wittmund&#x27;,
+        &#x27;Wolfenbüttel&#x27;,
+      ],
+    ],
+    [
+      &#x27;Nordrhein-Westfalen&#x27;,
+      [
+        &#x27;Aachen&#x27;,
+        &#x27;Borken&#x27;,
+        &#x27;Coesfeld&#x27;,
+        &#x27;Düren&#x27;,
+        &#x27;Ennepe-Ruhr-Kreis&#x27;,
+        &#x27;Euskirchen&#x27;,
+        &#x27;Gütersloh&#x27;,
+        &#x27;Heinsberg&#x27;,
+        &#x27;Herford&#x27;,
+        &#x27;Hochsauerlandkreis&#x27;,
+        &#x27;Höxter&#x27;,
+        &#x27;Kleve&#x27;,
+        &#x27;Lippe&#x27;,
+        &#x27;Märkischer Kreis&#x27;,
+        &#x27;Mettmann&#x27;,
+        &#x27;Minden-Lübbecke&#x27;,
+        &#x27;Oberbergischer Kreis&#x27;,
+        &#x27;Olpe&#x27;,
+        &#x27;Paderborn&#x27;,
+        &#x27;Recklinghausen&#x27;,
+        &#x27;Rhein-Erft-Kreis&#x27;,
+        &#x27;Rheinisch-Bergischer Kreis&#x27;,
+        &#x27;Rhein-Kreis Neuss&#x27;,
+        &#x27;Rhein-Sieg-Kreis&#x27;,
+        &#x27;Siegen-Wittgenstein&#x27;,
+        &#x27;Soest&#x27;,
+        &#x27;Steinfurt&#x27;,
+        &#x27;Unna&#x27;,
+        &#x27;Viersen&#x27;,
+        &#x27;Warendorf&#x27;,
+        &#x27;Wesel&#x27;,
+      ],
+    ],
+    [
+      &#x27;Rheinland-Pfalz&#x27;,
+      [
+        &#x27;Ahrweiler&#x27;,
+        &#x27;Altenkirchen (Westerwald)&#x27;,
+        &#x27;Alzey-Worms&#x27;,
+        &#x27;Bad Dürkheim&#x27;,
+        &#x27;Bad Kreuznach&#x27;,
+        &#x27;Bernkastel-Wittlich&#x27;,
+        &#x27;Birkenfeld&#x27;,
+        &#x27;Cochem-Zell&#x27;,
+        &#x27;Donnersbergkreis&#x27;,
+        &#x27;Eifelkreis Bitburg-Prüm&#x27;,
+        &#x27;Germersheim&#x27;,
+        &#x27;Kaiserslautern&#x27;,
+        &#x27;Kusel&#x27;,
+        &#x27;Mainz-Bingen&#x27;,
+        &#x27;Mayen-Koblenz&#x27;,
+        &#x27;Neuwied&#x27;,
+        &#x27;Rhein-Hunsrück-Kreis&#x27;,
+        &#x27;Rhein-Lahn-Kreis&#x27;,
+        &#x27;Rhein-Pfalz-Kreis&#x27;,
+        &#x27;Südliche Weinstraße&#x27;,
+        &#x27;Südwestpfalz&#x27;,
+        &#x27;Trier-Saarburg&#x27;,
+        &#x27;Vulkaneifel&#x27;,
+        &#x27;Westerwaldkreis&#x27;,
+      ],
+    ],
+    [
+      &#x27;Saarland&#x27;,
+      [&#x27;Merzig-Wadern&#x27;, &#x27;Neunkirchen&#x27;, &#x27;Saarbrücken, Regionalverband&#x27;, &#x27;Saarlouis&#x27;, &#x27;Saarpfalz-Kreis&#x27;, &#x27;St. Wendel&#x27;],
+    ],
+    [
+      &#x27;Sachsen&#x27;,
+      [
+        &#x27;Altmarkkreis Salzwedel&#x27;,
+        &#x27;Bautzen&#x27;,
+        &#x27;Erzgebirgskreis&#x27;,
+        &#x27;Görlitz&#x27;,
+        &#x27;Leipzig&#x27;,
+        &#x27;Meißen&#x27;,
+        &#x27;Mittelsachsen&#x27;,
+        &#x27;Nordsachsen&#x27;,
+        &#x27;Sächsische Schweiz-Osterzgebirge&#x27;,
+        &#x27;Vogtlandkreis&#x27;,
+        &#x27;Zwickau&#x27;,
+      ],
+    ],
+    [
+      &#x27;Sachsen-Anhalt&#x27;,
+      [
+        &#x27;Anhalt-Bitterfeld&#x27;,
+        &#x27;Börde&#x27;,
+        &#x27;Burgenlandkreis&#x27;,
+        &#x27;Harz&#x27;,
+        &#x27;Jerichower Land&#x27;,
+        &#x27;Mansfeld-Südharz&#x27;,
+        &#x27;Saalekreis&#x27;,
+        &#x27;Salzlandkreis&#x27;,
+        &#x27;Stendal&#x27;,
+        &#x27;Wittenberg&#x27;,
+      ],
+    ],
+    [
+      &#x27;Schleswig-Holstein&#x27;,
+      [
+        &#x27;Dithmarschen&#x27;,
+        &#x27;Herzogtum Lauenburg&#x27;,
+        &#x27;Nordfriesland&#x27;,
+        &#x27;Ostholstein&#x27;,
+        &#x27;Pinneberg&#x27;,
+        &#x27;Plön&#x27;,
+        &#x27;Rendsburg-Eckernförde&#x27;,
+        &#x27;Schleswig-Flensburg&#x27;,
+        &#x27;Segeberg&#x27;,
+        &#x27;Steinburg&#x27;,
+        &#x27;Stormarn&#x27;,
+      ],
+    ],
+    [
+      &#x27;Thüringen&#x27;,
+      [
+        &#x27;Altenburger Land&#x27;,
+        &#x27;Eichsfeld&#x27;,
+        &#x27;Gotha&#x27;,
+        &#x27;Greiz&#x27;,
+        &#x27;Hildburghausen&#x27;,
+        &#x27;Ilm-Kreis&#x27;,
+        &#x27;Kyffhäuserkreis&#x27;,
+        &#x27;Nordhausen&#x27;,
+        &#x27;Saale-Holzland-Kreis&#x27;,
+        &#x27;Saale-Orla-Kreis&#x27;,
+        &#x27;Saalfeld-Rudolstadt&#x27;,
+        &#x27;Schmalkalden-Meiningen&#x27;,
+        &#x27;Sömmerda&#x27;,
+        &#x27;Sonneberg&#x27;,
+        &#x27;Unstrut-Hainich-Kreis&#x27;,
+        &#x27;Wartburgkreis&#x27;,
+        &#x27;Weimarer Land&#x27;,
+      ],
+    ],
+  ])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/util/constants.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="STATE_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>STATE_STRING</b></span>
+                        <a href="#STATE_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Bundesland&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/util/constants.ts:14</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="STATES_WITHOUT_DISTRICTS"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>STATES_WITHOUT_DISTRICTS</b></span>
+                        <a href="#STATES_WITHOUT_DISTRICTS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;Berlin&#x27;, &#x27;Bremen&#x27;, &#x27;Hamburg&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/util/constants.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="TODAY_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>TODAY_STRING</b></span>
+                        <a href="#TODAY_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Heute&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="2" class="link-to-prism">src/util/constants.ts:2</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="TYPE_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>TYPE_STRING</b></span>
+                        <a href="#TYPE_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Art&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/util/constants.ts:11</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="USERPOSITIONS"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>USERPOSITIONS</b></span>
+                        <a href="#USERPOSITIONS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    &#x27;Wehrleiter/in&#x27;,
+    &#x27;Feuerwehrfrau-Anwärter/in&#x27;,
+    &#x27;Feuerwehrmann/frau&#x27;,
+    &#x27;Oberfeuerwehrmann/frau&#x27;,
+    &#x27;Hauptfeuerwehrmann/frau&#x27;,
+    &#x27;Löschmeister/in&#x27;,
+    &#x27;Oberlöschmeister/in&#x27;,
+    &#x27;Hauptlöschmeister/in&#x27;,
+    &#x27;Brandmeister/in&#x27;,
+    &#x27;Oberbrandmeister/in&#x27;,
+    &#x27;Hauptbrandmeister/in&#x27;,
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/util/constants.ts:16</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="VOLUNTARY_STRING"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>VOLUNTARY_STRING</b></span>
+                        <a href="#VOLUNTARY_STRING"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Freiwillig&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/util/constants.ts:12</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">export default class Constants {
+  static readonly TODAY_STRING &#x3D; &#x27;Heute&#x27;;
+  static readonly SELECT_VEHICLE_STRING &#x3D; &#x27;Fahrzeug auswählen&#x27;;
+  static readonly SELECT_EQUIPMENT_STRING &#x3D; &#x27;Beladung auswählen&#x27;;
+  static readonly GERMANY: string &#x3D; &#x27;Deutschland&#x27;;
+  static readonly MEMBERS_STRING: string &#x3D; &#x27;Mitglieder: &#x27;;
+  static readonly DEPLOYMENTS_STRING: string &#x3D; &#x27;Einsätze: &#x27;;
+  static readonly CONFIRM_STRING: string &#x3D; &#x27;Bestätigen&#x27;;
+  static readonly JOIN_STRING: string &#x3D; &#x27;Beitreten&#x27;;
+  static readonly REQUEST_SENT_STRING: string &#x3D; &#x27;Beitrittsanfrage gestellt&#x27;;
+  static readonly TYPE_STRING: string &#x3D; &#x27;Art&#x27;;
+  static readonly VOLUNTARY_STRING: string &#x3D; &#x27;Freiwillig&#x27;;
+  static readonly PROFESSIONAL_STRING: string &#x3D; &#x27;Beruflich&#x27;;
+  static readonly STATE_STRING: string &#x3D; &#x27;Bundesland&#x27;;
+  static readonly DISTRICT_STRING: string &#x3D; &#x27;Landkreis&#x27;;
+  static readonly USERPOSITIONS: string[] &#x3D; [
+    &#x27;Wehrleiter/in&#x27;,
+    &#x27;Feuerwehrfrau-Anwärter/in&#x27;,
+    &#x27;Feuerwehrmann/frau&#x27;,
+    &#x27;Oberfeuerwehrmann/frau&#x27;,
+    &#x27;Hauptfeuerwehrmann/frau&#x27;,
+    &#x27;Löschmeister/in&#x27;,
+    &#x27;Oberlöschmeister/in&#x27;,
+    &#x27;Hauptlöschmeister/in&#x27;,
+    &#x27;Brandmeister/in&#x27;,
+    &#x27;Oberbrandmeister/in&#x27;,
+    &#x27;Hauptbrandmeister/in&#x27;,
+  ];
+  static readonly LEADER_RANK: string &#x3D; &#x27;Wehrleiter/in&#x27;;
+  static readonly COMPONENTS_WITHOUT_NAVBAR: string[] &#x3D; [&#x27;home&#x27;, &#x27;createUser&#x27;, &#x27;termsOfRights&#x27;, &#x27;&#x27;];
+  static readonly STATES_WITHOUT_DISTRICTS: string[] &#x3D; [&#x27;Berlin&#x27;, &#x27;Bremen&#x27;, &#x27;Hamburg&#x27;];
+  static readonly STATE_DISTRICT_MAP: Map&lt;string, string[]&gt; &#x3D; new Map&lt;string, string[]&gt;([
+    [
+      &#x27;Baden-Württemberg&#x27;,
+      [
+        &#x27;Alb-Donau-Kreis&#x27;,
+        &#x27;Biberach&#x27;,
+        &#x27;Böblingen&#x27;,
+        &#x27;Bodenseekreis&#x27;,
+        &#x27;Breisgau-Hochschwarzwald&#x27;,
+        &#x27;Calw&#x27;,
+        &#x27;Emmendingen&#x27;,
+        &#x27;Enzkreis&#x27;,
+        &#x27;Esslingen&#x27;,
+        &#x27;Freudenstadt&#x27;,
+        &#x27;Göppingen&#x27;,
+        &#x27;Heidenheim&#x27;,
+        &#x27;Heilbronn&#x27;,
+        &#x27;Hohenlohekreis&#x27;,
+        &#x27;Karlsruhe&#x27;,
+        &#x27;Konstanz&#x27;,
+        &#x27;Lörrach&#x27;,
+        &#x27;Ludwigsburg&#x27;,
+        &#x27;Main-Tauber-Kreis&#x27;,
+        &#x27;Neckar-Odenwald-Kreis&#x27;,
+        &#x27;Ortenaukreis&#x27;,
+        &#x27;Ostalbkreis&#x27;,
+        &#x27;Rastatt&#x27;,
+        &#x27;Ravensburg&#x27;,
+        &#x27;Rems-Murr-Kreis&#x27;,
+        &#x27;Reutlingen&#x27;,
+        &#x27;Rhein-Neckar-Kreis&#x27;,
+        &#x27;Rottweil&#x27;,
+        &#x27;Schwäbisch Hall&#x27;,
+        &#x27;Schwarzwald-Baar-Kreis&#x27;,
+        &#x27;Sigmaringen&#x27;,
+        &#x27;Tübingen&#x27;,
+        &#x27;Tuttlingen&#x27;,
+        &#x27;Waldshut&#x27;,
+        &#x27;Zollernalbkreis&#x27;,
+      ],
+    ],
+    [
+      &#x27;Bayern&#x27;,
+      [
+        &#x27;Aichach-Friedberg&#x27;,
+        &#x27;Altötting&#x27;,
+        &#x27;Amberg-Sulzbach&#x27;,
+        &#x27;Ansbach&#x27;,
+        &#x27;Aschaffenburg&#x27;,
+        &#x27;Augsburg&#x27;,
+        &#x27;Bad Kissingen&#x27;,
+        &#x27;Bad Tölz-Wolfratshausen&#x27;,
+        &#x27;Bamberg&#x27;,
+        &#x27;Bayreuth&#x27;,
+        &#x27;Berchtesgadener Land&#x27;,
+        &#x27;Cham&#x27;,
+        &#x27;Coburg&#x27;,
+        &#x27;Dachau&#x27;,
+        &#x27;Deggendorf&#x27;,
+        &#x27;Dillingen a.d.Donau&#x27;,
+        &#x27;Dingolfing-Landau&#x27;,
+        &#x27;Donau-Ries&#x27;,
+        &#x27;Ebersberg&#x27;,
+        &#x27;Eichstätt&#x27;,
+        &#x27;Erding&#x27;,
+        &#x27;Erlangen-Höchstadt&#x27;,
+        &#x27;Forchheim&#x27;,
+        &#x27;Freising&#x27;,
+        &#x27;Freyung-Grafenau&#x27;,
+        &#x27;Fürstenfeldbruck&#x27;,
+        &#x27;Fürth&#x27;,
+        &#x27;Garmisch-Partenkirchen&#x27;,
+        &#x27;Günzburg&#x27;,
+        &#x27;Haßberge&#x27;,
+        &#x27;Hof&#x27;,
+        &#x27;Kelheim&#x27;,
+        &#x27;Kitzingen&#x27;,
+        &#x27;Kronach&#x27;,
+        &#x27;Kulmbach&#x27;,
+        &#x27;Landsberg am Lech&#x27;,
+        &#x27;Landshut&#x27;,
+        &#x27;Lichtenfels&#x27;,
+        &#x27;Lindau (Bodensee)&#x27;,
+        &#x27;Main-Spessart&#x27;,
+        &#x27;Miesbach&#x27;,
+        &#x27;Miltenberg&#x27;,
+        &#x27;Mühldorf a. Inn&#x27;,
+        &#x27;München&#x27;,
+        &#x27;Neuburg-Schrobenhausen&#x27;,
+        &#x27;Neumarkt i. d. OPf.&#x27;,
+        &#x27;Neustadt a. d. Aisch-Bad Windsheim&#x27;,
+        &#x27;Neustadt a. d. Waldnaab&#x27;,
+        &#x27;Neu-Ulm&#x27;,
+        &#x27;Nürnberger Land&#x27;,
+        &#x27;Oberallgäu&#x27;,
+        &#x27;Ostallgäu&#x27;,
+        &#x27;Passau&#x27;,
+        &#x27;Pfaffenhofen a. d. Ilm&#x27;,
+        &#x27;Regen&#x27;,
+        &#x27;Regensburg&#x27;,
+        &#x27;Rhön-Grabfeld&#x27;,
+        &#x27;Rosenheim&#x27;,
+        &#x27;Roth&#x27;,
+        &#x27;Rottal-Inn&#x27;,
+        &#x27;Schwandorf&#x27;,
+        &#x27;Schweinfurt&#x27;,
+        &#x27;Starnberg&#x27;,
+        &#x27;Straubing-Bogen&#x27;,
+        &#x27;Tirschenreuth&#x27;,
+        &#x27;Traunstein&#x27;,
+        &#x27;Unterallgäu&#x27;,
+        &#x27;Weilheim-Schongau&#x27;,
+        &#x27;Weißenburg-Gunzenhausen&#x27;,
+        &#x27;Wunsiedel i. Fichtelgebirge&#x27;,
+        &#x27;Würzburg&#x27;,
+      ],
+    ],
+    [&#x27;Berlin&#x27;, []],
+    [
+      &#x27;Brandenburg&#x27;,
+      [
+        &#x27;Barnim&#x27;,
+        &#x27;Dahme-Spreewald&#x27;,
+        &#x27;Elbe-Elster&#x27;,
+        &#x27;Havelland&#x27;,
+        &#x27;Märkisch-Oderland&#x27;,
+        &#x27;Oberhavel&#x27;,
+        &#x27;Oberspreewald-Lausitz&#x27;,
+        &#x27;Oder-Spree&#x27;,
+        &#x27;Ostprignitz-Ruppin&#x27;,
+        &#x27;Potsdam-Mittelmark&#x27;,
+        &#x27;Prignitz&#x27;,
+        &#x27;Spree-Neiße&#x27;,
+        &#x27;Teltow-Fläming&#x27;,
+        &#x27;Uckermark&#x27;,
+      ],
+    ],
+    [&#x27;Bremen&#x27;, []],
+    [&#x27;Hamburg&#x27;, []],
+    [
+      &#x27;Hessen&#x27;,
+      [
+        &#x27;Bergstraße&#x27;,
+        &#x27;Darmstadt-Dieburg&#x27;,
+        &#x27;Fulda&#x27;,
+        &#x27;Gießen&#x27;,
+        &#x27;Groß-Gerau&#x27;,
+        &#x27;Hersfeld-Rotenburg&#x27;,
+        &#x27;Hochtaunuskreis&#x27;,
+        &#x27;Kassel&#x27;,
+        &#x27;Lahn-Dill-Kreis&#x27;,
+        &#x27;Limburg-Weilburg&#x27;,
+        &#x27;Main-Kinzig-Kreis&#x27;,
+        &#x27;Main-Taunus-Kreis&#x27;,
+        &#x27;Marburg-Biedenkopf&#x27;,
+        &#x27;Odenwaldkreis&#x27;,
+        &#x27;Offenbach&#x27;,
+        &#x27;Rheingau-Taunus-Kreis&#x27;,
+        &#x27;Schwalm-Eder-Kreis&#x27;,
+        &#x27;Vogelsbergkreis&#x27;,
+        &#x27;Waldeck-Frankenberg&#x27;,
+        &#x27;Werra-Meißner-Kreis&#x27;,
+        &#x27;Wetteraukreis&#x27;,
+      ],
+    ],
+    [
+      &#x27;Mecklenburg-Vorpommern&#x27;,
+      [
+        &#x27;Bad Doberan&#x27;,
+        &#x27;Demmin&#x27;,
+        &#x27;Güstrow&#x27;,
+        &#x27;Ludwigslust&#x27;,
+        &#x27;Mecklenburg-Strelitz&#x27;,
+        &#x27;Müritz&#x27;,
+        &#x27;Nordvorpommern&#x27;,
+        &#x27;Nordwestmecklenburg&#x27;,
+        &#x27;Ostvorpommern&#x27;,
+        &#x27;Parchim&#x27;,
+        &#x27;Rügen&#x27;,
+        &#x27;Uecker-Randow&#x27;,
+      ],
+    ],
+    [
+      &#x27;Niedersachsen&#x27;,
+      [
+        &#x27;Ammerland&#x27;,
+        &#x27;Aurich&#x27;,
+        &#x27;Celle&#x27;,
+        &#x27;Cloppenburg&#x27;,
+        &#x27;Cuxhaven&#x27;,
+        &#x27;Diepholz&#x27;,
+        &#x27;Emsland&#x27;,
+        &#x27;Friesland&#x27;,
+        &#x27;Gifhorn&#x27;,
+        &#x27;Goslar&#x27;,
+        &#x27;Göttingen&#x27;,
+        &#x27;Grafschaft Bentheim&#x27;,
+        &#x27;Hameln-Pyrmont&#x27;,
+        &#x27;Hannover, Region&#x27;,
+        &#x27;Harburg&#x27;,
+        &#x27;Helmstedt&#x27;,
+        &#x27;Hildesheim&#x27;,
+        &#x27;Holzminden&#x27;,
+        &#x27;Leer&#x27;,
+        &#x27;Lüchow-Dannenberg&#x27;,
+        &#x27;Lüneburg&#x27;,
+        &#x27;Nienburg/Weser&#x27;,
+        &#x27;Northeim&#x27;,
+        &#x27;Oldenburg&#x27;,
+        &#x27;Osnabrück&#x27;,
+        &#x27;Osterholz&#x27;,
+        &#x27;Osterode am Harz&#x27;,
+        &#x27;Peine&#x27;,
+        &#x27;Rotenburg&#x27;,
+        &#x27;Schaumburg&#x27;,
+        &#x27;Soltau-Fallingbostel&#x27;,
+        &#x27;Stade&#x27;,
+        &#x27;Uelzen&#x27;,
+        &#x27;Vechta&#x27;,
+        &#x27;Verden&#x27;,
+        &#x27;Wesermarsch&#x27;,
+        &#x27;Wittmund&#x27;,
+        &#x27;Wolfenbüttel&#x27;,
+      ],
+    ],
+    [
+      &#x27;Nordrhein-Westfalen&#x27;,
+      [
+        &#x27;Aachen&#x27;,
+        &#x27;Borken&#x27;,
+        &#x27;Coesfeld&#x27;,
+        &#x27;Düren&#x27;,
+        &#x27;Ennepe-Ruhr-Kreis&#x27;,
+        &#x27;Euskirchen&#x27;,
+        &#x27;Gütersloh&#x27;,
+        &#x27;Heinsberg&#x27;,
+        &#x27;Herford&#x27;,
+        &#x27;Hochsauerlandkreis&#x27;,
+        &#x27;Höxter&#x27;,
+        &#x27;Kleve&#x27;,
+        &#x27;Lippe&#x27;,
+        &#x27;Märkischer Kreis&#x27;,
+        &#x27;Mettmann&#x27;,
+        &#x27;Minden-Lübbecke&#x27;,
+        &#x27;Oberbergischer Kreis&#x27;,
+        &#x27;Olpe&#x27;,
+        &#x27;Paderborn&#x27;,
+        &#x27;Recklinghausen&#x27;,
+        &#x27;Rhein-Erft-Kreis&#x27;,
+        &#x27;Rheinisch-Bergischer Kreis&#x27;,
+        &#x27;Rhein-Kreis Neuss&#x27;,
+        &#x27;Rhein-Sieg-Kreis&#x27;,
+        &#x27;Siegen-Wittgenstein&#x27;,
+        &#x27;Soest&#x27;,
+        &#x27;Steinfurt&#x27;,
+        &#x27;Unna&#x27;,
+        &#x27;Viersen&#x27;,
+        &#x27;Warendorf&#x27;,
+        &#x27;Wesel&#x27;,
+      ],
+    ],
+    [
+      &#x27;Rheinland-Pfalz&#x27;,
+      [
+        &#x27;Ahrweiler&#x27;,
+        &#x27;Altenkirchen (Westerwald)&#x27;,
+        &#x27;Alzey-Worms&#x27;,
+        &#x27;Bad Dürkheim&#x27;,
+        &#x27;Bad Kreuznach&#x27;,
+        &#x27;Bernkastel-Wittlich&#x27;,
+        &#x27;Birkenfeld&#x27;,
+        &#x27;Cochem-Zell&#x27;,
+        &#x27;Donnersbergkreis&#x27;,
+        &#x27;Eifelkreis Bitburg-Prüm&#x27;,
+        &#x27;Germersheim&#x27;,
+        &#x27;Kaiserslautern&#x27;,
+        &#x27;Kusel&#x27;,
+        &#x27;Mainz-Bingen&#x27;,
+        &#x27;Mayen-Koblenz&#x27;,
+        &#x27;Neuwied&#x27;,
+        &#x27;Rhein-Hunsrück-Kreis&#x27;,
+        &#x27;Rhein-Lahn-Kreis&#x27;,
+        &#x27;Rhein-Pfalz-Kreis&#x27;,
+        &#x27;Südliche Weinstraße&#x27;,
+        &#x27;Südwestpfalz&#x27;,
+        &#x27;Trier-Saarburg&#x27;,
+        &#x27;Vulkaneifel&#x27;,
+        &#x27;Westerwaldkreis&#x27;,
+      ],
+    ],
+    [
+      &#x27;Saarland&#x27;,
+      [&#x27;Merzig-Wadern&#x27;, &#x27;Neunkirchen&#x27;, &#x27;Saarbrücken, Regionalverband&#x27;, &#x27;Saarlouis&#x27;, &#x27;Saarpfalz-Kreis&#x27;, &#x27;St. Wendel&#x27;],
+    ],
+    [
+      &#x27;Sachsen&#x27;,
+      [
+        &#x27;Altmarkkreis Salzwedel&#x27;,
+        &#x27;Bautzen&#x27;,
+        &#x27;Erzgebirgskreis&#x27;,
+        &#x27;Görlitz&#x27;,
+        &#x27;Leipzig&#x27;,
+        &#x27;Meißen&#x27;,
+        &#x27;Mittelsachsen&#x27;,
+        &#x27;Nordsachsen&#x27;,
+        &#x27;Sächsische Schweiz-Osterzgebirge&#x27;,
+        &#x27;Vogtlandkreis&#x27;,
+        &#x27;Zwickau&#x27;,
+      ],
+    ],
+    [
+      &#x27;Sachsen-Anhalt&#x27;,
+      [
+        &#x27;Anhalt-Bitterfeld&#x27;,
+        &#x27;Börde&#x27;,
+        &#x27;Burgenlandkreis&#x27;,
+        &#x27;Harz&#x27;,
+        &#x27;Jerichower Land&#x27;,
+        &#x27;Mansfeld-Südharz&#x27;,
+        &#x27;Saalekreis&#x27;,
+        &#x27;Salzlandkreis&#x27;,
+        &#x27;Stendal&#x27;,
+        &#x27;Wittenberg&#x27;,
+      ],
+    ],
+    [
+      &#x27;Schleswig-Holstein&#x27;,
+      [
+        &#x27;Dithmarschen&#x27;,
+        &#x27;Herzogtum Lauenburg&#x27;,
+        &#x27;Nordfriesland&#x27;,
+        &#x27;Ostholstein&#x27;,
+        &#x27;Pinneberg&#x27;,
+        &#x27;Plön&#x27;,
+        &#x27;Rendsburg-Eckernförde&#x27;,
+        &#x27;Schleswig-Flensburg&#x27;,
+        &#x27;Segeberg&#x27;,
+        &#x27;Steinburg&#x27;,
+        &#x27;Stormarn&#x27;,
+      ],
+    ],
+    [
+      &#x27;Thüringen&#x27;,
+      [
+        &#x27;Altenburger Land&#x27;,
+        &#x27;Eichsfeld&#x27;,
+        &#x27;Gotha&#x27;,
+        &#x27;Greiz&#x27;,
+        &#x27;Hildburghausen&#x27;,
+        &#x27;Ilm-Kreis&#x27;,
+        &#x27;Kyffhäuserkreis&#x27;,
+        &#x27;Nordhausen&#x27;,
+        &#x27;Saale-Holzland-Kreis&#x27;,
+        &#x27;Saale-Orla-Kreis&#x27;,
+        &#x27;Saalfeld-Rudolstadt&#x27;,
+        &#x27;Schmalkalden-Meiningen&#x27;,
+        &#x27;Sömmerda&#x27;,
+        &#x27;Sonneberg&#x27;,
+        &#x27;Unstrut-Hainich-Kreis&#x27;,
+        &#x27;Wartburgkreis&#x27;,
+        &#x27;Weimarer Land&#x27;,
+      ],
+    ],
+  ]);
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'class';
+            var COMPODOC_CURRENT_PAGE_URL = 'Constants.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

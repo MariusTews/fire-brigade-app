@@ -1,0 +1,84 @@
+<section class="container edit-user-page">
+  <div class="row user-header">
+    <div class="col">
+      <div class="user-header-content">
+        <img src="#" alt="profile picture" id="profile-picture" />
+        <div class="name-position-information">
+          <div class="name-edit padding-top-small">
+            <p>{{ displayedUser.name }}</p>
+            <mat-icon class="text-primary margin-left-small cursor-pointer" (click)="editName()">edit</mat-icon>
+          </div>
+          <div class="position-edit padding-top-small">
+            <p class="text-black-50">{{ displayedUser.position }}</p>
+            <mat-icon class="text-primary margin-left-small cursor-pointer" (click)="editPosition()">edit</mat-icon>
+          </div>
+          <mat-icon class="text-primary profile-picture-edit cursor-pointer" (click)="editProfilePicture()"
+            >edit</mat-icon
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row row-cols-1 row-cols-lg-2 profile-details set-min-height">
+    <div class="col">
+      <div class="address-edit pretty-color-box">
+        <p class="pretty-color-category">Anschrift:</p>
+        <div class="margin-left-small" style="display: flex">
+          <div class="address-edit-content padding-top-small">
+            <p>{{ displayedUser.streetAndNumber }}</p>
+            <p>{{ displayedUser.postalCodeAndCity }}</p>
+          </div>
+          <div>
+            <mat-icon class="text-primary margin-left-small cursor-pointer" (click)="editAddress()">edit</mat-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="phone-edit pretty-color-box set-min-height">
+        <p class="pretty-color-category">Telefon:</p>
+        <div style="display: flex">
+          <p class="margin-left-small padding-top-small">{{ displayedUser.phone }}</p>
+          <mat-icon class="text-primary margin-left-small cursor-pointer" (click)="editPhone()">edit</mat-icon>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="username-edit pretty-color-box set-min-height">
+        <p class="pretty-color-category">Benutzername:</p>
+        <div style="display: flex" class="padding-top-small">
+          <p class="margin-left-small">{{ displayedUser.username }}</p>
+          <mat-icon class="text-primary margin-left-small cursor-pointer" (click)="editUsername()">edit</mat-icon>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="password-edit pretty-color-box set-min-height">
+        <p class="pretty-color-category">Passwort:</p>
+        <div style="display: flex">
+          <p class="margin-left-small padding-top-small">**********</p>
+          <mat-icon class="text-primary margin-left-small cursor-pointer" (click)="editPassword()">edit</mat-icon>
+        </div>
+      </div>
+    </div>
+    <div class="col-10">
+      <div class="courses-edit pretty-color-box set-min-height">
+        <p class="pretty-color-category">Absolvierte Lehrgänge</p>
+        <div class="margin-left-small courses-edit-container">
+          <ul>
+            <li *ngFor="let course of user.certifiedCourse">
+              <div class="courses-edit-list-item">
+                <mat-icon class="text-info cursor-pointer" (click)="showPDF(course)">cloud_download</mat-icon>
+                <mat-icon class="margin-left-small text-danger cursor-pointer" (click)="removeCourse(course)"
+                  >remove_circle</mat-icon
+                >
+                <span class="margin-left-small">{{ course.name }}</span>
+              </div>
+            </li>
+          </ul>
+          <mat-icon (click)="addCourse()" id="add-course-button" class="cursor-pointer">add_circle</mat-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
